@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>General Affair – PT SHELTER INDONESIA</title>
+<link rel="icon" type="image/jpeg" href="/logo.jpeg">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/portal.css">
+<script src="/theme.js"></script>
+<style>
+  .head{
+    position:relative;overflow:hidden;color:#fff;border-radius:24px;
+    padding:clamp(1.3rem,3vw,1.85rem) clamp(1.25rem,3vw,2rem);
+    background:linear-gradient(135deg,#041E63 0%,#0058BD 55%,#009DF0 100%);
+    box-shadow:0 20px 40px -16px rgba(4,30,99,.42);
+    border:1px solid rgba(255,255,255,.16);
+  }
+  .head::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 1px 1px,rgba(255,255,255,.13) 1px,transparent 0) 0 0/22px 22px;pointer-events:none}
+  .head>*{position:relative;z-index:1}
+  .stat{
+    background:#fff;border:1px solid var(--line);border-radius:18px;padding:1rem 1.15rem;
+    display:flex;gap:.95rem;align-items:center;height:100%;box-shadow:var(--shadow-sm);
+    transition:transform .24s var(--ease),box-shadow .26s var(--ease),border-color .2s;
+  }
+  .stat:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:var(--line-strong)}
+  .stat:hover .si{transform:scale(1.08)}
+  .stat .si{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:1.35rem;flex:none;transition:transform .25s var(--ease)}
+  .stat b{font-size:1.65rem;line-height:1}
+  .acard{
+    border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff;height:100%;
+    display:flex;flex-direction:column;cursor:pointer;text-align:left;padding:0;width:100%;
+    box-shadow:var(--shadow-sm);
+    transition:transform .28s var(--ease),box-shadow .3s var(--ease),border-color .22s;
+  }
+  .acard:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:rgba(0,102,204,.38)}
+  .acard .ph{position:relative;aspect-ratio:4/3;background:#DCE8F8;overflow:hidden}
+  .acard .ph img{width:100%;height:100%;object-fit:cover;transition:transform .42s var(--ease)}
+  .acard:hover .ph img{transform:scale(1.07)}
+  .acard .qtyb{
+    position:absolute;right:.6rem;top:.6rem;background:rgba(4,30,99,.78);
+    backdrop-filter:blur(6px);color:#fff;border-radius:99px;padding:.18rem .65rem;font-size:.78rem;font-weight:600;
+  }
+  .acard .photob{
+    position:absolute;left:.6rem;top:.6rem;background:rgba(0,102,204,.86);
+    backdrop-filter:blur(6px);color:#fff;border-radius:99px;padding:.18rem .6rem;font-size:.75rem;font-weight:600;
+  }
+  .acard .hint{position:absolute;inset:auto 0 0 0;padding:.5rem;text-align:center;color:#fff;font-size:.78rem;font-weight:600;background:linear-gradient(transparent,rgba(4,30,99,.82));opacity:0;transform:translateY(6px);transition:opacity .24s var(--ease),transform .24s var(--ease)}
+  .acard:hover .hint{opacity:1;transform:none}
+  .drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;text-align:center;border:2px dashed #9EC2EC;border-radius:16px;padding:1.25rem;cursor:pointer;color:#4B6488;transition:border-color .2s,background-color .2s,color .2s,transform .2s var(--ease);background:#F5F9FF}
+  .drop:hover,.drop.over{border-color:var(--brand);background:#E6F1FC;color:var(--brand);transform:translateY(-1px)}
+  .drop i{font-size:2rem}
+  .previews{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:.55rem;margin-top:.75rem}
+  .prev-item{position:relative;aspect-ratio:1/1;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#DCE8F8;transition:transform .2s var(--ease),box-shadow .2s}
+  .prev-item:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+  .prev-item img{width:100%;height:100%;object-fit:cover;display:block}
+  .prev-item .rm{position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(4,30,99,.85);color:#fff;display:grid;place-items:center;font-size:.8rem;cursor:pointer;line-height:1;transition:background-color .15s,transform .15s}
+  .prev-item .rm:hover{background:#dc3545;transform:scale(1.1)}
+  .prev-item .tag-cover{position:absolute;left:4px;bottom:4px;background:rgba(0,102,204,.92);color:#fff;font-size:.65rem;font-weight:600;padding:1px 6px;border-radius:99px}
+  .scanwrap{position:relative;border-radius:16px;overflow:hidden;background:#061024}
+  #reader{width:100%;min-height:270px}
+  .scanline{position:absolute;left:12%;right:12%;height:3px;background:#00B4FF;box-shadow:0 0 14px #00B4FF;top:18%;animation:scan 2.2s ease-in-out infinite;pointer-events:none}
+  @keyframes scan{0%,100%{top:18%}50%{top:78%}}
+  .det-slider{position:relative;border-radius:16px;overflow:hidden;background:#DCE8F8;aspect-ratio:4/3;user-select:none;touch-action:pan-y;box-shadow:var(--shadow-sm)}
+  .det-track{display:flex;height:100%;transition:transform .32s var(--ease);will-change:transform}
+  .det-slide{min-width:100%;height:100%}
+  .det-slide img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+  .det-nav{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:0;background:rgba(4,30,99,.72);backdrop-filter:blur(6px);color:#fff;display:grid;place-items:center;cursor:pointer;z-index:2;transition:background .18s,transform .2s var(--ease)}
+  .det-nav:hover{background:rgba(0,102,204,.95);transform:translateY(-50%) scale(1.08)}
+  .det-nav.prev{left:.65rem}.det-nav.next{right:.65rem}
+  .det-count{position:absolute;top:.6rem;right:.6rem;background:rgba(4,30,99,.76);backdrop-filter:blur(6px);color:#fff;border-radius:99px;padding:.18rem .65rem;font-size:.76rem;font-weight:600;z-index:2}
+  .det-dots{position:absolute;left:0;right:0;bottom:.6rem;display:flex;justify-content:center;gap:6px;z-index:2}
+  .det-dots button{width:8px;height:8px;padding:0;border-radius:50%;border:0;background:rgba(255,255,255,.55);cursor:pointer;transition:transform .18s,background .18s}
+  .det-dots button.active{background:#fff;transform:scale(1.3)}
+  .det-thumbs{display:flex;gap:.5rem;overflow-x:auto;padding:.6rem 0 .2rem;scrollbar-width:thin}
+  .det-thumb{flex:0 0 66px;height:48px;border-radius:10px;overflow:hidden;border:2px solid transparent;padding:0;background:#DCE8F8;cursor:pointer;opacity:.65;transition:opacity .18s,border-color .18s,transform .2s var(--ease)}
+  .det-thumb.active,.det-thumb:hover{opacity:1;border-color:var(--brand);transform:translateY(-2px)}
+  .det-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .det-qr{width:150px;height:150px;image-rendering:pixelated;border:1px solid var(--line);border-radius:12px;padding:6px;background:#fff}
+  .detail dt{color:#4B6488;font-weight:400}.detail dd{font-weight:600}
+  kbd{background:#E6F1FC;color:var(--brand);border:0}
+  #printArea{display:none}
+  /* Badge kondisi */
+  .badge-baik{background:#D1FAE5;color:#065F46;border:1px solid #6EE7B7}
+  .badge-service{background:#FEF3C7;color:#92400E;border:1px solid #FCD34D}
+  .badge-tidak{background:#FEE2E2;color:#991B1B;border:1px solid #FCA5A5}
+  .badge-unused{background:#E2E8F0;color:#334155;border:1px solid #CBD5E1}
+  .badge-kondisi{font-size:.72rem;font-weight:600;padding:.18rem .55rem;border-radius:99px;display:inline-flex;align-items:center;gap:.25rem}
+  .det-qr-card{display:inline-flex;flex-direction:column;align-items:center;gap:.35rem;padding:.65rem .8rem;border:1px solid var(--line);border-radius:14px;background:#F7FAFF}
+  .det-qr-card .det-qr{border:0;padding:0;border-radius:8px}
+  /* Folder cards & breadcrumb */
+  .fcard{
+    border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff;height:100%;
+    display:flex;flex-direction:column;cursor:pointer;text-align:left;padding:0;width:100%;
+    box-shadow:var(--shadow-sm);
+    transition:transform .28s var(--ease),box-shadow .3s var(--ease),border-color .22s;
+  }
+  .fcard:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:rgba(0,102,204,.42)}
+  .fcard .fmedia{position:relative;aspect-ratio:16/10;background:#DCE8F8;overflow:hidden}
+  .fcard .fmedia img{width:100%;height:100%;object-fit:cover;transition:transform .42s var(--ease)}
+  .fcard:hover .fmedia img{transform:scale(1.06)}
+  .fcard .fcollage{display:grid;grid-template-columns:1fr 1fr;gap:2px;width:100%;height:100%;background:#C9DCF5}
+  .fcard .fcollage img{width:100%;height:100%;object-fit:cover}
+  .fcard .fbadge-items{
+    position:absolute;left:.65rem;top:.65rem;background:rgba(4,30,99,.82);
+    backdrop-filter:blur(6px);color:#fff;border-radius:99px;padding:.2rem .68rem;font-size:.75rem;font-weight:600;
+    display:inline-flex;align-items:center;gap:.3rem;
+  }
+  .fcard .fbadge-units{
+    position:absolute;right:.65rem;top:.65rem;background:rgba(0,102,204,.9);
+    backdrop-filter:blur(6px);color:#fff;border-radius:99px;padding:.2rem .68rem;font-size:.75rem;font-weight:600;
+  }
+  .fcard .fhint{
+    position:absolute;inset:auto 0 0 0;padding:.5rem .75rem;text-align:center;color:#fff;font-size:.78rem;font-weight:600;
+    background:linear-gradient(transparent,rgba(4,30,99,.84));opacity:0;transform:translateY(6px);
+    transition:opacity .24s var(--ease),transform .24s var(--ease);
+  }
+  .fcard:hover .fhint{opacity:1;transform:none}
+  .fcard .ficon{
+    width:42px;height:42px;border-radius:12px;background:#E6F1FC;color:var(--brand);
+    display:grid;place-items:center;font-size:1.25rem;flex:none;transition:transform .25s var(--ease),background-color .2s,color .2s;
+  }
+  .fcard:hover .ficon{background:var(--brand);color:#fff;transform:scale(1.06)}
+  .fcard .fgo{
+    width:34px;height:34px;border-radius:50%;background:#E6F1FC;color:var(--brand);
+    display:grid;place-items:center;flex:none;transition:transform .25s var(--ease),background-color .2s,color .2s;
+  }
+  .fcard:hover .fgo{background:var(--brand);color:#fff;transform:translateX(3px)}
+  .folder-bar{
+    background:#fff;border:1px solid var(--line);border-radius:18px;padding:.85rem 1.15rem;
+    box-shadow:var(--shadow-sm);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem;
+  }
+  .folder-chip{
+    display:inline-flex;align-items:center;gap:.35rem;padding:.22rem .65rem;border-radius:99px;
+    background:#E6F1FC;color:#041E63;border:1px solid #93C5FD;font-size:.78rem;font-weight:600;text-decoration:none;cursor:pointer;
+  }
+  .folder-chip:hover{background:#DCEBFF;color:#0066CC}
+  .card-del-btn{
+    width:34px;height:34px;border-radius:50%;border:1px solid rgba(220,38,38,.22);
+    background:#FFF1F2;color:#DC2626;display:grid;place-items:center;font-size:.92rem;
+    flex:none;cursor:pointer;transition:transform .2s var(--ease),background-color .18s,color .18s,border-color .18s;
+  }
+  .card-del-btn:hover{background:#DC2626;color:#fff;border-color:#DC2626;transform:scale(1.08)}
+  [data-theme="dark"] .fcard,[data-theme="dark"] .folder-bar{background:#0C1B38!important;color:#E8F1FC;border-color:var(--line)!important}
+  [data-theme="dark"] .fcard .fmedia{background:#11264D}
+  [data-theme="dark"] .fcard .fcollage{background:#08142C}
+  [data-theme="dark"] .fcard .ficon,[data-theme="dark"] .fcard .fgo{background:#132B56;color:#7DD3FC}
+  [data-theme="dark"] .fcard:hover .ficon,[data-theme="dark"] .fcard:hover .fgo{background:#009DF0;color:#fff}
+  [data-theme="dark"] .folder-chip{background:rgba(0,157,240,.18);color:#7DD3FC;border-color:rgba(56,189,248,.38)}
+  [data-theme="dark"] .card-del-btn{background:rgba(220,38,38,.16);color:#FCA5A5;border-color:rgba(248,113,113,.32)}
+  [data-theme="dark"] .card-del-btn:hover{background:#DC2626;color:#fff;border-color:#DC2626}
+  [data-theme="dark"] .drop{background:#08142C;border-color:rgba(56,189,248,.30);color:#9AB3D6}
+  [data-theme="dark"] .drop:hover,[data-theme="dark"] .drop.over{background:#11264D;border-color:#009DF0;color:#7DD3FC}
+  [data-theme="dark"] .det-qr-card{background:#11264D}
+  [data-theme="dark"] .detail dt{color:#9AB3D6}
+  [data-theme="dark"] .badge-baik{background:rgba(16,185,129,.18);color:#6EE7B7;border-color:rgba(110,231,183,.35)}
+  [data-theme="dark"] .badge-service{background:rgba(245,158,11,.18);color:#FCD34D;border-color:rgba(252,211,77,.35)}
+  [data-theme="dark"] .badge-tidak{background:rgba(239,68,68,.18);color:#FCA5A5;border-color:rgba(252,165,165,.35)}
+  [data-theme="dark"] .badge-unused{background:rgba(148,163,184,.18);color:#CBD5E1;border-color:rgba(203,213,225,.32)}
+  @media print{
+    body>*:not(#printArea){display:none!important}
+    #printArea{display:block;text-align:center;padding:24px;font-family:'IBM Plex Sans',sans-serif}
+    #printArea img.q{width:300px;height:300px}
+    #printArea .c{font:600 22px 'IBM Plex Mono',monospace;margin-top:8px}
+    #printArea .n{font-size:20px;font-weight:600}#printArea .lg{height:30px;margin-top:14px}
+  }
+</style>
+</head>
+<body data-i18n-title="ga.title">
+<nav class="navbar app-nav px-3 px-sm-4">
+  <span class="navbar-brand d-flex align-items-center gap-2 fw-bold m-0" style="font-size:1rem">
+    <img src="/logo.jpeg" alt="PT SHELTER INDONESIA" class="nav-logo-pill">
+    <span>PT SHELTER INDONESIA</span>
+  </span>
+  <div class="d-flex align-items-center gap-2">
+    <div data-hsi-theme-mount></div>
+    <div data-hsi-lang-mount></div>
+  </div>
+</nav>
+
+<main class="container py-4 pb-5 mb-4">
+  <section class="head mb-3 d-flex flex-column flex-sm-row gap-3 justify-content-between align-items-sm-center">
+    <div>
+      <h1 class="h3 fw-bold mb-1" data-i18n="ga.headTitle">General Affair · Aset kantor</h1>
+      <p class="mb-0 opacity-75" data-i18n="ga.headSub">Catat aset, cetak QR, lalu scan untuk melihat datanya.</p>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+      <button class="btn btn-banner-ghost" id="btnScan"><i class="bi bi-qr-code-scan me-1"></i><span data-i18n="ga.scanQr">Scan QR</span></button>
+      <button class="btn btn-banner-cta fw-semibold" id="btnAdd"><i class="bi bi-plus-lg me-1"></i><span data-i18n="ga.addAsset">Tambah aset</span></button>
+    </div>
+  </section>
+
+  <div class="row g-3 mb-3">
+    <div class="col-6 col-lg-3"><div class="stat"><span class="si" style="background:#E6F1FC;color:var(--brand)"><i class="bi bi-folder2-open" id="sTypesIcon"></i></span><div><b id="sTypes">0</b><div class="small text-secondary" id="sTypesLbl" data-i18n="ga.typesLabel">jenis / folder</div></div></div></div>
+    <div class="col-6 col-lg-3"><div class="stat"><span class="si" style="background:#E0F4FF;color:#0082CC"><i class="bi bi-stack"></i></span><div><b id="sUnits">0</b><div class="small text-secondary" data-i18n="ga.unitsLabel">total unit</div></div></div></div>
+    <div class="col-12 col-lg-6">
+      <div class="d-flex flex-column flex-sm-row gap-2 h-100">
+        <div class="input-group flex-grow-1">
+          <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+          <input id="q" class="form-control" data-i18n-placeholder="ga.searchPh" placeholder="Cari jenis, nama, atau kode  ( / )" aria-label="Cari aset">
+        </div>
+        <select id="kondisiFilter" class="form-select flex-shrink-0 filter-select" aria-label="Filter kondisi">
+          <option value="" data-i18n="ga.allConditions">Semua kondisi</option>
+          <option value="Baik" data-i18n="ga.condGood">✅ Baik</option>
+          <option value="Service" data-i18n="ga.condService">🔧 Service</option>
+          <option value="Tidak Baik" data-i18n="ga.condBad">❌ Tidak Baik</option>
+          <option value="Tidak Terpakai" data-i18n="ga.condUnused">📦 Tidak Terpakai</option>
+        </select>
+        <select id="sort" class="form-select flex-shrink-0 filter-select" aria-label="Urutkan">
+          <option value="new" data-i18n="ga.sortNew">Terbaru</option><option value="name" data-i18n="ga.sortName">Nama A–Z</option><option value="qty" data-i18n="ga.sortQty">Jumlah terbanyak</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div id="folderBar" class="folder-bar mb-3 d-none"></div>
+
+  <div id="list"></div>
+</main>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3" id="toasts" style="bottom:76px!important"></div>
+<div id="printArea"></div>
+
+<!-- Tambah aset -->
+<div class="modal fade" id="mAdd" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><form class="modal-content" id="fAdd" novalidate>
+  <div class="modal-header"><h2 class="modal-title h5"><i class="bi bi-plus-circle me-2 text-primary"></i><span data-i18n="ga.addTitle">Tambah aset</span></h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button></div>
+  <div class="modal-body">
+    <div class="mb-3">
+      <div class="d-flex justify-content-between align-items-center gap-2 mb-1">
+        <label for="aCategory" class="form-label fw-semibold mb-0" data-i18n="ga.catLabel">Jenis / Nama Aset (Folder)</label>
+        <span class="code" id="aCodePreview" style="font-size:.72rem">AST-...-2027-....</span>
+      </div>
+      <input id="aCategory" name="category" list="catList" class="form-control" maxlength="50" data-i18n-placeholder="ga.catPh" placeholder="mis. Lemari, Kursi, Pintu, Laptop" required>
+      <datalist id="catList"></datalist>
+      <div class="form-text small" data-i18n="ga.catHint">Aset dengan jenis sama otomatis dikelompokkan dalam 1 folder &amp; kode.</div>
+    </div>
+    <div class="mb-3">
+      <label for="aName" class="form-label fw-semibold" data-i18n="ga.nameLabel">Nama barang</label>
+      <input id="aName" name="name" class="form-control" maxlength="100" data-i18n-placeholder="ga.namePh" placeholder="mis. Lemari Arsip 2 Pintu" required>
+    </div>
+    <div class="mb-3"><label for="aQty" class="form-label fw-semibold" data-i18n="ga.qtyLabel">Jumlah</label>
+      <div class="input-group" style="max-width:190px">
+        <button class="btn btn-outline-secondary" type="button" data-step="-1" aria-label="Kurangi"><i class="bi bi-dash"></i></button>
+        <input id="aQty" name="quantity" type="number" min="1" step="1" value="1" class="form-control text-center" required>
+        <button class="btn btn-outline-secondary" type="button" data-step="1" aria-label="Tambah"><i class="bi bi-plus"></i></button>
+      </div></div>
+    <div class="row g-3 mb-3">
+      <div class="col-sm-6">
+        <label for="aKondisi" class="form-label fw-semibold" data-i18n="ga.condLabel">Kondisi barang</label>
+        <select id="aKondisi" name="kondisi" class="form-select" required>
+          <option value="Baik" selected data-i18n="ga.condGood">✅ Baik</option>
+          <option value="Service" data-i18n="ga.condService">🔧 Service</option>
+          <option value="Tidak Baik" data-i18n="ga.condBad">❌ Tidak Baik</option>
+          <option value="Tidak Terpakai" data-i18n="ga.condUnused">📦 Tidak Terpakai</option>
+        </select>
+      </div>
+      <div class="col-sm-6">
+        <label for="aLokasi" class="form-label fw-semibold" data-i18n="ga.locLabel">Lokasi barang</label>
+        <input id="aLokasi" name="lokasi" class="form-control" maxlength="80" data-i18n-placeholder="ga.locPh" placeholder="mis. Ruang HRD, Lantai 2">
+      </div>
+    </div>
+    <div class="mb-2"><div class="d-flex justify-content-between align-items-center mb-1"><span class="form-label fw-semibold mb-0" data-i18n="ga.photoLabel">Foto aset</span><small class="text-secondary" id="aPhotoCount"></small></div>
+      <label id="drop" class="drop" for="aPhoto"><i class="bi bi-cloud-arrow-up"></i><div data-i18n="ga.dropTitle">Tarik foto ke sini atau klik untuk memilih</div><small data-i18n="ga.dropHint">Bisa pilih lebih dari 1 foto (maks. 10) · JPG, PNG, WEBP · maks 5 MB/foto</small></label>
+      <input id="aPhoto" type="file" class="visually-hidden" accept="image/jpeg,image/png,image/webp" multiple>
+      <div id="addPreviews" class="previews d-none"></div></div>
+    <div id="aMsg" class="alert alert-danger py-2 mt-3 mb-0 d-none" role="alert"></div>
+  </div>
+  <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal" data-i18n="ga.cancel">Batal</button>
+    <button class="btn btn-primary" id="aSave"><span class="spinner-border spinner-border-sm me-1 d-none" id="aSp"></span><span data-i18n="ga.saveCreateQr">Simpan dan buat QR</span></button></div>
+</form></div></div>
+
+<!-- Scan -->
+<div class="modal fade" id="mScan" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+  <div class="modal-header"><h2 class="modal-title h5"><i class="bi bi-qr-code-scan me-2 text-primary"></i><span data-i18n="ga.scanTitle">Scan QR aset</span></h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button></div>
+  <div class="modal-body">
+    <div class="scanwrap"><div id="reader"></div><div class="scanline"></div></div>
+    <div id="sMsg" class="alert alert-danger py-2 mt-3 d-none" role="alert"></div>
+    <div class="input-group mt-3">
+      <input id="manual" class="form-control text-uppercase" data-i18n-placeholder="ga.manualPh" placeholder="Atau ketik kode, mis. AST-2027-0001">
+      <button class="btn btn-outline-primary" id="btnManual" data-i18n="ga.findBtn">Cari</button>
+    </div>
+    <label class="btn btn-outline-secondary btn-sm mt-3"><i class="bi bi-image me-1"></i><span data-i18n="ga.pickQrImg">Pilih foto QR</span><input id="qrFile" type="file" accept="image/*" hidden></label>
+  </div>
+</div></div></div>
+
+<!-- Detail aset -->
+<div class="modal fade" id="mDet" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content">
+  <div class="modal-header"><h2 class="modal-title h5" data-i18n="ga.detailTitle">Data aset</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button></div>
+  <div class="modal-body detail" id="detBody"></div>
+  <div class="modal-footer justify-content-between">
+    <button class="btn btn-outline-danger" id="dDel"><i class="bi bi-trash me-1"></i><span data-i18n="ga.delBtn">Hapus</span></button>
+    <div class="d-flex gap-2 flex-wrap">
+      <button class="btn btn-outline-warning" id="dEdit"><i class="bi bi-pencil me-1"></i><span data-i18n="ga.editBtn">Edit</span></button>
+      <button class="btn btn-outline-secondary" id="dCopy"><i class="bi bi-clipboard me-1"></i><span data-i18n="ga.copyCode">Salin kode</span></button>
+      <button type="button" class="btn btn-outline-primary" id="dDl"><i class="bi bi-download me-1"></i><span data-i18n="ga.dlQr">Unduh QR</span></button>
+      <button class="btn btn-primary" id="dPrint"><i class="bi bi-printer me-1"></i><span data-i18n="ga.printLabel">Cetak label</span></button>
+    </div>
+  </div>
+</div></div></div>
+
+<!-- Edit Aset -->
+<div class="modal fade" id="mEdit" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><form class="modal-content" id="fEdit" novalidate>
+  <div class="modal-header"><h2 class="modal-title h5"><i class="bi bi-pencil-square me-2 text-warning"></i><span data-i18n="ga.editTitle">Edit aset</span></h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button></div>
+  <div class="modal-body">
+    <div class="mb-3">
+      <label for="eCategory" class="form-label fw-semibold" data-i18n="ga.catLabel">Jenis / Folder</label>
+      <input id="eCategory" name="category" list="catList" class="form-control" maxlength="50" data-i18n-placeholder="ga.catPh" placeholder="mis. Lemari, Kursi, Pintu, Laptop" required>
+    </div>
+    <div class="mb-3"><label for="eName" class="form-label fw-semibold" data-i18n="ga.nameLabel">Nama aset</label><input id="eName" name="name" class="form-control" maxlength="100" required></div>
+    <div class="mb-3"><label for="eQty" class="form-label fw-semibold" data-i18n="ga.qtyLabel">Jumlah</label>
+      <div class="input-group" style="max-width:190px">
+        <button class="btn btn-outline-secondary" type="button" data-estep="-1" aria-label="Kurangi"><i class="bi bi-dash"></i></button>
+        <input id="eQty" name="quantity" type="number" min="1" step="1" value="1" class="form-control text-center" required>
+        <button class="btn btn-outline-secondary" type="button" data-estep="1" aria-label="Tambah"><i class="bi bi-plus"></i></button>
+      </div></div>
+    <div class="row g-3 mb-3">
+      <div class="col-sm-6">
+        <label for="eKondisi" class="form-label fw-semibold" data-i18n="ga.condLabel">Kondisi barang</label>
+        <select id="eKondisi" name="kondisi" class="form-select" required>
+          <option value="Baik" data-i18n="ga.condGood">✅ Baik</option>
+          <option value="Service" data-i18n="ga.condService">🔧 Service</option>
+          <option value="Tidak Baik" data-i18n="ga.condBad">❌ Tidak Baik</option>
+          <option value="Tidak Terpakai" data-i18n="ga.condUnused">📦 Tidak Terpakai</option>
+        </select>
+      </div>
+      <div class="col-sm-6">
+        <label for="eLokasi" class="form-label fw-semibold" data-i18n="ga.locLabel">Lokasi barang</label>
+        <input id="eLokasi" name="lokasi" class="form-control" maxlength="80" data-i18n-placeholder="ga.locPh" placeholder="mis. Ruang HRD">
+      </div>
+    </div>
+    <div class="mb-2">
+      <div class="d-flex justify-content-between align-items-center mb-1"><span class="form-label fw-semibold mb-0"><span data-i18n="ga.photoLabel">Foto aset</span> <small class="text-secondary fw-normal" data-i18n="ga.photoEditHint">(tambah atau hapus foto)</small></span><small class="text-secondary" id="ePhotoCount"></small></div>
+      <label id="eDrop" class="drop" for="ePhoto"><i class="bi bi-cloud-arrow-up"></i><div data-i18n="ga.dropEditTitle">Tarik foto tambahan atau klik untuk memilih</div><small data-i18n="ga.dropHint">Bisa pilih lebih dari 1 foto (maks. 10 total) · JPG, PNG, WEBP · maks 5 MB/foto</small></label>
+      <input id="ePhoto" type="file" class="visually-hidden" accept="image/jpeg,image/png,image/webp" multiple>
+      <div id="editPreviews" class="previews d-none"></div>
+    </div>
+    <div id="eMsg" class="alert alert-danger py-2 mt-3 mb-0 d-none" role="alert"></div>
+  </div>
+  <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal" data-i18n="ga.cancel">Batal</button>
+    <button class="btn btn-primary fw-semibold" id="eSave"><span class="spinner-border spinner-border-sm me-1 d-none" id="eSp"></span><span data-i18n="ga.saveChanges">Simpan perubahan</span></button></div>
+</form></div></div>
+
+<!-- Konfirmasi Hapus -->
+<div class="modal fade" id="mConfirmDel" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-sm"><div class="modal-content">
+  <div class="modal-header">
+    <h2 class="modal-title h5 text-danger"><i class="bi bi-trash3 me-2"></i><span id="cdTitle">Hapus</span></h2>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+  </div>
+  <div class="modal-body">
+    <p class="mb-2 fw-semibold" id="cdTarget">-</p>
+    <p class="small text-secondary mb-0" id="cdWarn">-</p>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal" data-i18n="ga.cancel">Batal</button>
+    <button type="button" class="btn btn-danger fw-semibold" id="cdYes"><span class="spinner-border spinner-border-sm me-1 d-none" id="cdSp"></span><span data-i18n="ga.delConfirmBtn">Ya, Hapus</span></button>
+  </div>
+</div></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script src="/i18n.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = (iso) => new Date(iso).toLocaleString('id-ID', {dateStyle:'medium', timeStyle:'short'});
+const modal = (id) => bootstrap.Modal.getOrCreateInstance($(id));
+let assets = [], current = null, currentFolder = null, categoryTouched = false;
+const DEFAULT_CATEGORIES = ['Lemari', 'Kursi', 'Meja', 'Pintu', 'Laptop', 'Lampu', 'Karpet', 'Dispenser', 'AC', 'Printer'];
+
+function normalizeCat(raw, fallbackName = '') {
+  const s = String(raw || '').trim().replace(/\s+/g, ' ');
+  if (s) return s.replace(/\b\w/g, c => c.toUpperCase());
+  const fn = String(fallbackName || '').trim().replace(/\s+/g, ' ');
+  if (!fn) return 'Lainnya';
+  return fn.split(' ')[0].replace(/\b\w/g, c => c.toUpperCase());
+}
+function getCategory(a) {
+  return normalizeCat(a && a.category, a && a.name);
+}
+function refreshCategorySuggestions() {
+  const seen = new Map();
+  [...assets.map(getCategory), ...DEFAULT_CATEGORIES].forEach(c => {
+    const k = c.toLowerCase();
+    if (!seen.has(k)) seen.set(k, c);
+  });
+  $('catList').innerHTML = [...seen.values()]
+    .sort((a, b) => a.localeCompare(b))
+    .map(c => `<option value="${esc(c)}">`).join('');
+}
+function setFolder(folder, push = true) {
+  currentFolder = folder ? normalizeCat(folder) : null;
+  if (push) {
+    const url = currentFolder ? `/ga?folder=${encodeURIComponent(currentFolder)}` : '/ga';
+    history.pushState({ folder: currentFolder }, '', url);
+  }
+  $('q').value = '';
+  render();
+}
+window.addEventListener('popstate', () => {
+  const p = new URLSearchParams(location.search);
+  const f = p.get('folder');
+  currentFolder = f ? normalizeCat(f) : null;
+  render();
+});
+
+async function api(url, opt) {
+  const r = await fetch(url, opt);
+  if (r.status === 401) { location.href = '/login'; throw new Error('401'); }
+  return r.json();
+}
+function toast(msg, type = 'success') {
+  const el = document.createElement('div');
+  el.className = `toast align-items-center text-bg-${type} border-0`;
+  el.innerHTML = '<div class="d-flex"><div class="toast-body"></div><button class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Tutup"></button></div>';
+  el.querySelector('.toast-body').textContent = msg;
+  $('toasts').appendChild(el);
+  el.addEventListener('hidden.bs.toast', () => el.remove());
+  new bootstrap.Toast(el, { delay: 3500 }).show();
+}
+
+// ---------- daftar ----------
+function skeleton() {
+  $('list').innerHTML = '<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-3 placeholder-glow">' +
+    Array(4).fill('<div class="col"><div class="acard" style="cursor:default"><div class="ph placeholder"></div><div class="p-3"><span class="placeholder col-5"></span><span class="placeholder col-9 mt-2"></span></div></div></div>').join('') + '</div>';
+}
+const KONDISI_META = {
+  'Baik': { cls: 'badge-baik', icon: '✅', label: 'Baik' },
+  'Service': { cls: 'badge-service', icon: '🔧', label: 'Service' },
+  'Tidak Baik': { cls: 'badge-tidak', icon: '❌', label: 'Tidak Baik' },
+  'Tidak Terpakai': { cls: 'badge-unused', icon: '📦', label: 'Tidak Terpakai' }
+};
+const getKondisiMeta = (k) => {
+  const m = KONDISI_META[k] || { cls: 'badge-baik', icon: '✅', label: k || 'Baik' };
+  const mapKey = { 'Baik': 'ga.condGood', 'Service': 'ga.condService', 'Tidak Baik': 'ga.condBad', 'Tidak Terpakai': 'ga.condUnused' }[k];
+  const translated = mapKey ? HSI_I18N.t(mapKey) : `${m.icon} ${m.label}`;
+  return { cls: m.cls, full: translated };
+};
+
+function buildFolderGroups(items) {
+  const map = new Map();
+  items.forEach(a => {
+    const cat = getCategory(a);
+    const key = cat.toLowerCase();
+    if (!map.has(key)) {
+      map.set(key, { name: cat, items: [], totalUnits: 0, latestAt: a.createdAt, photos: [], kondisiCounts: {} });
+    }
+    const g = map.get(key);
+    g.items.push(a);
+    g.totalUnits += (a.quantity || 0);
+    if (a.createdAt > g.latestAt) g.latestAt = a.createdAt;
+    const p = (a.photos && a.photos.length) ? a.photos[0] : a.photoPath;
+    if (p && g.photos.length < 4 && !g.photos.includes(p)) g.photos.push(p);
+    const k = a.kondisi || 'Baik';
+    g.kondisiCounts[k] = (g.kondisiCounts[k] || 0) + 1;
+  });
+  return [...map.values()];
+}
+
+function renderFolderBar(folderItems) {
+  const bar = $('folderBar');
+  if (!currentFolder) {
+    bar.classList.add('d-none');
+    bar.innerHTML = '';
+    return;
+  }
+  const totalUnits = folderItems.reduce((s, a) => s + a.quantity, 0);
+  bar.classList.remove('d-none');
+  bar.innerHTML = `
+    <div class="d-flex align-items-center gap-2 flex-wrap">
+      <button type="button" class="btn btn-outline-primary btn-sm" id="btnBackFolders">
+        <i class="bi bi-arrow-left me-1"></i><span>${esc(HSI_I18N.t('ga.allFolders', 'Semua Folder'))}</span>
+      </button>
+      <div class="d-flex align-items-center gap-2">
+        <span class="text-secondary small d-none d-sm-inline">/</span>
+        <span class="fw-bold fs-5 d-inline-flex align-items-center gap-2">
+          <i class="bi bi-folder2-open text-primary"></i>
+          <span>${esc(currentFolder)}</span>
+        </span>
+        <span class="badge rounded-pill text-bg-primary">${folderItems.length} ${esc(HSI_I18N.t('ga.itemsLabel', 'data'))} · ${totalUnits} ${esc(HSI_I18N.t('portal.unit', 'unit'))}</span>
+      </div>
+    </div>
+    <div class="d-flex align-items-center gap-2 flex-wrap">
+      ${folderItems.length ? `<button type="button" class="btn btn-outline-danger btn-sm" id="btnDelFolder"><i class="bi bi-trash3 me-1"></i><span>${esc(HSI_I18N.t('ga.delFolderBtn', 'Hapus folder'))}</span></button>` : ''}
+      <button type="button" class="btn btn-primary btn-sm" id="btnAddInFolder">
+        <i class="bi bi-plus-lg me-1"></i><span>${esc(HSI_I18N.t('ga.addToFolder', 'Tambah ke folder ini'))}</span>
+      </button>
+    </div>
+  `;
+  $('btnBackFolders').onclick = () => setFolder(null);
+  $('btnAddInFolder').onclick = () => openAddModal(currentFolder);
+  if ($('btnDelFolder')) $('btnDelFolder').onclick = () => askDeleteFolder(currentFolder);
+}
+
+function render() {
+  refreshCategorySuggestions();
+  const q = $('q').value.trim().toLowerCase(), kf = $('kondisiFilter').value, s = $('sort').value;
+  const unitLabel = HSI_I18N.t('portal.unit');
+  const itemLabel = HSI_I18N.t('ga.itemsLabel', 'data');
+
+  // Jika sedang membuka salah satu folder
+  if (currentFolder) {
+    const folderAll = assets.filter(a => getCategory(a).toLowerCase() === currentFolder.toLowerCase());
+    $('sTypes').textContent = folderAll.length;
+    $('sTypesLbl').textContent = itemLabel;
+    $('sTypesIcon').className = 'bi bi-boxes';
+    $('sUnits').textContent = folderAll.reduce((sum, a) => sum + a.quantity, 0);
+    $('q').setAttribute('placeholder', HSI_I18N.t('ga.searchInFolderPh', 'Cari nama atau kode di folder ini  ( / )'));
+    renderFolderBar(folderAll);
+
+    const rows = folderAll.filter(a => {
+      const matchText = !q || a.name.toLowerCase().includes(q) || a.code.toLowerCase().includes(q) || (a.lokasi || '').toLowerCase().includes(q);
+      const matchKondisi = !kf || (a.kondisi || 'Baik') === kf;
+      return matchText && matchKondisi;
+    }).sort((a, b) => s === 'name' ? a.name.localeCompare(b.name) : s === 'qty' ? b.quantity - a.quantity : b.createdAt.localeCompare(a.createdAt));
+
+    if (!rows.length) {
+      $('list').innerHTML = `<div class="text-center text-secondary bg-white border rounded-4 p-5"><i class="bi bi-folder2-open fs-1 d-block mb-2"></i>${
+        folderAll.length ? HSI_I18N.t('ga.noMatch') : HSI_I18N.t('ga.emptyFolder', 'Belum ada data aset di folder ini.')}</div>`;
+      return;
+    }
+
+    const hintLabel = HSI_I18N.t('ga.cardHint');
+    const delTitle = HSI_I18N.t('ga.delBtn', 'Hapus');
+    $('list').innerHTML = '<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-3">' + rows.map(a => {
+      const photos = (a.photos && a.photos.length) ? a.photos : (a.photoPath ? [a.photoPath] : []);
+      const km = getKondisiMeta(a.kondisi);
+      return `
+      <div class="col"><div class="acard" role="button" tabindex="0" data-open="${esc(a.code)}">
+        <div class="ph"><img src="${esc(photos[0] || '')}" alt="${esc(a.name)}" loading="lazy">${photos.length > 1 ? `<span class="photob"><i class="bi bi-images me-1"></i>${photos.length}</span>` : ''}<span class="qtyb">${a.quantity} ${esc(unitLabel)}</span><div class="hint">${esc(hintLabel)}</div></div>
+        <div class="p-3">
+          <div class="d-flex justify-content-between align-items-center mb-1 gap-1 flex-wrap">
+            <span class="code">${esc(a.code)}</span>
+            <span class="badge-kondisi ${km.cls}">${esc(km.full)}</span>
+          </div>
+          <div class="d-flex align-items-end justify-content-between gap-2 mt-2">
+            <div class="min-w-0">
+              <h3 class="h6 fw-bold mb-0 text-truncate">${esc(a.name)}</h3>
+              ${a.lokasi ? `<div class="small text-secondary mt-1 text-truncate"><i class="bi bi-geo-alt me-1"></i>${esc(a.lokasi)}</div>` : ''}
+            </div>
+            <button type="button" class="card-del-btn" data-del-asset="${esc(a.code)}" title="${esc(delTitle)} ${esc(a.name)}" aria-label="${esc(delTitle)} ${esc(a.name)}"><i class="bi bi-trash3"></i></button>
+          </div>
+        </div>
+      </div></div>`;
+    }).join('') + '</div>';
+    return;
+  }
+
+  // Halaman utama: kelompok folder berdasarkan jenis aset
+  renderFolderBar([]);
+  const allFolders = buildFolderGroups(assets);
+  $('sTypes').textContent = allFolders.length;
+  $('sTypesLbl').textContent = HSI_I18N.t('ga.typesLabel', 'jenis / folder');
+  $('sTypesIcon').className = 'bi bi-folder2-open';
+  $('sUnits').textContent = assets.reduce((sum, a) => sum + a.quantity, 0);
+  $('q').setAttribute('placeholder', HSI_I18N.t('ga.searchPh', 'Cari jenis, nama, atau kode  ( / )'));
+
+  const matchingAssets = assets.filter(a => {
+    const cat = getCategory(a).toLowerCase();
+    const matchText = !q || cat.includes(q) || a.name.toLowerCase().includes(q) || a.code.toLowerCase().includes(q) || (a.lokasi || '').toLowerCase().includes(q);
+    const matchKondisi = !kf || (a.kondisi || 'Baik') === kf;
+    return matchText && matchKondisi;
+  });
+
+  const folders = buildFolderGroups(matchingAssets).sort((a, b) =>
+    s === 'name' ? a.name.localeCompare(b.name)
+      : s === 'qty' ? b.totalUnits - a.totalUnits
+      : b.latestAt.localeCompare(a.latestAt)
+  );
+
+  if (!folders.length) {
+    $('list').innerHTML = `<div class="text-center text-secondary bg-white border rounded-4 p-5"><i class="bi bi-folder2 fs-1 d-block mb-2"></i>${
+      assets.length ? HSI_I18N.t('ga.noMatch') : HSI_I18N.t('ga.empty')}</div>`;
+    return;
+  }
+
+  const folderHint = HSI_I18N.t('ga.folderHint', 'Buka folder');
+  const delFolderTitle = HSI_I18N.t('ga.delFolderBtn', 'Hapus folder');
+  $('list').innerHTML = '<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-3">' + folders.map(f => {
+    const mediaHtml = f.photos.length >= 2
+      ? `<div class="fcollage">${f.photos.slice(0, 4).map(src => `<img src="${esc(src)}" alt="${esc(f.name)}" loading="lazy">`).join('')}</div>`
+      : `<img src="${esc(f.photos[0] || '')}" alt="${esc(f.name)}" loading="lazy">`;
+    const condBadges = Object.entries(f.kondisiCounts).slice(0, 2).map(([k, cnt]) => {
+      const km = getKondisiMeta(k);
+      return `<span class="badge-kondisi ${km.cls}">${esc(km.full)} · ${cnt}</span>`;
+    }).join('');
+    return `
+    <div class="col"><div class="fcard" role="button" tabindex="0" data-folder="${esc(f.name)}">
+      <div class="fmedia">
+        ${mediaHtml}
+        <span class="fbadge-items"><i class="bi bi-folder-fill"></i>${f.items.length} ${esc(itemLabel)}</span>
+        <span class="fbadge-units">${f.totalUnits} ${esc(unitLabel)}</span>
+        <div class="fhint">${esc(folderHint)} <i class="bi bi-arrow-right ms-1"></i></div>
+      </div>
+      <div class="p-3 d-flex align-items-center justify-content-between gap-2">
+        <div class="d-flex align-items-center gap-2 min-w-0">
+          <span class="ficon"><i class="bi bi-folder-fill"></i></span>
+          <div class="min-w-0">
+            <h3 class="h6 fw-bold mb-0 text-truncate">${esc(f.name)}</h3>
+            <div class="small text-secondary">${f.items.length} ${esc(itemLabel)} · ${f.totalUnits} ${esc(unitLabel)}</div>
+          </div>
+        </div>
+        <div class="d-flex align-items-center gap-1 flex-none">
+          <button type="button" class="card-del-btn" data-del-folder="${esc(f.name)}" title="${esc(delFolderTitle)} ${esc(f.name)}" aria-label="${esc(delFolderTitle)} ${esc(f.name)}"><i class="bi bi-trash3"></i></button>
+          <span class="fgo"><i class="bi bi-arrow-right"></i></span>
+        </div>
+      </div>
+      ${condBadges ? `<div class="px-3 pb-3 d-flex flex-wrap gap-1">${condBadges}</div>` : ''}
+    </div></div>`;
+  }).join('') + '</div>';
+}
+window.addEventListener('hsi:langchange', () => {
+  render();
+  if (current && $('mDet').classList.contains('show')) showDetail(current);
+});
+async function load() { assets = (await api('/api/assets')).data || []; render(); }
+$('q').addEventListener('input', render); $('kondisiFilter').addEventListener('change', render); $('sort').addEventListener('change', render);
+document.addEventListener('keydown', e => { if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); $('q').focus(); } });
+$('list').addEventListener('click', e => {
+  const df = e.target.closest('[data-del-folder]');
+  if (df) { e.stopPropagation(); return askDeleteFolder(df.dataset.delFolder); }
+  const da = e.target.closest('[data-del-asset]');
+  if (da) { e.stopPropagation(); const a = assets.find(x => x.code === da.dataset.delAsset); if (a) askDeleteAsset(a); return; }
+  const f = e.target.closest('[data-folder]');
+  if (f) return setFolder(f.dataset.folder);
+  const c = e.target.closest('[data-open]');
+  if (c) showDetail(assets.find(a => a.code === c.dataset.open));
+});
+$('list').addEventListener('keydown', e => {
+  if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest('button')) {
+    const f = e.target.closest('[data-folder]');
+    if (f) { e.preventDefault(); return setFolder(f.dataset.folder); }
+    const c = e.target.closest('[data-open]');
+    if (c) { e.preventDefault(); showDetail(assets.find(a => a.code === c.dataset.open)); }
+  }
+});
+
+// ---------- detail & slider foto ----------
+let slideGo = null;
+function initDetailSlider(container, photos, altText) {
+  if (!photos.length) { container.innerHTML = '<div class="det-slider"></div>'; slideGo = null; return; }
+  const many = photos.length > 1;
+  container.innerHTML = `
+    <div class="det-slider" id="detSlider">
+      <div class="det-track" id="detTrack">
+        ${photos.map((src, i) => `<div class="det-slide"><img src="${esc(src)}" alt="${esc(altText)} (${i + 1})"></div>`).join('')}
+      </div>
+      ${many ? `
+        <span class="det-count" id="detCount">1 / ${photos.length}</span>
+        <button type="button" class="det-nav prev" id="detPrev" aria-label="Foto sebelumnya"><i class="bi bi-chevron-left"></i></button>
+        <button type="button" class="det-nav next" id="detNext" aria-label="Foto berikutnya"><i class="bi bi-chevron-right"></i></button>
+        <div class="det-dots" id="detDots">
+          ${photos.map((_, i) => `<button type="button" class="${i === 0 ? 'active' : ''}" data-slide="${i}" aria-label="Foto ${i + 1}"></button>`).join('')}
+        </div>` : ''}
+    </div>
+    ${many ? `
+      <div class="det-thumbs" id="detThumbs" aria-label="Slide bar foto aset">
+        ${photos.map((src, i) => `<button type="button" class="det-thumb ${i === 0 ? 'active' : ''}" data-slide="${i}" aria-label="Pilih foto ${i + 1}"><img src="${esc(src)}" alt=""></button>`).join('')}
+      </div>` : ''}`;
+
+  if (!many) { slideGo = null; return; }
+
+  let idx = 0;
+  const track = $('detTrack');
+  const count = $('detCount');
+  const slider = $('detSlider');
+  const dots = [...container.querySelectorAll('#detDots button')];
+  const thumbs = [...container.querySelectorAll('#detThumbs button')];
+
+  function go(nextIdx) {
+    idx = (nextIdx + photos.length) % photos.length;
+    track.style.transform = `translateX(-${idx * 100}%)`;
+    count.textContent = `${idx + 1} / ${photos.length}`;
+    dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+    thumbs.forEach((t, i) => {
+      const on = i === idx;
+      t.classList.toggle('active', on);
+      if (on) t.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    });
+  }
+  slideGo = go;
+
+  $('detPrev').onclick = () => go(idx - 1);
+  $('detNext').onclick = () => go(idx + 1);
+  dots.forEach(d => d.onclick = () => go(+d.dataset.slide));
+  thumbs.forEach(t => t.onclick = () => go(+t.dataset.slide));
+
+  let startX = null;
+  slider.addEventListener('pointerdown', e => { if (!e.target.closest('button')) startX = e.clientX; });
+  slider.addEventListener('pointerup', e => {
+    if (startX === null) return;
+    const dx = e.clientX - startX;
+    startX = null;
+    if (Math.abs(dx) > 35) go(dx < 0 ? idx + 1 : idx - 1);
+  });
+  slider.addEventListener('pointercancel', () => { startX = null; });
+}
+
+document.addEventListener('keydown', e => {
+  if (!slideGo || !$('mDet').classList.contains('show')) return;
+  if (e.key === 'ArrowLeft') { e.preventDefault(); const cur = [...document.querySelectorAll('#detDots button')].findIndex(b => b.classList.contains('active')); slideGo(cur - 1); }
+  if (e.key === 'ArrowRight') { e.preventDefault(); const cur = [...document.querySelectorAll('#detDots button')].findIndex(b => b.classList.contains('active')); slideGo(cur + 1); }
+});
+
+function showDetail(a) {
+  current = a;
+  const photos = (a.photos && a.photos.length) ? a.photos : (a.photoPath ? [a.photoPath] : []);
+  const km = getKondisiMeta(a.kondisi);
+  $('detBody').innerHTML = `<div class="row g-4 align-items-start">
+    <div class="col-md-6" id="detMedia"></div>
+    <div class="col-md-6">
+      <span class="code mb-2">${esc(a.code)}</span>
+      <h3 class="h4 fw-bold mt-2">${esc(a.name)}</h3>
+      <dl class="row mb-3">
+        <dt class="col-5">${esc(HSI_I18N.t('ga.catLabel', 'Jenis / Folder'))}</dt><dd class="col-7"><button type="button" class="folder-chip" id="detGoFolder"><i class="bi bi-folder2-open"></i><span>${esc(getCategory(a))}</span></button></dd>
+        <dt class="col-5">${esc(HSI_I18N.t('ga.qtyLabel'))}</dt><dd class="col-7">${a.quantity} ${esc(HSI_I18N.t('portal.unit'))}</dd>
+        <dt class="col-5">${esc(HSI_I18N.t('ga.condLabel'))}</dt><dd class="col-7"><span class="badge-kondisi ${km.cls}">${esc(km.full)}</span></dd>
+        <dt class="col-5">${esc(HSI_I18N.t('ga.locLabel'))}</dt><dd class="col-7">${a.lokasi ? `<i class="bi bi-geo-alt me-1"></i>${esc(a.lokasi)}` : '<span class="text-secondary">-</span>'}</dd>
+        <dt class="col-5">${esc(HSI_I18N.t('ga.lblCreated'))}</dt><dd class="col-7">${esc(fmt(a.createdAt))}</dd>
+        <dt class="col-5">${esc(HSI_I18N.t('ga.lblBy'))}</dt><dd class="col-7">${esc(a.createdBy)}</dd>
+        ${a.updatedAt ? `<dt class="col-5">${esc(HSI_I18N.t('ga.lblUpdated'))}</dt><dd class="col-7">${esc(fmt(a.updatedAt))}</dd>` : ''}
+      </dl>
+      <div class="det-qr-card">
+        <img class="det-qr" src="/api/assets/${esc(a.code)}/qr" alt="QR ${esc(a.code)}">
+        <div class="code" style="font-size:.76rem">${esc(a.code)}</div>
+        <div class="small fw-semibold text-center text-truncate" style="max-width:170px">${esc(a.name)}</div>
+      </div>
+    </div></div>`;
+  initDetailSlider($('detMedia'), photos, a.name);
+  $('detGoFolder').onclick = () => { modal('mDet').hide(); setFolder(getCategory(a)); };
+  modal('mDet').show();
+}
+
+function wrapCanvasLines(ctx, text, maxWidth, maxLines) {
+  const words = String(text || '').split(/\s+/).filter(Boolean);
+  const lines = [];
+  let line = '';
+  for (const w of words) {
+    const test = line ? `${line} ${w}` : w;
+    if (ctx.measureText(test).width <= maxWidth) { line = test; continue; }
+    if (line) lines.push(line);
+    line = w;
+    if (lines.length === maxLines - 1) break;
+  }
+  if (line && lines.length < maxLines) lines.push(line);
+  return lines.length ? lines : [''];
+}
+
+async function downloadLabeledQr(a) {
+  if (!a) return;
+  const btn = $('dDl');
+  btn.disabled = true;
+  try {
+    const res = await fetch(`/api/assets/${encodeURIComponent(a.code)}/qr`);
+    if (res.status === 401) { location.href = '/login'; return; }
+    if (!res.ok) throw new Error('QR gagal dimuat');
+    const blob = await res.blob();
+    const imgUrl = URL.createObjectURL(blob);
+    const qrImg = await new Promise((resolve, reject) => {
+      const im = new Image();
+      im.onload = () => resolve(im);
+      im.onerror = reject;
+      im.src = imgUrl;
+    });
+    URL.revokeObjectURL(imgUrl);
+
+    const W = 560, qrSize = 400;
+    const probe = document.createElement('canvas').getContext('2d');
+    probe.font = '700 26px "IBM Plex Sans", system-ui, sans-serif';
+    const nameLines = wrapCanvasLines(probe, a.name, W - 72, 3);
+    const H = 64 + qrSize + 24 + 48 + 18 + (nameLines.length * 34) + (a.lokasi ? 28 : 0) + 34;
+
+    const canvas = document.createElement('canvas');
+    canvas.width = W; canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = '#C9DCF5';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(2, 2, W - 4, H - 4);
+
+    // Header brand
+    ctx.fillStyle = '#0066CC';
+    ctx.font = '700 15px "IBM Plex Sans", system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('PT SHELTER INDONESIA · LABEL ASET', W / 2, 42);
+
+    // QR Code (sharp pixels)
+    const qrX = (W - qrSize) / 2, qrY = 60;
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(qrImg, qrX, qrY, qrSize, qrSize);
+
+    // Stiker kode barang
+    const boxY = qrY + qrSize + 18, boxW = 360, boxH = 46, boxX = (W - boxW) / 2;
+    ctx.fillStyle = '#EBF5FF';
+    ctx.fillRect(boxX, boxY, boxW, boxH);
+    ctx.strokeStyle = '#009DF0';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(boxX, boxY, boxW, boxH);
+    ctx.fillStyle = '#0066CC';
+    ctx.fillRect(boxX, boxY, 8, boxH);
+
+    ctx.fillStyle = '#041E63';
+    ctx.font = '600 24px "IBM Plex Mono", monospace';
+    ctx.fillText(a.code, W / 2, boxY + 31);
+
+    // Nama barang
+    let y = boxY + boxH + 38;
+    ctx.font = '700 26px "IBM Plex Sans", system-ui, sans-serif';
+    ctx.fillStyle = '#041E63';
+    for (const line of nameLines) {
+      ctx.fillText(line, W / 2, y);
+      y += 34;
+    }
+
+    if (a.lokasi) {
+      ctx.font = '500 16px "IBM Plex Sans", system-ui, sans-serif';
+      ctx.fillStyle = '#5B6B76';
+      ctx.fillText(`Lokasi: ${a.lokasi}`, W / 2, y + 2);
+    }
+
+    const outBlob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+    const dlUrl = URL.createObjectURL(outBlob);
+    const link = document.createElement('a');
+    const safeName = String(a.name || 'aset').replace(/[^a-zA-Z0-9_-]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 40) || 'aset';
+    link.href = dlUrl;
+    link.download = `${a.code}_${safeName}.png`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(dlUrl), 1000);
+    toast(`QR ${a.code} (${a.name}) berhasil diunduh.`);
+  } catch {
+    toast('Gagal membuat file QR.', 'danger');
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+$('dDl').onclick = () => downloadLabeledQr(current);
+$('dCopy').onclick = async () => { try { await navigator.clipboard.writeText(current.code); toast('Kode disalin: ' + current.code); } catch { toast('Tidak bisa menyalin otomatis.', 'warning'); } };
+$('dEdit').onclick = () => {
+  modal('mDet').hide();
+  $('eCategory').value = getCategory(current);
+  $('eName').value = current.name;
+  $('eQty').value = current.quantity;
+  $('eKondisi').value = current.kondisi || 'Baik';
+  $('eLokasi').value = current.lokasi || '';
+  editKeepPhotos = [...((current.photos && current.photos.length) ? current.photos : (current.photoPath ? [current.photoPath] : []))];
+  clearFileItems(editNewFiles);
+  $('ePhoto').value = '';
+  $('eMsg').classList.add('d-none');
+  renderEditPreviews();
+  setTimeout(() => modal('mEdit').show(), 300);
+};
+$('dPrint').onclick = () => {
+  $('printArea').innerHTML = `<img class="q" alt=""><div class="c">${esc(current.code)}</div><div class="n">${esc(current.name)}</div><img class="lg" src="/logo.jpeg" alt="PT SHELTER INDONESIA">`;
+  const img = $('printArea').querySelector('img');
+  img.onload = () => window.print();
+  img.src = `/api/assets/${current.code}/qr`;
+};
+let pendingDelAction = null;
+function askDeleteAsset(a) {
+  if (!a) return;
+  $('cdTitle').textContent = HSI_I18N.t('ga.delItemTitle', 'Hapus aset');
+  $('cdTarget').textContent = `${a.name} (${a.code})`;
+  $('cdWarn').textContent = HSI_I18N.t('ga.delItemWarn', 'Data aset dan foto ini akan dihapus permanen.');
+  pendingDelAction = async () => {
+    const j = await api(`/api/assets/${encodeURIComponent(a.code)}`, { method: 'DELETE' });
+    if (!j.success) return toast(j.message, 'danger');
+    if ($('mDet').classList.contains('show')) modal('mDet').hide();
+    toast(j.message || 'Aset dihapus.');
+    await load();
+    if (currentFolder && !assets.some(x => getCategory(x).toLowerCase() === currentFolder.toLowerCase())) {
+      setFolder(null);
+    }
+  };
+  modal('mConfirmDel').show();
+}
+function askDeleteFolder(folderName) {
+  const items = assets.filter(x => getCategory(x).toLowerCase() === String(folderName || '').toLowerCase());
+  const units = items.reduce((s, x) => s + (x.quantity || 0), 0);
+  $('cdTitle').textContent = HSI_I18N.t('ga.delFolderTitle', 'Hapus folder');
+  $('cdTarget').textContent = `${folderName} (${items.length} ${HSI_I18N.t('ga.itemsLabel', 'data')} · ${units} ${HSI_I18N.t('portal.unit', 'unit')})`;
+  $('cdWarn').textContent = HSI_I18N.t('ga.delFolderWarn', 'Seluruh data aset dan foto di dalam folder ini akan dihapus permanen.');
+  pendingDelAction = async () => {
+    const j = await api(`/api/assets/folder/${encodeURIComponent(folderName)}`, { method: 'DELETE' });
+    if (!j.success) return toast(j.message, 'danger');
+    toast(j.message || 'Folder dihapus.');
+    if (currentFolder && currentFolder.toLowerCase() === String(folderName || '').toLowerCase()) {
+      currentFolder = null;
+      history.replaceState(null, '', '/ga');
+    }
+    await load();
+  };
+  modal('mConfirmDel').show();
+}
+$('cdYes').onclick = async () => {
+  if (!pendingDelAction) return;
+  const act = pendingDelAction;
+  $('cdYes').disabled = true; $('cdSp').classList.remove('d-none');
+  try {
+    await act();
+    modal('mConfirmDel').hide();
+    pendingDelAction = null;
+  } catch (x) {
+    if (x.message !== '401') toast('Gagal menghapus data.', 'danger');
+  } finally {
+    $('cdYes').disabled = false; $('cdSp').classList.add('d-none');
+  }
+};
+$('dDel').onclick = () => askDeleteAsset(current);
+
+// ---------- helper multi-foto (tambah & edit) ----------
+const MAX_PHOTOS = 10;
+const VALID_MIMES = new Set(['image/jpeg', 'image/jpg', 'image/pjpeg', 'image/png', 'image/webp']);
+let addFiles = [];
+let editKeepPhotos = [];
+let editNewFiles = [];
+
+function clearFileItems(arr) {
+  arr.forEach(item => URL.revokeObjectURL(item.url));
+  arr.length = 0;
+}
+
+function appendSelectedFiles(fileList, targetArr, currentTotal, onErr) {
+  for (const file of fileList) {
+    if (!VALID_MIMES.has(file.type)) { onErr('Format foto harus JPG, PNG, atau WEBP.'); continue; }
+    if (file.size > 5 * 1024 * 1024) { onErr(`Ukuran "${file.name}" melebihi 5 MB.`); continue; }
+    if (currentTotal + targetArr.length >= MAX_PHOTOS) { onErr(`Maksimal ${MAX_PHOTOS} foto per aset.`); break; }
+    targetArr.push({ file, url: URL.createObjectURL(file) });
+  }
+}
+
+function renderPreviewItems(container, countEl, items, onRemove) {
+  countEl.textContent = items.length ? `${items.length} foto dipilih` : '';
+  if (!items.length) { container.classList.add('d-none'); container.innerHTML = ''; return; }
+  container.classList.remove('d-none');
+  container.innerHTML = items.map((item, i) => `
+    <div class="prev-item">
+      <img src="${esc(item.url)}" alt="Pratinjau foto ${i + 1}">
+      ${i === 0 ? '<span class="tag-cover">Utama</span>' : ''}
+      <button type="button" class="rm" data-rm="${i}" aria-label="Hapus foto ${i + 1}">&times;</button>
+    </div>`).join('');
+  container.querySelectorAll('[data-rm]').forEach(btn => {
+    btn.onclick = () => onRemove(+btn.dataset.rm);
+  });
+}
+
+function bindDropZone(dropEl, inputEl, onFiles) {
+  inputEl.onchange = () => { if (inputEl.files.length) onFiles(inputEl.files); inputEl.value = ''; };
+  ['dragenter', 'dragover'].forEach(ev => dropEl.addEventListener(ev, e => { e.preventDefault(); dropEl.classList.add('over'); }));
+  ['dragleave', 'drop'].forEach(ev => dropEl.addEventListener(ev, e => { e.preventDefault(); dropEl.classList.remove('over'); }));
+  dropEl.addEventListener('drop', e => { if (e.dataTransfer.files.length) onFiles(e.dataTransfer.files); });
+}
+
+function renderAddPreviews() {
+  renderPreviewItems($('addPreviews'), $('aPhotoCount'), addFiles, (idx) => {
+    const [removed] = addFiles.splice(idx, 1);
+    if (removed) URL.revokeObjectURL(removed.url);
+    renderAddPreviews();
+  });
+}
+
+function renderEditPreviews() {
+  const combined = [
+    ...editKeepPhotos.map((url, idx) => ({ url, kind: 'keep', idx })),
+    ...editNewFiles.map((item, idx) => ({ url: item.url, kind: 'new', idx }))
+  ];
+  renderPreviewItems($('editPreviews'), $('ePhotoCount'), combined, (pos) => {
+    const picked = combined[pos];
+    if (!picked) return;
+    if (picked.kind === 'keep') editKeepPhotos.splice(picked.idx, 1);
+    else {
+      const [removed] = editNewFiles.splice(picked.idx, 1);
+      if (removed) URL.revokeObjectURL(removed.url);
+    }
+    renderEditPreviews();
+  });
+}
+
+// ---------- tambah aset ----------
+function abbreviateNameClient(name) {
+  const words = String(name || '').toUpperCase().replace(/[^A-Z0-9\s]+/g, ' ').trim().split(/\s+/).filter(Boolean);
+  if (!words.length) return '...';
+  if (words.length >= 2) return words.slice(0, 4).map(w => w[0]).join('');
+  const w = words[0];
+  if (w.length <= 3) return w;
+  const consonants = w[0] + w.slice(1).replace(/[AEIOU]/g, '');
+  return consonants.length >= 3 ? consonants.slice(0, 3) : w.slice(0, 3);
+}
+function updateAddCodePreview() {
+  const source = $('aCategory').value.trim() || $('aName').value.trim();
+  const abbr = abbreviateNameClient(source);
+  const year = Math.max(new Date().getFullYear(), 2027);
+  if (abbr === '...') {
+    $('aCodePreview').textContent = `AST-...-${year}-0001`;
+    return;
+  }
+  const prefix = `AST-${abbr}-${year}-`;
+  const maxNum = assets
+    .filter(a => String(a.code || '').startsWith(prefix))
+    .reduce((m, a) => Math.max(m, parseInt(String(a.code).slice(prefix.length), 10) || 0), 0);
+  const nextSeq = String(maxNum + 1).padStart(4, '0');
+  $('aCodePreview').textContent = `${prefix}${nextSeq}`;
+}
+function resetAdd(prefillCategory = '') {
+  $('fAdd').reset();
+  clearFileItems(addFiles);
+  $('aPhoto').value = '';
+  $('aMsg').classList.add('d-none');
+  categoryTouched = !!prefillCategory;
+  if (prefillCategory) $('aCategory').value = prefillCategory;
+  updateAddCodePreview();
+  renderAddPreviews();
+}
+function openAddModal(prefillCategory = currentFolder || '') {
+  resetAdd(prefillCategory);
+  modal('mAdd').show();
+}
+$('btnAdd').onclick = () => openAddModal(currentFolder || '');
+$('mAdd').addEventListener('shown.bs.modal', () => ($('aCategory').value ? $('aName') : $('aCategory')).focus());
+$('aCategory').addEventListener('input', () => {
+  categoryTouched = !!$('aCategory').value.trim();
+  updateAddCodePreview();
+});
+$('aName').addEventListener('input', () => {
+  if (!categoryTouched) {
+    const firstWord = $('aName').value.trim().split(/\s+/)[0] || '';
+    $('aCategory').value = firstWord ? firstWord.replace(/\b\w/g, c => c.toUpperCase()) : '';
+  }
+  updateAddCodePreview();
+});
+document.querySelectorAll('[data-step]').forEach(b => b.onclick = () => { $('aQty').value = Math.max(1, (parseInt($('aQty').value) || 1) + +b.dataset.step); });
+document.querySelectorAll('[data-estep]').forEach(b => b.onclick = () => { $('eQty').value = Math.max(1, (parseInt($('eQty').value) || 1) + +b.dataset.estep); });
+
+bindDropZone($('drop'), $('aPhoto'), (files) => {
+  $('aMsg').classList.add('d-none');
+  appendSelectedFiles(files, addFiles, 0, (t) => { $('aMsg').textContent = t; $('aMsg').classList.remove('d-none'); });
+  renderAddPreviews();
+});
+
+$('fAdd').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const m = $('aMsg'); m.classList.add('d-none');
+  const err = (t) => { m.textContent = t; m.classList.remove('d-none'); };
+  if (!$('aName').value.trim()) return err('Nama aset wajib diisi.');
+  if (!addFiles.length) return err('Minimal 1 foto aset wajib diunggah.');
+  const fd = new FormData();
+  const catVal = normalizeCat($('aCategory').value, $('aName').value);
+  fd.append('category', catVal);
+  fd.append('name', $('aName').value.trim());
+  fd.append('quantity', $('aQty').value);
+  fd.append('kondisi', $('aKondisi').value);
+  fd.append('lokasi', $('aLokasi').value.trim());
+  addFiles.forEach(item => fd.append('photos', item.file));
+
+  $('aSave').disabled = true; $('aSp').classList.remove('d-none');
+  try {
+    const j = await api('/api/assets', { method: 'POST', body: fd });
+    if (!j.success) return err(j.message);
+    modal('mAdd').hide(); clearFileItems(addFiles);
+    assets = (await api('/api/assets')).data || [];
+    setFolder(getCategory(j.data));
+    toast(j.message);
+    showDetail(j.data);
+  } catch (x) { if (x.message !== '401') err('Gagal menyimpan aset.'); }
+  finally { $('aSave').disabled = false; $('aSp').classList.add('d-none'); }
+});
+
+// ---------- edit aset ----------
+bindDropZone($('eDrop'), $('ePhoto'), (files) => {
+  $('eMsg').classList.add('d-none');
+  appendSelectedFiles(files, editNewFiles, editKeepPhotos.length, (t) => { $('eMsg').textContent = t; $('eMsg').classList.remove('d-none'); });
+  renderEditPreviews();
+});
+
+$('fEdit').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const m = $('eMsg'); m.classList.add('d-none');
+  const err2 = (t) => { m.textContent = t; m.classList.remove('d-none'); };
+  if (!$('eName').value.trim()) return err2('Nama aset wajib diisi.');
+  if (editKeepPhotos.length + editNewFiles.length === 0) return err2('Minimal harus ada 1 foto aset.');
+
+  const fd = new FormData();
+  const catVal = normalizeCat($('eCategory').value, $('eName').value);
+  fd.append('category', catVal);
+  fd.append('name', $('eName').value.trim());
+  fd.append('quantity', $('eQty').value);
+  fd.append('kondisi', $('eKondisi').value);
+  fd.append('lokasi', $('eLokasi').value.trim());
+  fd.append('keepPhotos', JSON.stringify(editKeepPhotos));
+  editNewFiles.forEach(item => fd.append('photos', item.file));
+
+  $('eSave').disabled = true; $('eSp').classList.remove('d-none');
+  try {
+    const j = await api(`/api/assets/${current.code}`, { method: 'PATCH', body: fd });
+    if (!j.success) return err2(j.message);
+    modal('mEdit').hide(); clearFileItems(editNewFiles);
+    assets = (await api('/api/assets')).data || [];
+    if (currentFolder) setFolder(getCategory(j.data));
+    else render();
+    toast(j.message);
+    const updated = assets.find(a => a.code === current.code);
+    if (updated) showDetail(updated);
+  } catch (x) { if (x.message !== '401') err2('Gagal menyimpan perubahan.'); }
+  finally { $('eSave').disabled = false; $('eSp').classList.add('d-none'); }
+});
+
+// ---------- scan ----------
+let scanner = null, pending = null;
+const CODE_RE = /AST-(?:[A-Z0-9]{1,8}-)?\d{4}-\d{4}/i;
+const sErr = (t) => { $('sMsg').textContent = t; $('sMsg').classList.remove('d-none'); };
+async function stopScanner() { if (scanner) { try { if (scanner.isScanning) await scanner.stop(); scanner.clear(); } catch {} scanner = null; } }
+async function lookup(raw) {
+  $('sMsg').classList.add('d-none');
+  const m = String(raw).match(CODE_RE);
+  if (!m) { sErr('QR ini bukan kode aset.'); return false; }
+  const j = await api(`/api/assets/${m[0].toUpperCase()}`);
+  if (!j.success) { sErr(j.message); return false; }
+  pending = j.data; modal('mScan').hide(); return true;
+}
+$('btnScan').onclick = () => { $('manual').value = ''; $('sMsg').classList.add('d-none'); modal('mScan').show(); };
+$('mScan').addEventListener('shown.bs.modal', async () => {
+  try {
+    scanner = new Html5Qrcode('reader');
+    let busy = false;
+    await scanner.start({ facingMode: 'environment' }, { fps: 10, qrbox: { width: 240, height: 240 } },
+      async (text) => { if (busy) return; busy = true; if (!(await lookup(text))) setTimeout(() => busy = false, 1500); });
+  } catch { sErr('Kamera tidak bisa dibuka. Pastikan izin kamera aktif dan akses lewat localhost/HTTPS. Kamu tetap bisa ketik kode atau pilih foto QR.'); }
+});
+$('mScan').addEventListener('hidden.bs.modal', async () => { await stopScanner(); if (pending) { const a = pending; pending = null; showDetail(a); } });
+$('btnManual').onclick = () => lookup($('manual').value.trim());
+$('manual').addEventListener('keydown', e => { if (e.key === 'Enter') lookup($('manual').value.trim()); });
+$('qrFile').onchange = async (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  try { await stopScanner(); const t = new Html5Qrcode('reader'); const text = await t.scanFile(f, false); t.clear(); await lookup(text); }
+  catch { sErr('QR tidak terbaca dari foto itu.'); }
+  e.target.value = '';
+};
+
+// ---------- start ----------
+skeleton();
+const initialParams = new URLSearchParams(location.search);
+if (initialParams.get('folder')) {
+  currentFolder = normalizeCat(initialParams.get('folder'));
+}
+load().then(() => {
+  const p = new URLSearchParams(location.search);
+  if (p.get('code')) {
+    const a = assets.find(x => x.code === p.get('code'));
+    if (a) {
+      setFolder(getCategory(a), false);
+      history.replaceState({ folder: currentFolder }, '', `/ga?folder=${encodeURIComponent(currentFolder)}`);
+      showDetail(a);
+    }
+  } else if (p.get('action') === 'scan') {
+    history.replaceState(null, '', '/ga');
+    $('btnScan').click();
+  } else if (p.get('action') === 'add') {
+    history.replaceState(null, '', '/ga');
+    openAddModal('');
+  }
+});
+</script>
+<script src="/team-members.js"></script>
+<script src="/site-footer.js"></script>
+<script src="/nav-dock.js"></script>
+</body>
+</html>

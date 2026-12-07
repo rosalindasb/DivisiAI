@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Talent Pool Dashboard - PT Shelter Indonesia</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="icon" type="image/jpeg" href="/logo.jpeg">
+  <link rel="stylesheet" href="style.css">
+  <script src="/theme.js"></script>
+</head>
+<body data-i18n-title="rec.pageTitle" class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Top Navigation Bar -->
+  <header class="bg-white/90 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between gap-2.5 min-h-[64px] py-2">
+        
+        <!-- Brand Logo & Title -->
+        <div class="flex items-center gap-3 min-w-0">
+          <img src="/logo.jpeg" alt="PT SHELTER INDONESIA" class="h-8 w-auto rounded-md bg-white px-1.5 py-0.5 object-contain border border-slate-200 shadow-sm shrink-0">
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="font-bold text-base sm:text-lg text-slate-900 tracking-tight truncate">Talent Pool Dashboard</h1>
+              <span class="bg-sky-100 text-blue-900 text-[11px] font-semibold px-2 py-0.5 rounded-full border border-sky-300 whitespace-nowrap">
+                AI Filter Active
+              </span>
+            </div>
+            <p class="text-xs text-slate-500 truncate" data-i18n="rec.brandSub">PT Shelter Indonesia · Sistem Rekrutmen & Talent Pool</p>
+          </div>
+        </div>
+
+        <!-- Integrated Email & Action Buttons -->
+        <div class="flex items-center gap-2 shrink-0">
+          <div data-hsi-theme-mount></div>
+          <div data-hsi-lang-mount></div>
+          <!-- Integrated Email Badge -->
+          <div class="hidden xl:flex items-center gap-2 bg-slate-100 border border-slate-200 px-3 py-1.5 rounded-lg text-xs">
+            <span class="w-2 h-2 rounded-full bg-sky-500 animate-pulse shrink-0"></span>
+            <span class="text-slate-500 font-medium" data-i18n="rec.integrated">Terintegrasi:</span>
+            <span class="font-semibold text-slate-800 max-w-[230px] truncate" id="integratedEmailText">habibishelterindonesia@gmail.com</span>
+          </div>
+
+          <!-- Sync Email Button -->
+          <button id="btnSyncEmail" onclick="syncEmail()" class="inline-flex items-center gap-2 bg-[#0066CC] hover:bg-[#044494] text-white px-3.5 py-2 rounded-lg text-xs font-semibold transition-all shadow-sm shadow-blue-600/30 active:scale-95 whitespace-nowrap">
+            <i class="fa-solid fa-rotate" id="syncIcon"></i>
+            <span data-i18n="rec.syncBtn">Tarik Email Baru</span>
+          </button>
+
+
+          <!-- Email Settings Button -->
+          <button onclick="openModal('settingsModal')" title="Pengaturan Email IMAP" class="p-2 text-slate-500 hover:text-slate-800 hover:bg-slate-100 rounded-lg transition-colors border border-slate-200">
+            <i class="fa-solid fa-gear"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-[1380px] w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-10 space-y-5">
+
+    <!-- Information Banner: Rules & Requirements -->
+    <div class="bg-gradient-to-r from-[#041E63] via-[#0058BD] to-[#009DF0] text-white rounded-2xl p-5 sm:p-6 shadow-md border border-sky-400/30">
+      <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="flex items-center gap-2 text-sky-200 font-bold text-xs uppercase tracking-wider">
+            <i class="fa-solid fa-microchip"></i> <span data-i18n="rec.bannerTag">Sistem Rekrutmen Otomatis</span>
+          </div>
+          <h2 class="text-xl font-bold tracking-tight" data-i18n="rec.bannerTitle">Manajemen Lamaran & Filter AI</h2>
+          <p class="text-sm text-sky-100/90 max-w-3xl leading-relaxed" data-i18n-html="rec.bannerDesc">
+            Email masuk diproses otomatis dengan filter AI. Satu pelamar dapat melamar ke beberapa posisi dengan <strong>subject berbeda</strong>. Lamaran dengan <strong>subject yang sama</strong> akan otomatis ditandai sebagai <span class="bg-white/20 text-white px-2 py-0.5 rounded text-xs font-semibold border border-white/25">Duplikat</span>.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 shrink-0">
+          <button onclick="resetData()" class="text-xs bg-white/15 hover:bg-white/25 text-white border border-white/30 px-3.5 py-2 rounded-lg font-medium transition-colors whitespace-nowrap">
+            <i class="fa-solid fa-arrow-rotate-left mr-1.5"></i> <span data-i18n="rec.resetSample">Reset Sample Data</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Metric / Stats Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      
+      <!-- Total Pelamar -->
+      <div class="stat-card bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500" data-i18n="rec.statTotalLabel">Total Email Masuk</p>
+          <h3 class="text-2xl font-bold text-slate-900 mt-1" id="statTotal">0</h3>
+          <p class="text-[11px] text-slate-400 mt-0.5" data-i18n="rec.statTotalSub">Semua pengiriman email/CV</p>
+        </div>
+        <div class="stat-icon w-12 h-12 rounded-xl bg-blue-50 text-[#0066CC] flex items-center justify-center text-xl">
+          <i class="fa-solid fa-envelope-open-text"></i>
+        </div>
+      </div>
+
+      <!-- Valid / Diterima -->
+      <div class="stat-card bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-[#0066CC]" data-i18n="rec.statValidLabel">Lolos Filter AI (Valid)</p>
+          <h3 class="text-2xl font-bold text-[#041E63] mt-1" id="statAccepted">0</h3>
+          <p class="text-[11px] text-[#0066CC]/80 mt-0.5" data-i18n="rec.statValidSub">Subjek unik / multi-posisi valid</p>
+        </div>
+        <div class="stat-icon w-12 h-12 rounded-xl bg-sky-50 text-[#009DF0] flex items-center justify-center text-xl">
+          <i class="fa-solid fa-circle-check"></i>
+        </div>
+      </div>
+
+      <!-- Duplikat Terfilter -->
+      <div class="stat-card bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-amber-600" data-i18n="rec.statDupLabel">Duplikat Terfilter AI</p>
+          <h3 class="text-2xl font-bold text-amber-700 mt-1" id="statDuplicate">0</h3>
+          <p class="text-[11px] text-amber-600/80 mt-0.5" data-i18n="rec.statDupSub">Subjek sama dari pengirim sama</p>
+        </div>
+        <div class="stat-icon w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl">
+          <i class="fa-solid fa-filter-circle-xmark"></i>
+        </div>
+      </div>
+
+      <!-- Posisi Tersedia -->
+      <div class="stat-card bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-blue-700" data-i18n="rec.statPosLabel">Variasi Posisi / Subject</p>
+          <h3 class="text-2xl font-bold text-[#041E63] mt-1" id="statPositions">0</h3>
+          <p class="text-[11px] text-blue-600 mt-0.5" data-i18n="rec.statPosSub">Kategori lowongan terdaftar</p>
+        </div>
+        <div class="stat-icon w-12 h-12 rounded-xl bg-indigo-50 text-[#041E63] flex items-center justify-center text-xl">
+          <i class="fa-solid fa-briefcase"></i>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Filters, Search & Table Card -->
+    <div class="bg-white rounded-xl border border-slate-200 shadow-sm">
+      
+      <!-- Toolbar: Search & Tab Filters -->
+      <div class="p-5 border-b border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4 bg-slate-50/50 rounded-t-xl">
+        
+        <!-- Search Bar -->
+        <div class="relative flex-1 max-w-md">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+          <input 
+            type="text" 
+            id="searchInput" 
+            oninput="handleSearch(this.value)" 
+            data-i18n-placeholder="rec.searchPh"
+            placeholder="Cari nama, email pengirim, atau subject lowongan..." 
+            class="w-full pl-9 pr-4 py-2 bg-white border border-slate-200 rounded-lg text-xs focus:ring-2 focus:ring-sky-500 focus:outline-none transition-all placeholder:text-slate-400"
+          >
+        </div>
+
+        <!-- Filter Status & Filter Posisi -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <!-- Filter Kategori Status -->
+          <div class="inline-flex rounded-lg border border-slate-200 bg-white p-1 text-xs font-medium">
+            <button onclick="setFilterStatus('all')" id="btnFilterAll" data-i18n="rec.filterAll" class="px-3 py-1.5 rounded-md bg-[#0066CC] text-white font-semibold transition-all">
+              Semua
+            </button>
+            <button onclick="setFilterStatus('valid')" id="btnFilterValid" data-i18n="rec.filterValid" class="px-3 py-1.5 rounded-md text-slate-600 hover:text-slate-900 transition-all">
+              Lolos AI
+            </button>
+            <button onclick="setFilterStatus('duplicate')" id="btnFilterDup" data-i18n="rec.filterDup" class="px-3 py-1.5 rounded-md text-slate-600 hover:text-slate-900 transition-all">
+              Duplikat Terfilter
+            </button>
+          </div>
+
+          <!-- Dropdown Posisi (Scrollable) -->
+          <div id="positionDropdown" class="relative">
+            <button
+              type="button"
+              id="positionDropdownBtn"
+              onclick="togglePositionDropdown()"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              class="bg-white border border-slate-200 text-xs rounded-lg px-3 py-2 font-medium text-slate-700 hover:border-slate-300 focus:outline-none focus:ring-2 focus:ring-sky-500 inline-flex items-center justify-between gap-2.5 min-w-[175px] max-w-[230px]"
+            >
+              <span id="positionDropdownLabel" class="truncate" data-i18n="rec.allPositions">Semua Posisi</span>
+              <i id="positionDropdownChevron" class="fa-solid fa-chevron-down text-[10px] text-slate-400 transition-transform duration-150 shrink-0"></i>
+            </button>
+            <div
+              id="positionDropdownMenu"
+              role="listbox"
+              class="hidden absolute left-0 mt-1.5 w-64 bg-white border border-slate-200 rounded-xl shadow-lg z-40 py-1 max-h-60 overflow-y-auto"
+            ></div>
+          </div>
+
+          <!-- Dropdown Filter Tahap Seleksi -->
+          <select id="stageFilterSelect" onchange="handleStageFilter(this.value)" class="bg-white border border-slate-200 text-xs rounded-lg px-3 py-2 font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-500">
+            <option value="all" data-i18n="rec.allStages">Semua Tahap</option>
+            <option value="Baru">Baru</option>
+            <option value="Screening">Screening</option>
+            <option value="Psikotes">Psikotes</option>
+            <option value="Interview">Interview</option>
+            <option value="Diterima">Diterima</option>
+            <option value="Ditolak">Ditolak</option>
+          </select>
+        </div>
+
+      </div>
+
+      <!-- Table Section -->
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs text-slate-600">
+          <thead class="bg-slate-100/75 text-slate-700 uppercase font-semibold tracking-wider text-[11px] border-b border-slate-200">
+            <tr>
+              <th class="py-3.5 px-4 whitespace-nowrap" data-i18n="rec.thCandidate">Kandidat / Pelamar</th>
+              <th class="py-3.5 px-4 whitespace-nowrap" data-i18n="rec.thSubject">Subject Email & Posisi</th>
+              <th class="py-3.5 px-4 whitespace-nowrap" data-i18n="rec.thDate">Tanggal Kirim Email</th>
+              <th class="py-3.5 px-4 whitespace-nowrap" data-i18n="rec.thAi">Status & Analisis AI</th>
+              <th class="py-3.5 px-4 text-center whitespace-nowrap" data-i18n="rec.thStage">Tahap Seleksi</th>
+              <th class="py-3.5 px-4 text-center whitespace-nowrap" data-i18n="rec.thAction">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="applicantTableBody" class="divide-y divide-slate-200 bg-white">
+            <!-- Dynamic rows will be inserted here via JavaScript -->
+            <tr>
+              <td colspan="6" class="py-12 text-center text-slate-400">
+                <i class="fa-solid fa-spinner fa-spin text-2xl text-[#0066CC] mb-2"></i>
+                <p>Memuat data pelamar...</p>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Table Footer / Pagination Info -->
+      <div class="px-5 py-3.5 border-t border-slate-200 bg-slate-50 rounded-b-xl flex items-center justify-between text-xs text-slate-500">
+        <span id="showingCountText">Menampilkan 0 pelamar</span>
+        <span class="text-slate-400 flex items-center gap-1.5">
+          <i class="fa-solid fa-circle-info"></i> <span data-i18n="rec.footerSync">Data otomatis sinkron dengan email masuk</span>
+        </span>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 pt-4 pb-24 text-center text-xs text-slate-500 mt-auto flex items-center justify-center gap-2 px-4">
+    <span>Talent Pool Dashboard &copy; 2026 - Terintegrasi dengan <strong>habibishelterindonesia@gmail.com</strong></span>
+  </footer>
+
+  <!-- ======================== MODALS ======================== -->
+
+  <!-- Modal 1: Body Email Viewer -->
+  <div id="emailModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[85vh] animate-scale-in">
+      
+      <!-- Modal Header -->
+      <div class="p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-sky-100 text-[#0066CC] flex items-center justify-center">
+            <i class="fa-solid fa-envelope-open text-base"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-slate-900 text-sm">Isi Pesan Email Pelamar (Body Email)</h3>
+            <p class="text-xs text-slate-500" id="modalEmailDate">-</p>
+          </div>
+        </div>
+        <button onclick="closeModal('emailModal')" class="w-8 h-8 rounded-lg hover:bg-slate-200 text-slate-400 hover:text-slate-700 flex items-center justify-center transition-colors">
+          <i class="fa-solid fa-xmark text-sm"></i>
+        </button>
+      </div>
+
+      <!-- Email Metadata Details -->
+      <div class="px-6 py-4 bg-slate-100/60 border-b border-slate-200 space-y-1.5 text-xs">
+        <div class="flex">
+          <span class="w-24 font-semibold text-slate-500">Dari:</span>
+          <span class="font-bold text-slate-800" id="modalEmailFrom">-</span>
+        </div>
+        <div class="flex">
+          <span class="w-24 font-semibold text-slate-500">Kepada:</span>
+          <span class="text-slate-700 font-mono">habibishelterindonesia@gmail.com</span>
+        </div>
+        <div class="flex">
+          <span class="w-24 font-semibold text-slate-500">Subject:</span>
+          <span class="font-medium text-[#0066CC]" id="modalEmailSubject">-</span>
+        </div>
+      </div>
+
+      <!-- Email Body Content -->
+      <div class="p-6 overflow-y-auto text-xs leading-relaxed text-slate-700 whitespace-pre-wrap font-sans bg-white flex-1" id="modalEmailBody">
+        -
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="p-4 border-t border-slate-200 bg-slate-50 flex items-center justify-between">
+        <div id="modalEmailAiTag" class="text-xs font-semibold"></div>
+        <button onclick="closeModal('emailModal')" class="px-4 py-2 bg-slate-800 hover:bg-slate-900 text-white rounded-lg text-xs font-semibold transition-colors">
+          Tutup Pesan
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Modal 2: CV Document Viewer -->
+  <div id="cvModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-2xl max-w-4xl w-full shadow-2xl border border-slate-200 overflow-hidden flex flex-col h-[90vh] animate-scale-in">
+      
+      <!-- Modal Header -->
+      <div class="p-4 px-6 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-sky-100 text-[#0066CC] flex items-center justify-center">
+            <i class="fa-solid fa-file-pdf text-base"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-slate-900 text-sm" id="modalCvTitle">Curriculum Vitae Preview</h3>
+            <p class="text-xs text-slate-500" id="modalCvSubtitle">-</p>
+          </div>
+        </div>
+        
+        <div class="flex items-center gap-2">
+          <!-- Direct download button -->
+          <a id="modalCvDownloadLink" href="#" target="_blank" download class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#0066CC] hover:bg-[#044494] text-white text-xs font-semibold rounded-lg transition-colors">
+            <i class="fa-solid fa-download"></i>
+            <span>Unduh File</span>
+          </a>
+          <!-- Open in new tab -->
+          <a id="modalCvNewTabLink" href="#" target="_blank" class="p-2 text-slate-500 hover:text-slate-800 hover:bg-slate-200 rounded-lg text-xs">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+          <button onclick="closeModal('cvModal')" class="w-8 h-8 rounded-lg hover:bg-slate-200 text-slate-400 hover:text-slate-700 flex items-center justify-center transition-colors">
+            <i class="fa-solid fa-xmark text-sm"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Document iframe -->
+      <div class="flex-1 bg-slate-200 relative overflow-hidden">
+        <iframe id="modalCvIframe" src="" class="w-full h-full border-0"></iframe>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Modal 3: Simulate / Uji Filter AI (Live Tester) -->
+  <div id="simulateModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden flex flex-col animate-scale-in">
+      
+      <div class="p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-sky-100 text-[#0066CC] flex items-center justify-center">
+            <i class="fa-solid fa-wand-magic-sparkles text-base"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-slate-900 text-sm">Simulasi Pengiriman Email Lamaran</h3>
+            <p class="text-xs text-slate-500">Uji langsung aturan filter AI & duplikasi Subject</p>
+          </div>
+        </div>
+        <button onclick="closeModal('simulateModal')" class="w-8 h-8 rounded-lg hover:bg-slate-200 text-slate-400 hover:text-slate-700 flex items-center justify-center">
+          <i class="fa-solid fa-xmark text-sm"></i>
+        </button>
+      </div>
+
+      <form id="simulateForm" onsubmit="submitSimulation(event)" class="p-6 space-y-4 text-xs">
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Nama Pelamar</label>
+          <input type="text" id="simName" required placeholder="Contoh: Budi Santoso" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-sky-500 focus:outline-none">
+        </div>
+
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Email Pengirim</label>
+          <input type="email" id="simEmail" required placeholder="Contoh: budi.santoso@gmail.com" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-sky-500 focus:outline-none">
+          <p class="text-[11px] text-slate-400 mt-1">Gunakan email yang sama untuk menguji apakah AI memfilternya saat subject sama atau meloloskannya saat subject beda.</p>
+        </div>
+
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Subject Email</label>
+          <input type="text" id="simSubject" required placeholder="Contoh: Lamaran Pekerjaan - Frontend Developer" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-sky-500 focus:outline-none">
+        </div>
+
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Isi Surat / Body Email</label>
+          <textarea id="simBody" rows="4" placeholder="Tuliskan pesan lamaran pekerjaan di sini..." class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-sky-500 focus:outline-none"></textarea>
+        </div>
+
+        <div class="pt-2 flex justify-end gap-2.5">
+          <button type="button" onclick="closeModal('simulateModal')" class="px-4 py-2 border border-slate-200 text-slate-700 rounded-lg font-semibold hover:bg-slate-100">
+            Batal
+          </button>
+          <button type="submit" id="btnSubmitSim" class="px-5 py-2 bg-[#0066CC] hover:bg-[#044494] text-white rounded-lg font-semibold transition-colors flex items-center gap-2">
+            <i class="fa-solid fa-paper-plane"></i>
+            <span>Kirim & Analisis AI</span>
+          </button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- Modal 4: IMAP Gmail Settings -->
+  <div id="settingsModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden flex flex-col animate-scale-in">
+      
+      <div class="p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-sky-100 text-[#0066CC] flex items-center justify-center">
+            <i class="fa-solid fa-gears text-base"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-slate-900 text-sm">Konfigurasi Integrasi Email Gmail</h3>
+            <p class="text-xs text-slate-500">Koneksi IMAP habibishelterindonesia@gmail.com</p>
+          </div>
+        </div>
+        <button onclick="closeModal('settingsModal')" class="w-8 h-8 rounded-lg hover:bg-slate-200 text-slate-400 hover:text-slate-700 flex items-center justify-center">
+          <i class="fa-solid fa-xmark text-sm"></i>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-4 text-xs">
+        <div class="bg-amber-50 border border-amber-200 text-amber-900 p-3.5 rounded-lg space-y-2">
+          <p class="font-bold flex items-center gap-1.5"><i class="fa-solid fa-key text-amber-600"></i> Cara Mendapatkan Google App Password:</p>
+          <ol class="text-[11px] text-amber-800 leading-relaxed list-decimal list-inside space-y-0.5">
+            <li>Buka Akun Google → <strong>Keamanan (Security)</strong>.</li>
+            <li>Pastikan <strong>Verifikasi 2 Langkah (2-Step Verification)</strong> aktif.</li>
+            <li>Cari menu <strong>Sandi Aplikasi (App Passwords)</strong>.</li>
+            <li>Buat sandi baru untuk nama "Talent Pool", lalu copy <strong>kode 16 huruf</strong> yang dihasilkan.</li>
+          </ol>
+        </div>
+
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Email Target</label>
+          <input type="text" value="habibishelterindonesia@gmail.com" readonly class="w-full p-2.5 bg-slate-100 border border-slate-200 rounded-lg text-slate-500 cursor-not-allowed font-mono">
+        </div>
+
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Google App Password (Sandi Aplikasi)</label>
+          <input type="password" id="inputAppPassword" placeholder="Masukkan 16 karakter App Password..." class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-sky-500 focus:outline-none font-mono tracking-wider">
+          <p class="text-[10px] text-slate-400 mt-1">Contoh format: <span class="font-mono">abcd efgh ijkl mnop</span> (spasi tidak masalah)</p>
+        </div>
+
+        <div class="pt-2 flex justify-end gap-2.5">
+          <button type="button" onclick="closeModal('settingsModal')" class="px-4 py-2 border border-slate-200 text-slate-700 rounded-lg font-semibold hover:bg-slate-100">
+            Tutup
+          </button>
+          <button type="button" onclick="saveAndSyncEmail()" class="px-5 py-2 bg-[#0066CC] hover:bg-[#044494] text-white rounded-lg font-semibold transition-colors flex items-center gap-2">
+            <i class="fa-solid fa-cloud-arrow-down"></i>
+            <span>Simpan & Sinkron Sekarang</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Modal 5: Delete Confirmation Modal -->
+  <div id="deleteModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-2xl max-w-sm w-full shadow-2xl border border-slate-200 overflow-hidden flex flex-col p-6 animate-scale-in text-center">
+      <div class="w-14 h-14 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center text-2xl mx-auto mb-3">
+        <i class="fa-solid fa-trash-can"></i>
+      </div>
+      <h3 class="font-bold text-slate-900 text-base mb-1">Hapus Data Pelamar?</h3>
+      <p class="text-xs text-slate-500 mb-5 leading-relaxed" id="deleteModalDesc">Data pelamar ini akan dihapus dari talent pool.</p>
+      <div class="flex gap-2.5 justify-center">
+        <button onclick="closeModal('deleteModal')" class="px-4 py-2 border border-slate-200 text-slate-700 rounded-lg text-xs font-semibold hover:bg-slate-100 transition-colors">
+          Batal
+        </button>
+        <button id="btnConfirmDelete" onclick="executeDelete()" class="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-lg text-xs font-semibold transition-colors flex items-center gap-1.5 shadow-sm shadow-rose-600/30">
+          <i class="fa-solid fa-trash-can"></i>
+          <span>Hapus</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 6: Stage Confirmation & Message Template Modal -->
+  <div id="stageConfirmModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-2xl max-w-xl w-full shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[90vh] animate-scale-in">
+      <!-- Header -->
+      <div class="p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-lg bg-sky-100 text-[#0066CC] flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-comment-dots text-base"></i>
+          </div>
+          <div class="min-w-0">
+            <h3 class="font-bold text-slate-900 text-sm truncate" data-i18n="rec.confirmTitle">Konfirmasi Perubahan Tahap Seleksi</h3>
+            <p class="text-xs text-slate-500 truncate" id="confirmModalSubtitle">-</p>
+          </div>
+        </div>
+        <button onclick="cancelStageConfirm()" class="w-8 h-8 rounded-lg hover:bg-slate-200 text-slate-400 hover:text-slate-700 flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-xmark text-sm"></i>
+        </button>
+      </div>
+
+      <!-- Body -->
+      <div class="p-5 sm:p-6 overflow-y-auto space-y-4 text-xs flex-1">
+        <!-- Info Pelamar & Perubahan Tahap -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="font-bold text-slate-900 text-sm truncate" id="confirmCandidateName">-</div>
+            <div class="text-[11px] text-slate-500 truncate" id="confirmCandidateMeta">-</div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span id="confirmOldStageBadge" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border">-</span>
+            <i class="fa-solid fa-arrow-right text-slate-400"></i>
+            <select id="confirmTargetStage" onchange="onConfirmTargetStageChange(this.value)" class="text-[11px] font-bold rounded-lg px-2.5 py-1 border outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
+              <option value="Baru">Baru</option>
+              <option value="Screening">Screening</option>
+              <option value="Psikotes">Psikotes</option>
+              <option value="Interview">Interview</option>
+              <option value="Diterima">Diterima</option>
+              <option value="Ditolak">Ditolak</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 3 Pilihan Jenis Template Konfirmasi -->
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <label class="block font-semibold text-slate-700" data-i18n="rec.confirmTypeLabel">Pilih Jenis Pesan Konfirmasi</label>
+            <div class="inline-flex items-center gap-1.5">
+              <span class="text-[11px] text-slate-500 font-medium" data-i18n="rec.msgLangLabel">Bahasa Template Pesan</span>
+              <div class="inline-flex rounded-full border border-slate-200 bg-slate-100 p-0.5 text-[10px] font-bold">
+                <button type="button" id="msgLangBtn-id" onclick="setConfirmMsgLang('id')" class="px-2.5 py-0.5 rounded-full transition-colors">ID</button>
+                <button type="button" id="msgLangBtn-en" onclick="setConfirmMsgLang('en')" class="px-2.5 py-0.5 rounded-full transition-colors">EN</button>
+              </div>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <button type="button" id="tplBtn-konfirmasi" onclick="selectConfirmTemplate('konfirmasi')" class="flex items-center gap-2 p-2.5 rounded-xl border text-left transition-all">
+              <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center shrink-0"><i class="fa-solid fa-clipboard-check"></i></span>
+              <span class="min-w-0">
+                <span class="block font-bold text-slate-800 leading-tight" data-i18n="rec.tpl1Title">1. Konfirmasi</span>
+                <span class="block text-[10px] text-slate-500 truncate" data-i18n="rec.tpl1Sub">Info status & proses</span>
+              </span>
+            </button>
+            <button type="button" id="tplBtn-lolos" onclick="selectConfirmTemplate('lolos')" class="flex items-center gap-2 p-2.5 rounded-xl border text-left transition-all">
+              <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0"><i class="fa-solid fa-circle-check"></i></span>
+              <span class="min-w-0">
+                <span class="block font-bold text-slate-800 leading-tight" data-i18n="rec.tpl2Title">2. Lolos Tahap</span>
+                <span class="block text-[10px] text-slate-500 truncate" data-i18n="rec.tpl2Sub">Lanjut tahap berikutnya</span>
+              </span>
+            </button>
+            <button type="button" id="tplBtn-penolakan" onclick="selectConfirmTemplate('penolakan')" class="flex items-center gap-2 p-2.5 rounded-xl border text-left transition-all">
+              <span class="w-7 h-7 rounded-lg bg-rose-100 text-rose-700 flex items-center justify-center shrink-0"><i class="fa-solid fa-circle-xmark"></i></span>
+              <span class="min-w-0">
+                <span class="block font-bold text-slate-800 leading-tight" data-i18n="rec.tpl3Title">3. Penolakan</span>
+                <span class="block text-[10px] text-slate-500 truncate" data-i18n="rec.tpl3Sub">Belum dapat lanjut</span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Catatan Penolakan (muncul jika tahap tujuan = Ditolak) -->
+        <div id="confirmRejectionBox" class="hidden bg-rose-50/70 border border-rose-200 rounded-xl p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-rose-800 flex items-center gap-1.5">
+              <i class="fa-solid fa-note-sticky"></i> Catatan Alasan Penolakan
+            </span>
+            <button type="button" onclick="openRejectionModalFromConfirm()" class="text-[11px] font-semibold text-rose-700 hover:underline">
+              Ubah di pop-up catatan
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label for="confirmRejStage" class="block font-semibold text-rose-900 mb-1">Sudah diproses sampai tahap</label>
+              <select id="confirmRejStage" onchange="syncRejectionFieldsFromConfirm()" class="w-full p-2 bg-white border border-rose-200 rounded-lg text-slate-800 focus:ring-2 focus:ring-rose-400 focus:outline-none">
+                <option value="Baru (Belum Diproses)">Baru (Belum Diproses)</option>
+                <option value="Screening">Screening</option>
+                <option value="Psikotes">Psikotes</option>
+                <option value="Interview">Interview</option>
+                <option value="Diterima">Diterima (Batal/Mundur)</option>
+              </select>
+            </div>
+            <div>
+              <label for="confirmRejNote" class="block font-semibold text-rose-900 mb-1">Alasan penolakan</label>
+              <input type="text" id="confirmRejNote" oninput="syncRejectionFieldsFromConfirm()" maxlength="500" placeholder="Tuliskan alasan penolakan..." class="w-full p-2 bg-white border border-rose-200 rounded-lg text-slate-800 focus:ring-2 focus:ring-rose-400 focus:outline-none">
+            </div>
+          </div>
+        </div>
+
+        <!-- Nomor Pelamar (opsional untuk WhatsApp) -->
+        <div>
+          <label for="confirmPhone" class="block font-semibold text-slate-700 mb-1">Nomor HP / WhatsApp Pelamar <span class="text-slate-400 font-normal">(opsional, otomatis terdeteksi jika ada di email)</span></label>
+          <div class="flex gap-2">
+            <input type="text" id="confirmPhone" oninput="updateWaLink()" placeholder="Contoh: 081234567890" class="flex-1 p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-sky-500 focus:outline-none font-mono">
+            <a id="btnOpenWa" href="#" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg font-semibold border border-emerald-300 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition-colors pointer-events-none opacity-50">
+              <i class="fa-brands fa-whatsapp text-sm"></i>
+              <span>WhatsApp</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Template Teks -->
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label for="confirmTemplateText" class="font-semibold text-slate-700" data-i18n="rec.tplLabel">Template Pesan (dapat diedit sebelum disalin)</label>
+            <button type="button" onclick="resetConfirmTemplate()" class="text-[11px] font-semibold text-[#0066CC] hover:text-[#044494] hover:underline">
+              <i class="fa-solid fa-rotate-left mr-1"></i><span data-i18n="rec.resetTpl">Reset template</span>
+            </button>
+          </div>
+          <textarea id="confirmTemplateText" rows="8" oninput="updateWaLink()" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-sky-500 focus:outline-none leading-relaxed text-slate-800"></textarea>
+          <div class="mt-2 flex items-center justify-between gap-2">
+            <span class="text-[11px] text-slate-400" data-i18n="rec.copyHint">Salin teks ini lalu kirimkan ke nomor/WhatsApp pelamar.</span>
+            <button type="button" id="btnCopyTemplate" onclick="copyConfirmTemplate()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition-colors">
+              <i class="fa-regular fa-copy"></i>
+              <span data-i18n="rec.copyBtn">Copy Teks</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="p-4 border-t border-slate-200 bg-slate-50 flex flex-wrap items-center justify-end gap-2">
+        <button type="button" onclick="cancelStageConfirm()" class="px-4 py-2 border border-slate-200 text-slate-700 rounded-lg font-semibold text-xs hover:bg-slate-100 transition-colors" data-i18n="rec.cancel">
+          Batal
+        </button>
+        <button type="button" id="btnSaveStageOnly" onclick="confirmAndSaveStage(false)" class="px-4 py-2 border border-[#0066CC] text-[#0066CC] bg-white hover:bg-sky-50 rounded-lg font-semibold text-xs transition-colors" data-i18n="rec.saveStage">
+          Simpan Tahap
+        </button>
+        <button type="button" id="btnSaveAndCopyStage" onclick="confirmAndSaveStage(true)" class="px-4 py-2 bg-[#0066CC] hover:bg-[#044494] text-white rounded-lg font-semibold text-xs transition-colors flex items-center gap-1.5 shadow-sm shadow-blue-600/30">
+          <i class="fa-solid fa-copy"></i>
+          <span data-i18n="rec.saveAndCopy">Simpan & Copy Teks</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 7: Rejection Note Modal (Pop-up Catatan Alasan Penolakan) -->
+  <div id="rejectionNoteModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[90vh] animate-scale-in">
+      <!-- Header -->
+      <div class="p-5 border-b border-rose-100 flex items-center justify-between bg-rose-50/70">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-file-pen text-base"></i>
+          </div>
+          <div class="min-w-0">
+            <h3 class="font-bold text-slate-900 text-sm truncate" data-i18n="rec.rejModalTitle">Catatan Penolakan Kandidat</h3>
+            <p class="text-xs text-slate-500 truncate" id="rejModalSubtitle">-</p>
+          </div>
+        </div>
+        <button onclick="cancelRejectionNote()" class="w-8 h-8 rounded-lg hover:bg-rose-100 text-slate-400 hover:text-slate-700 flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-xmark text-sm"></i>
+        </button>
+      </div>
+
+      <!-- Body -->
+      <form id="rejectionNoteForm" onsubmit="submitRejectionToConfirm(event)" class="p-5 sm:p-6 overflow-y-auto space-y-4 text-xs">
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="font-bold text-slate-900 text-sm truncate" id="rejCandidateName">-</div>
+            <div class="text-[11px] text-slate-500 truncate" id="rejCandidateMeta">-</div>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200 shrink-0">Tahap → Ditolak</span>
+        </div>
+
+        <div>
+          <label for="rejProcessStage" class="block font-semibold text-slate-700 mb-1" data-i18n="rec.rejStageLabel">Sudah pernah diproses sampai tahap mana?</label>
+          <select id="rejProcessStage" required class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-rose-500 focus:outline-none font-medium text-slate-800">
+            <option value="Baru (Belum Diproses)">Baru (Belum Diproses)</option>
+            <option value="Screening">Screening</option>
+            <option value="Psikotes">Psikotes</option>
+            <option value="Interview">Interview</option>
+            <option value="Diterima">Diterima (Batal / Mengundurkan Diri)</option>
+          </select>
+          <p class="text-[11px] text-slate-400 mt-1" data-i18n="rec.rejStageHint">Otomatis terisi dari tahap seleksi terakhir pelamar sebelum ditolak.</p>
+        </div>
+
+        <div>
+          <label for="rejNoteText" class="block font-semibold text-slate-700 mb-1"><span data-i18n="rec.rejNoteLabel">Catatan / Alasan Penolakan</span> <span class="text-rose-600">*</span></label>
+          <textarea id="rejNoteText" rows="4" required maxlength="500" placeholder="Contoh: Sudah pernah diproses sampai tahap Interview, namun pengalaman teknis belum sesuai kebutuhan tim saat ini." class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-rose-500 focus:outline-none leading-relaxed text-slate-800"></textarea>
+          <div class="mt-2 flex flex-wrap gap-1.5">
+            <button type="button" onclick="pickRejectionPreset('Sudah pernah diproses sebelumnya dengan hasil belum sesuai')" class="px-2 py-1 rounded-md bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-700 border border-slate-200 text-[11px] transition-colors">Sudah pernah diproses</button>
+            <button type="button" onclick="pickRejectionPreset('Kualifikasi / pengalaman belum sesuai kebutuhan posisi')" class="px-2 py-1 rounded-md bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-700 border border-slate-200 text-[11px] transition-colors">Kualifikasi belum sesuai</button>
+            <button type="button" onclick="pickRejectionPreset('Kebutuhan posisi saat ini sudah terpenuhi')" class="px-2 py-1 rounded-md bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-700 border border-slate-200 text-[11px] transition-colors">Posisi sudah terisi</button>
+            <button type="button" onclick="pickRejectionPreset('Kandidat tidak hadir / tidak merespons undangan')" class="px-2 py-1 rounded-md bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-700 border border-slate-200 text-[11px] transition-colors">Tidak hadir / no response</button>
+          </div>
+        </div>
+
+        <div id="rejFormErr" class="hidden bg-rose-50 border border-rose-200 text-rose-700 px-3 py-2 rounded-lg font-medium"></div>
+
+        <div class="pt-2 flex flex-wrap justify-end gap-2 border-t border-slate-100">
+          <button type="button" onclick="cancelRejectionNote()" class="px-4 py-2 border border-slate-200 text-slate-700 rounded-lg font-semibold hover:bg-slate-100 transition-colors" data-i18n="rec.cancel">
+            Batal
+          </button>
+          <button type="button" id="btnSaveRejectionDirect" onclick="saveRejectionDirect()" class="px-4 py-2 border border-rose-600 text-rose-700 bg-white hover:bg-rose-50 rounded-lg font-semibold transition-colors" data-i18n="rec.rejSaveDirect">
+            Simpan Penolakan
+          </button>
+          <button type="submit" class="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-lg font-semibold transition-colors flex items-center gap-1.5 shadow-sm shadow-rose-600/30">
+            <i class="fa-solid fa-comment-dots"></i>
+            <span data-i18n="rec.rejNextMsg">Lanjut & Siapkan Pesan</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Notification Toast -->
+  <div id="toast" class="fixed bottom-20 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-3 text-xs border border-slate-700" id="toastBox">
+      <i class="fa-solid fa-circle-check text-sky-400 text-base" id="toastIcon"></i>
+      <span id="toastMsg">Pesan notifikasi</span>
+    </div>
+  </div>
+
+  <script src="/i18n.js"></script>
+  <script src="/team-members.js"></script>
+  <script src="/site-footer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

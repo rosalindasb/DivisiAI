@@ -1,0 +1,4 @@
+# Tambahkan 3 baris ini ke file .env kamu:
+ADMIN_USER=hrd
+ADMIN_PASSWORD=ganti_dengan_password_kuat
+SESSION_SECRET=isi_string_acak_panjang_minimal_32_karakter

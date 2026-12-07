@@ -1,0 +1,50 @@
+[
+  {
+    "id": "usr-002",
+    "username": "bila",
+    "password": "scrypt:a935605bbe8f1f4cb8a7607c1d0d3b91:e2c5a494ee4f77e1cb3908cd9e417011239f3cd7ff285b4119f88645fa042ceb80fb46f0a06eb684b3687c7f6e4803ee1702aae4379e1f2e1ce45c937ce56b02",
+    "fullName": "bila",
+    "role": "hrd",
+    "updatedAt": "2026-12-01T03:06:50.334Z",
+    "updatedBy": "bagas",
+    "passwordUpdatedAt": "2026-12-01T03:06:50.334Z"
+  },
+  {
+    "id": "usr-003",
+    "username": "bagas",
+    "password": "scrypt:425a54c4b5d9538c52d2805752046764:dc8ab02dc132e1f08b2d0b12e703a4acb679f1efa7825c225b3fb8413bb524c1b990c23288f4be092f0393e37c098407f373e5bb9ab34c4fbe134720c9ebd122",
+    "fullName": "bagas",
+    "role": "ga",
+    "createdAt": "2026-12-01T03:08:17.608Z",
+    "createdBy": "bila"
+  },
+  {
+    "id": "usr-004",
+    "username": "Azka",
+    "password": "scrypt:c06f99d1c166e27403d0d39232e4219b:cca76ffb670c118b2185ebb6045c3d2537bc897342af4e9656da10ce171e4cbce115bdde450b7ec81e208c243fe0d593b145c5d869f7ca2f9d95ce248e093662",
+    "fullName": "Azka",
+    "role": "hrd",
+    "createdAt": "2026-12-01T03:09:24.595Z",
+    "createdBy": "bila"
+  },
+  {
+    "id": "usr-005",
+    "username": "Habibi",
+    "password": "scrypt:ed98e698aa7550d1aab737ae69de0479:d54612130e6fb3141197a4635190bde64a3519553f0681a6fed57e3afcb2ac789dbf652e134a2504cce00fcd2424839f79f7615680de3908f91caa796f61c134",
+    "fullName": "Habibi",
+    "role": "admin",
+    "createdAt": "2026-12-01T03:10:42.160Z",
+    "createdBy": "bila",
+    "updatedAt": "2026-12-01T04:04:53.360Z",
+    "updatedBy": "bila"
+  },
+  {
+    "id": "usr-006",
+    "username": "irvan",
+    "password": "scrypt:939f17b667f99e9aac149d8194180fbb:8f7b1ee778356023446763936488f5479dd205c7f666e24da5fe484db39ea5bb2b54ef0fe139a527ae3f978e2664758556fead5b339543789c553546500692bb",
+    "fullName": "irvan",
+    "role": "hrd",
+    "createdAt": "2026-12-01T06:53:40.266Z",
+    "createdBy": "Habibi"
+  }
+]

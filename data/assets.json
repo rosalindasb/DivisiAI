@@ -1,0 +1,44 @@
+[
+  {
+    "code": "AST-DSP-2027-0001",
+    "name": "dispenser",
+    "category": "Dispenser",
+    "quantity": 1,
+    "kondisi": "Baik",
+    "lokasi": "lantai1",
+    "photoPath": "/uploads/assets/b3855af726cc15c5fd9e5b5c.png",
+    "photos": [
+      "/uploads/assets/b3855af726cc15c5fd9e5b5c.png"
+    ],
+    "createdAt": "2026-12-03T01:56:48.391Z",
+    "createdBy": "Habibi"
+  },
+  {
+    "code": "AST-KRS-2027-0001",
+    "name": "kursi",
+    "category": "Kursi",
+    "quantity": 1,
+    "kondisi": "Service",
+    "lokasi": "",
+    "photoPath": "/uploads/assets/747b015203d2855b6351c423.png",
+    "photos": [
+      "/uploads/assets/747b015203d2855b6351c423.png"
+    ],
+    "createdAt": "2026-12-03T01:57:17.903Z",
+    "createdBy": "Habibi"
+  },
+  {
+    "code": "AST-KRS-2027-0002",
+    "name": "kursi",
+    "category": "Kursi",
+    "quantity": 1,
+    "kondisi": "Baik",
+    "lokasi": "",
+    "photoPath": "/uploads/assets/f653c99f3b5a0e973de2e428.png",
+    "photos": [
+      "/uploads/assets/f653c99f3b5a0e973de2e428.png"
+    ],
+    "createdAt": "2026-12-03T01:57:47.610Z",
+    "createdBy": "Habibi"
+  }
+]

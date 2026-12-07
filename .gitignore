@@ -1,0 +1,18 @@
+# Environment variables
+.env
+.env.*
+
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Uploaded files
+uploads/
+
+# Python environment (jika ada)
+venv/
+__pycache__/
+
+# Temporary files
+*.log

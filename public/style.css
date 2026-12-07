@@ -1,0 +1,204 @@
+/* Custom styling for Talent Pool Dashboard (Biru Shelter) */
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  background-color: #f2f6fc;
+  background-image:
+    radial-gradient(900px 420px at 8% -10%, rgba(0, 157, 240, 0.10), transparent 60%),
+    radial-gradient(760px 360px at 94% 0%, rgba(0, 102, 204, 0.08), transparent 55%);
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Smooth hover micro-interactions */
+.stat-card {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
+}
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px -8px rgba(4, 30, 99, 0.14), 0 4px 10px -4px rgba(4, 30, 99, 0.06);
+  border-color: rgba(0, 157, 240, 0.40);
+}
+.stat-card:hover .stat-icon {
+  transform: scale(1.08) rotate(-3deg);
+}
+.stat-icon {
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+button, a {
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.2s ease, color 0.18s ease;
+}
+
+/* Custom modern scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #edf3fc;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #9fc2eb;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #0066cc;
+}
+
+.table-row-hover {
+  transition: background-color 0.16s ease;
+}
+.table-row-hover:hover {
+  background-color: #eef6ff;
+}
+
+/* =================== DARK THEME (Recruitment / Biru Shelter Midnight) =================== */
+[data-theme="dark"] body {
+  background-color: #061024 !important;
+  color: #e8f1fc !important;
+  background-image:
+    radial-gradient(900px 420px at 8% -10%, rgba(0, 157, 240, 0.22), transparent 60%),
+    radial-gradient(760px 360px at 94% 0%, rgba(0, 102, 204, 0.16), transparent 55%);
+}
+[data-theme="dark"] header.sticky {
+  background-color: rgba(7, 19, 43, 0.88) !important;
+  border-color: rgba(56, 189, 248, 0.18) !important;
+}
+[data-theme="dark"] .bg-white,
+[data-theme="dark"] footer.bg-white {
+  background-color: #0c1b38 !important;
+}
+[data-theme="dark"] .bg-slate-50,
+[data-theme="dark"] .bg-slate-50\/50 {
+  background-color: #0f2245 !important;
+}
+[data-theme="dark"] .bg-slate-100,
+[data-theme="dark"] .bg-slate-100\/60,
+[data-theme="dark"] .bg-slate-100\/75 {
+  background-color: #132952 !important;
+}
+[data-theme="dark"] .border-slate-200,
+[data-theme="dark"] .border-slate-200\/80,
+[data-theme="dark"] .border-slate-100,
+[data-theme="dark"] .divide-slate-200 > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgba(56, 189, 248, 0.18) !important;
+}
+[data-theme="dark"] .text-slate-900,
+[data-theme="dark"] .text-slate-800 {
+  color: #e8f1fc !important;
+}
+[data-theme="dark"] .text-slate-700 {
+  color: #c7dbf7 !important;
+}
+[data-theme="dark"] .text-slate-600,
+[data-theme="dark"] .text-slate-500 {
+  color: #9ab3d6 !important;
+}
+[data-theme="dark"] .text-slate-400 {
+  color: #7794bf !important;
+}
+[data-theme="dark"] input,
+[data-theme="dark"] select,
+[data-theme="dark"] textarea {
+  background-color: #08142c !important;
+  color: #e8f1fc !important;
+  border-color: rgba(56, 189, 248, 0.24) !important;
+}
+[data-theme="dark"] input::placeholder,
+[data-theme="dark"] textarea::placeholder {
+  color: #6e8bb5 !important;
+}
+[data-theme="dark"] .table-row-hover:hover {
+  background-color: rgba(0, 157, 240, 0.14) !important;
+}
+[data-theme="dark"] .stat-card:hover {
+  box-shadow: 0 16px 32px -8px rgba(2, 8, 24, 0.6);
+  border-color: rgba(56, 189, 248, 0.42) !important;
+}
+[data-theme="dark"] .bg-sky-50,
+[data-theme="dark"] .bg-sky-50\/60,
+[data-theme="dark"] .bg-blue-50,
+[data-theme="dark"] .bg-blue-50\/70 {
+  background-color: rgba(0, 102, 204, 0.18) !important;
+}
+[data-theme="dark"] .bg-sky-100,
+[data-theme="dark"] .bg-blue-100 {
+  background-color: rgba(0, 157, 240, 0.22) !important;
+}
+[data-theme="dark"] .border-sky-200,
+[data-theme="dark"] .border-sky-300,
+[data-theme="dark"] .border-blue-200,
+[data-theme="dark"] .border-blue-300 {
+  border-color: rgba(56, 189, 248, 0.34) !important;
+}
+[data-theme="dark"] .text-\[\#041E63\],
+[data-theme="dark"] .text-\[\#0066CC\],
+[data-theme="dark"] .text-blue-900,
+[data-theme="dark"] .text-sky-800 {
+  color: #7dd3fc !important;
+}
+[data-theme="dark"] ::-webkit-scrollbar-track {
+  background: #08142c;
+}
+[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.30);
+}
+
+/* Custom scrollable position dropdown */
+.pos-option {
+  color: #334155;
+}
+.pos-option:hover {
+  background-color: #f1f5f9;
+  color: #0f172a;
+}
+.pos-option.pos-option-active {
+  background-color: #0066CC;
+  color: #ffffff;
+  font-weight: 600;
+}
+[data-theme="dark"] #positionDropdownBtn {
+  background-color: #08142c !important;
+  color: #e8f1fc !important;
+  border-color: rgba(56, 189, 248, 0.24) !important;
+}
+[data-theme="dark"] #positionDropdownMenu {
+  background-color: #08142c !important;
+  border-color: rgba(56, 189, 248, 0.24) !important;
+  box-shadow: 0 16px 32px -8px rgba(2, 8, 24, 0.65);
+}
+[data-theme="dark"] .pos-option {
+  color: #c7d7ee;
+}
+[data-theme="dark"] .pos-option:hover {
+  background-color: rgba(0, 157, 240, 0.16);
+  color: #e8f1fc;
+}
+[data-theme="dark"] .pos-option.pos-option-active {
+  background-color: #0066CC;
+  color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

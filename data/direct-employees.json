@@ -1,0 +1,659 @@
+[
+  {
+    "id": "emp-001",
+    "employeeId": "",
+    "nikKtp": "3273272011870001",
+    "fullName": "TISNA",
+    "branch": "West 2",
+    "bisnisUnit": "GSU",
+    "siteBisnis": "TAKA GEODRIL BANDUNG",
+    "jabatan": "Labour Supply (Labour Supply)",
+    "departemen": "",
+    "kotaKtp": "Kota Bandung",
+    "kecamatanKtp": "Cicendo",
+    "desaKtp": "Pasir Kaliki",
+    "statusKontrak": "Kontrak Habis",
+    "kontrakMulai": "2025-11-01",
+    "kontrakBerakhir": "2026-10-31",
+    "noHp": "081223450001",
+    "alamat": "Jl. Pasir Kaliki No. 24, Kota Bandung",
+    "docs": {
+      "pkwt": {
+        "path": "/uploads/direct-docs/ff18e91ff39709469c735b5c.png",
+        "originalName": "Screenshot (31).png",
+        "label": "PKWT",
+        "uploadedAt": "2026-12-03T06:55:50.854Z",
+        "uploadedBy": "Habibi"
+      },
+      "bpjsKesehatan": {
+        "path": "/uploads/direct-docs/322d67a8d12d4d7660e04fcc.png",
+        "originalName": "Screenshot (34).png",
+        "label": "BPJS Kesehatan",
+        "uploadedAt": "2026-12-03T06:56:04.877Z",
+        "uploadedBy": "Habibi"
+      },
+      "bpjsKetenagakerjaan": {
+        "path": "/uploads/direct-docs/a3911c54d6eface56dfedef0.png",
+        "originalName": "Screenshot (35).png",
+        "label": "BPJS Ketenagakerjaan",
+        "uploadedAt": "2026-12-03T06:56:24.845Z",
+        "uploadedBy": "Habibi"
+      },
+      "lainnya": []
+    },
+    "history": [
+      {
+        "date": "2026-12-03T06:56:24.845Z",
+        "action": "Upload Dokumen",
+        "note": "BPJS Ketenagakerjaan (Screenshot (35).png)",
+        "by": "Habibi"
+      },
+      {
+        "date": "2026-12-03T06:56:04.877Z",
+        "action": "Upload Dokumen",
+        "note": "BPJS Kesehatan (Screenshot (34).png)",
+        "by": "Habibi"
+      },
+      {
+        "date": "2026-12-03T06:55:50.854Z",
+        "action": "Upload Dokumen",
+        "note": "PKWT (Screenshot (31).png)",
+        "by": "Habibi"
+      },
+      {
+        "date": "2026-12-03T06:52:57.192Z",
+        "action": "Perubahan Data Karyawan",
+        "note": "Pembaruan profil karyawan",
+        "by": "Habibi"
+      },
+      {
+        "date": "2026-12-03T06:52:47.031Z",
+        "action": "Perubahan Data Karyawan",
+        "note": "Pembaruan profil karyawan",
+        "by": "Habibi"
+      },
+      {
+        "date": "2026-12-03T03:45:23.049Z",
+        "action": "Perubahan Data Karyawan",
+        "note": "Pembaruan profil karyawan",
+        "by": "Habibi"
+      },
+      {
+        "date": "2026-12-03T03:45:20.917Z",
+        "action": "Perubahan Data Karyawan",
+        "note": "Pembaruan profil karyawan",
+        "by": "Habibi"
+      },
+      {
+        "date": "2026-11-01T08:00:00.000Z",
+        "action": "Status Kontrak Diperbarui",
+        "note": "Kontrak berakhir per 31 Okt 2026",
+        "by": "system"
+      },
+      {
+        "date": "2025-11-01T08:00:00.000Z",
+        "action": "Data Karyawan Dibuat",
+        "note": "Penempatan TAKA GEODRIL BANDUNG (West 2)",
+        "by": "system"
+      }
+    ],
+    "createdAt": "2025-11-01T08:00:00.000Z",
+    "createdBy": "system",
+    "updatedAt": "2026-12-03T06:56:24.845Z",
+    "updatedBy": "Habibi"
+  },
+  {
+    "id": "emp-002",
+    "employeeId": "DIR-2026-0102",
+    "nikKtp": "3216061504920004",
+    "fullName": "AGUS SETIAWAN",
+    "branch": "West 1",
+    "bisnisUnit": "SIG",
+    "siteBisnis": "KAWASAN JABABEKA CIKARANG",
+    "jabatan": "Security Guard (Security)",
+    "departemen": "Security",
+    "kotaKtp": "Kabupaten Bekasi",
+    "kecamatanKtp": "Cikarang Utara",
+    "desaKtp": "Simpangan",
+    "statusKontrak": "Aktif",
+    "kontrakMulai": "2026-01-15",
+    "kontrakBerakhir": "2027-01-14",
+    "noHp": "081388901122",
+    "alamat": "Perum Graha Asri Blok B4, Cikarang Utara",
+    "docs": {
+      "pkwt": {
+        "path": "",
+        "label": "PKWT",
+        "originalName": "PKWT_AGUS.pdf",
+        "uploadedAt": "2026-01-15T09:00:00.000Z"
+      },
+      "bpjsKesehatan": {
+        "path": "",
+        "label": "BPJS Kesehatan",
+        "originalName": "BPJS_Kesehatan_AGUS.pdf",
+        "uploadedAt": "2026-01-15T09:00:00.000Z"
+      },
+      "bpjsKetenagakerjaan": {
+        "path": "",
+        "label": "BPJS Ketenagakerjaan",
+        "originalName": "BPJS_Ketenagakerjaan_AGUS.pdf",
+        "uploadedAt": "2026-01-15T09:00:00.000Z"
+      },
+      "lainnya": []
+    },
+    "history": [
+      {
+        "date": "2026-12-03T03:50:48.547Z",
+        "action": "Perubahan Data Karyawan",
+        "note": "Pembaruan profil karyawan",
+        "by": "Habibi"
+      },
+      {
+        "date": "2026-12-03T03:50:45.278Z",
+        "action": "Perubahan Data Karyawan",
+        "note": "Pembaruan profil karyawan",
+        "by": "Habibi"
+      },
+      {
+        "date": "2026-01-15T09:00:00.000Z",
+        "action": "Data Karyawan Dibuat",
+        "note": "Penempatan KAWASAN JABABEKA CIKARANG",
+        "by": "system"
+      }
+    ],
+    "createdAt": "2026-01-15T09:00:00.000Z",
+    "createdBy": "system",
+    "updatedAt": "2026-12-03T03:50:48.547Z",
+    "updatedBy": "Habibi"
+  },
+  {
+    "id": "emp-003",
+    "employeeId": "DIR-2026-0103",
+    "nikKtp": "3273112208950002",
+    "fullName": "DEDI KURNIAWAN",
+    "branch": "West 2",
+    "bisnisUnit": "SIG",
+    "siteBisnis": "TAKA GEODRIL BANDUNG",
+    "jabatan": "Cleaning Service (Housekeeping)",
+    "departemen": "Cleaning Service",
+    "kotaKtp": "Kota Bandung",
+    "kecamatanKtp": "Coblong",
+    "desaKtp": "Dago",
+    "statusKontrak": "Aktif",
+    "kontrakMulai": "2026-03-01",
+    "kontrakBerakhir": "2027-02-28",
+    "noHp": "085721903344",
+    "alamat": "Jl. Cisitu Lama No. 18, Coblong, Bandung",
+    "docs": {
+      "pkwt": {
+        "path": "/uploads/direct-docs/5b53a214b0999a7d816f0d9f.png",
+        "originalName": "Cuplikan layar 2026-12-03 094459.png",
+        "label": "PKWT",
+        "uploadedAt": "2026-12-03T03:10:58.567Z",
+        "uploadedBy": "Habibi"
+      },
+      "bpjsKesehatan": null,
+      "bpjsKetenagakerjaan": {
+        "path": "/uploads/direct-docs/1704ab69840721c9d692360c.png",
+        "originalName": "Screenshot 2025-06-11 234725.png",
+        "label": "BPJS Ketenagakerjaan",
+        "uploadedAt": "2026-12-03T07:50:08.820Z",
+        "uploadedBy": "Habibi"
+      },
+      "lainnya": [
+        {
+          "path": "/uploads/direct-docs/3d215b0be676ad9e2731529b.png",
+          "originalName": "Screenshot (696).png",
+          "label": "KTP",
+          "uploadedAt": "2026-12-03T03:23:23.150Z",
+          "uploadedBy": "Habibi"
+        }
+      ]
+    },
+    "history": [
+      {
+        "date": "2026-12-03T07:50:08.820Z",
+        "action": "Upload Dokumen",
+        "note": "BPJS Ketenagakerjaan (Screenshot 2025-06-11 234725.png)",
+        "by": "Habibi"
+      },
+      {
+        "date": "2026-12-03T03:23:23.150Z",
+        "action": "Upload Dokumen",
+        "note": "KTP (Screenshot (696).png)",
+        "by": "Habibi"
+      },
+      {
+        "date": "2026-12-03T03:10:58.567Z",
+        "action": "Upload Dokumen",
+        "note": "PKWT (Cuplikan layar 2026-12-03 094459.png)",
+        "by": "Habibi"
+      },
+      {
+        "date": "2026-03-01T09:00:00.000Z",
+        "action": "Data Karyawan Dibuat",
+        "note": "Penempatan TAKA GEODRIL BANDUNG",
+        "by": "system"
+      }
+    ],
+    "createdAt": "2026-03-01T09:00:00.000Z",
+    "createdBy": "system",
+    "updatedAt": "2026-12-03T07:50:08.820Z",
+    "updatedBy": "Habibi"
+  },
+  {
+    "id": "emp-004",
+    "employeeId": "DIR-2026-0104",
+    "nikKtp": "3216080907910008",
+    "fullName": "RINA MARLINA",
+    "branch": "West 1",
+    "bisnisUnit": "SIG",
+    "siteBisnis": "LIVING PLAZA JABABEKA",
+    "jabatan": "Frontliner / Receptionist",
+    "departemen": "Administrasi Site",
+    "kotaKtp": "Kabupaten Bekasi",
+    "kecamatanKtp": "Cikarang Selatan",
+    "desaKtp": "Cibatu",
+    "statusKontrak": "Aktif",
+    "kontrakMulai": "2026-04-01",
+    "kontrakBerakhir": "2027-03-31",
+    "noHp": "081298765432",
+    "alamat": "Jl. Raya Cibatu No. 12, Cikarang Selatan",
+    "docs": {
+      "pkwt": {
+        "path": "",
+        "label": "PKWT",
+        "originalName": "PKWT_RINA.pdf",
+        "uploadedAt": "2026-04-01T08:00:00.000Z"
+      },
+      "bpjsKesehatan": {
+        "path": "",
+        "label": "BPJS Kesehatan",
+        "originalName": "BPJS_Kesehatan_RINA.pdf",
+        "uploadedAt": "2026-04-01T08:00:00.000Z"
+      },
+      "bpjsKetenagakerjaan": {
+        "path": "",
+        "label": "BPJS Ketenagakerjaan",
+        "originalName": "BPJS_Ketenagakerjaan_RINA.pdf",
+        "uploadedAt": "2026-04-01T08:00:00.000Z"
+      },
+      "lainnya": []
+    },
+    "history": [
+      {
+        "date": "2026-04-01T08:00:00.000Z",
+        "action": "Data Karyawan Dibuat",
+        "note": "Penempatan LIVING PLAZA JABABEKA",
+        "by": "system"
+      }
+    ],
+    "createdAt": "2026-04-01T08:00:00.000Z",
+    "createdBy": "system"
+  },
+  {
+    "id": "emp-005",
+    "employeeId": "DIR-2026-0105",
+    "nikKtp": "3275021405890005",
+    "fullName": "HENDRA WIJAYA",
+    "branch": "West 1",
+    "bisnisUnit": "SIG",
+    "siteBisnis": "KAWASAN JABABEKA CIKARANG",
+    "jabatan": "Driver Operasional",
+    "departemen": "Driver & Logistik",
+    "kotaKtp": "Kota Bekasi",
+    "kecamatanKtp": "Bekasi Timur",
+    "desaKtp": "Aren Jaya",
+    "statusKontrak": "Aktif",
+    "kontrakMulai": "2026-02-10",
+    "kontrakBerakhir": "2027-02-09",
+    "noHp": "085611223344",
+    "alamat": "Perumnas 3 Jl. Nusantara No. 9, Bekasi Timur",
+    "docs": {
+      "pkwt": {
+        "path": "",
+        "label": "PKWT",
+        "originalName": "PKWT_HENDRA.pdf",
+        "uploadedAt": "2026-02-10T08:00:00.000Z"
+      },
+      "bpjsKesehatan": {
+        "path": "",
+        "label": "BPJS Kesehatan",
+        "originalName": "BPJS_Kesehatan_HENDRA.pdf",
+        "uploadedAt": "2026-02-10T08:00:00.000Z"
+      },
+      "bpjsKetenagakerjaan": null,
+      "lainnya": []
+    },
+    "history": [
+      {
+        "date": "2026-02-10T08:00:00.000Z",
+        "action": "Data Karyawan Dibuat",
+        "note": "Penempatan KAWASAN JABABEKA CIKARANG",
+        "by": "system"
+      }
+    ],
+    "createdAt": "2026-02-10T08:00:00.000Z",
+    "createdBy": "system"
+  },
+  {
+    "id": "emp-006",
+    "employeeId": "DIR-2026-0106",
+    "nikKtp": "3273051903930003",
+    "fullName": "ASEP SAEPULLOH",
+    "branch": "West 2",
+    "bisnisUnit": "SIG",
+    "siteBisnis": "TAKA GEODRIL BANDUNG",
+    "jabatan": "Labour Supply (Helper)",
+    "departemen": "Labour Supply",
+    "kotaKtp": "Kota Bandung",
+    "kecamatanKtp": "Cicendo",
+    "desaKtp": "Arjuna",
+    "statusKontrak": "Aktif",
+    "kontrakMulai": "2026-05-01",
+    "kontrakBerakhir": "2027-04-30",
+    "noHp": "081322114455",
+    "alamat": "Jl. Arjuna Gg. II No. 7, Cicendo, Bandung",
+    "docs": {
+      "pkwt": {
+        "path": "",
+        "label": "PKWT",
+        "originalName": "PKWT_ASEP.pdf",
+        "uploadedAt": "2026-05-01T08:00:00.000Z"
+      },
+      "bpjsKesehatan": {
+        "path": "",
+        "label": "BPJS Kesehatan",
+        "originalName": "BPJS_Kesehatan_ASEP.pdf",
+        "uploadedAt": "2026-05-01T08:00:00.000Z"
+      },
+      "bpjsKetenagakerjaan": {
+        "path": "",
+        "label": "BPJS Ketenagakerjaan",
+        "originalName": "BPJS_Ketenagakerjaan_ASEP.pdf",
+        "uploadedAt": "2026-05-01T08:00:00.000Z"
+      },
+      "lainnya": []
+    },
+    "history": [
+      {
+        "date": "2026-05-01T08:00:00.000Z",
+        "action": "Data Karyawan Dibuat",
+        "note": "Penempatan TAKA GEODRIL BANDUNG",
+        "by": "system"
+      }
+    ],
+    "createdAt": "2026-05-01T08:00:00.000Z",
+    "createdBy": "system"
+  },
+  {
+    "id": "emp-007",
+    "employeeId": "DIR-2026-0107",
+    "nikKtp": "3216022806940007",
+    "fullName": "SITI NURHALIZA",
+    "branch": "West 1",
+    "bisnisUnit": "SIG",
+    "siteBisnis": "LIVING PLAZA JABABEKA",
+    "jabatan": "Cleaning Service (Team Leader)",
+    "departemen": "Cleaning Service",
+    "kotaKtp": "Kabupaten Bekasi",
+    "kecamatanKtp": "Cikarang Utara",
+    "desaKtp": "Mekarmukti",
+    "statusKontrak": "Aktif",
+    "kontrakMulai": "2024-06-01",
+    "kontrakBerakhir": "",
+    "noHp": "085299887766",
+    "alamat": "Jl. Ki Hajar Dewantara No. 30, Mekarmukti",
+    "docs": {
+      "pkwt": {
+        "path": "",
+        "label": "PKWT",
+        "originalName": "PKWT_SITI.pdf",
+        "uploadedAt": "2024-06-01T08:00:00.000Z"
+      },
+      "bpjsKesehatan": {
+        "path": "",
+        "label": "BPJS Kesehatan",
+        "originalName": "BPJS_Kesehatan_SITI.pdf",
+        "uploadedAt": "2024-06-01T08:00:00.000Z"
+      },
+      "bpjsKetenagakerjaan": {
+        "path": "",
+        "label": "BPJS Ketenagakerjaan",
+        "originalName": "BPJS_Ketenagakerjaan_SITI.pdf",
+        "uploadedAt": "2024-06-01T08:00:00.000Z"
+      },
+      "lainnya": []
+    },
+    "history": [
+      {
+        "date": "2024-06-01T08:00:00.000Z",
+        "action": "Pengangkatan PKWTT",
+        "note": "Team Leader Cleaning Service",
+        "by": "system"
+      }
+    ],
+    "createdAt": "2024-06-01T08:00:00.000Z",
+    "createdBy": "system"
+  },
+  {
+    "id": "emp-008",
+    "employeeId": "DIR-2026-0108",
+    "nikKtp": "3275030412900011",
+    "fullName": "YOGA PRATAMA",
+    "branch": "West 1",
+    "bisnisUnit": "SIG",
+    "siteBisnis": "KAWASAN JABABEKA CIKARANG",
+    "jabatan": "Danru Security",
+    "departemen": "Security",
+    "kotaKtp": "Kota Bekasi",
+    "kecamatanKtp": "Bekasi Selatan",
+    "desaKtp": "Pekayon Jaya",
+    "statusKontrak": "Kontrak Habis",
+    "kontrakMulai": "2025-10-01",
+    "kontrakBerakhir": "2026-09-30",
+    "noHp": "081244556677",
+    "alamat": "Jl. Pekayon Raya No. 88, Bekasi Selatan",
+    "docs": {
+      "pkwt": {
+        "path": "",
+        "label": "PKWT",
+        "originalName": "PKWT_YOGA.pdf",
+        "uploadedAt": "2025-10-01T08:00:00.000Z"
+      },
+      "bpjsKesehatan": null,
+      "bpjsKetenagakerjaan": null,
+      "lainnya": []
+    },
+    "history": [
+      {
+        "date": "2025-10-01T08:00:00.000Z",
+        "action": "Data Karyawan Dibuat",
+        "note": "Penempatan KAWASAN JABABEKA CIKARANG",
+        "by": "system"
+      }
+    ],
+    "createdAt": "2025-10-01T08:00:00.000Z",
+    "createdBy": "system"
+  },
+  {
+    "id": "emp-009",
+    "employeeId": "DIR-2026-0109",
+    "nikKtp": "3273011201960004",
+    "fullName": "FAJAR NUGROHO",
+    "branch": "West 2",
+    "bisnisUnit": "SIG",
+    "siteBisnis": "BANDUNG TECHNO PARK",
+    "jabatan": "Technician Support",
+    "departemen": "Operasional",
+    "kotaKtp": "Kota Bandung",
+    "kecamatanKtp": "Coblong",
+    "desaKtp": "Lebakgede",
+    "statusKontrak": "Aktif",
+    "kontrakMulai": "2026-06-01",
+    "kontrakBerakhir": "2027-05-31",
+    "noHp": "087833445566",
+    "alamat": "Jl. Dipatiukur No. 55, Coblong, Bandung",
+    "docs": {
+      "pkwt": {
+        "path": "",
+        "label": "PKWT",
+        "originalName": "PKWT_FAJAR.pdf",
+        "uploadedAt": "2026-06-01T08:00:00.000Z"
+      },
+      "bpjsKesehatan": {
+        "path": "",
+        "label": "BPJS Kesehatan",
+        "originalName": "BPJS_Kesehatan_FAJAR.pdf",
+        "uploadedAt": "2026-06-01T08:00:00.000Z"
+      },
+      "bpjsKetenagakerjaan": null,
+      "lainnya": []
+    },
+    "history": [
+      {
+        "date": "2026-06-01T08:00:00.000Z",
+        "action": "Data Karyawan Dibuat",
+        "note": "Penempatan BANDUNG TECHNO PARK",
+        "by": "system"
+      }
+    ],
+    "createdAt": "2026-06-01T08:00:00.000Z",
+    "createdBy": "system"
+  },
+  {
+    "id": "emp-010",
+    "employeeId": "DIR-2026-0110",
+    "nikKtp": "3216092508970006",
+    "fullName": "DEWI LESTARI",
+    "branch": "West 1",
+    "bisnisUnit": "SIG",
+    "siteBisnis": "LIVING PLAZA JABABEKA",
+    "jabatan": "Cleaning Service",
+    "departemen": "Cleaning Service",
+    "kotaKtp": "Kabupaten Bekasi",
+    "kecamatanKtp": "Cikarang Selatan",
+    "desaKtp": "Sukaresmi",
+    "statusKontrak": "Cut Off",
+    "kontrakMulai": "2026-10-15",
+    "kontrakBerakhir": "2027-01-14",
+    "noHp": "081900112233",
+    "alamat": "Kp. Sukaresmi RT 02/04, Cikarang Selatan",
+    "docs": {
+      "pkwt": null,
+      "bpjsKesehatan": null,
+      "bpjsKetenagakerjaan": null,
+      "lainnya": []
+    },
+    "history": [
+      {
+        "date": "2026-10-15T08:00:00.000Z",
+        "action": "Masa Probation Dimulai",
+        "note": "Penempatan LIVING PLAZA JABABEKA",
+        "by": "system"
+      }
+    ],
+    "createdAt": "2026-10-15T08:00:00.000Z",
+    "createdBy": "system"
+  },
+  {
+    "id": "emp-011",
+    "employeeId": "DIR-2026-0111",
+    "nikKtp": "3275011103880009",
+    "fullName": "EKO PRASETYO",
+    "branch": "West 1",
+    "bisnisUnit": "SIG",
+    "siteBisnis": "KAWASAN JABABEKA CIKARANG",
+    "jabatan": "Security Guard",
+    "departemen": "Security",
+    "kotaKtp": "Kota Bekasi",
+    "kecamatanKtp": "Bekasi Timur",
+    "desaKtp": "Duren Jaya",
+    "statusKontrak": "Aktif",
+    "kontrakMulai": "2026-07-01",
+    "kontrakBerakhir": "2027-06-30",
+    "noHp": "081266778899",
+    "alamat": "Jl. Prof. Moh. Yamin No. 14, Duren Jaya",
+    "docs": {
+      "pkwt": {
+        "path": "",
+        "label": "PKWT",
+        "originalName": "PKWT_EKO.pdf",
+        "uploadedAt": "2026-07-01T08:00:00.000Z"
+      },
+      "bpjsKesehatan": {
+        "path": "",
+        "label": "BPJS Kesehatan",
+        "originalName": "BPJS_Kesehatan_EKO.pdf",
+        "uploadedAt": "2026-07-01T08:00:00.000Z"
+      },
+      "bpjsKetenagakerjaan": {
+        "path": "",
+        "label": "BPJS Ketenagakerjaan",
+        "originalName": "BPJS_Ketenagakerjaan_EKO.pdf",
+        "uploadedAt": "2026-07-01T08:00:00.000Z"
+      },
+      "lainnya": []
+    },
+    "history": [
+      {
+        "date": "2026-07-01T08:00:00.000Z",
+        "action": "Data Karyawan Dibuat",
+        "note": "Penempatan KAWASAN JABABEKA CIKARANG",
+        "by": "system"
+      }
+    ],
+    "createdAt": "2026-07-01T08:00:00.000Z",
+    "createdBy": "system"
+  },
+  {
+    "id": "emp-012",
+    "employeeId": "DIR-2026-0112",
+    "nikKtp": "3273190609950003",
+    "fullName": "RIZKY RAMADHAN",
+    "branch": "West 2",
+    "bisnisUnit": "SIG",
+    "siteBisnis": "BANDUNG TECHNO PARK",
+    "jabatan": "Koordinator Lapangan",
+    "departemen": "Operasional",
+    "kotaKtp": "Kota Bandung",
+    "kecamatanKtp": "Coblong",
+    "desaKtp": "Sekeloa",
+    "statusKontrak": "Aktif",
+    "kontrakMulai": "2026-08-01",
+    "kontrakBerakhir": "2027-07-31",
+    "noHp": "082133221100",
+    "alamat": "Jl. Sekeloa Selatan No. 22, Coblong, Bandung",
+    "docs": {
+      "pkwt": {
+        "path": "",
+        "label": "PKWT",
+        "originalName": "PKWT_RIZKY.pdf",
+        "uploadedAt": "2026-08-01T08:00:00.000Z"
+      },
+      "bpjsKesehatan": {
+        "path": "",
+        "label": "BPJS Kesehatan",
+        "originalName": "BPJS_Kesehatan_RIZKY.pdf",
+        "uploadedAt": "2026-08-01T08:00:00.000Z"
+      },
+      "bpjsKetenagakerjaan": {
+        "path": "",
+        "label": "BPJS Ketenagakerjaan",
+        "originalName": "BPJS_Ketenagakerjaan_RIZKY.pdf",
+        "uploadedAt": "2026-08-01T08:00:00.000Z"
+      },
+      "lainnya": []
+    },
+    "history": [
+      {
+        "date": "2026-08-01T08:00:00.000Z",
+        "action": "Data Karyawan Dibuat",
+        "note": "Penempatan BANDUNG TECHNO PARK",
+        "by": "system"
+      }
+    ],
+    "createdAt": "2026-08-01T08:00:00.000Z",
+    "createdBy": "system"
+  }
+]

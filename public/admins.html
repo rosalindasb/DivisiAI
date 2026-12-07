@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kelola Admin Login – PT SHELTER INDONESIA</title>
+<link rel="icon" type="image/jpeg" href="/logo.jpeg">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/portal.css">
+<script src="/theme.js"></script>
+<style>
+  .head{
+    position:relative;overflow:hidden;color:#fff;border-radius:24px;
+    padding:clamp(1.3rem,3vw,1.85rem) clamp(1.25rem,3vw,2rem);
+    background:linear-gradient(135deg,#041E63 0%,#0058BD 55%,#009DF0 100%);
+    box-shadow:0 20px 40px -16px rgba(4,30,99,.42);
+    border:1px solid rgba(255,255,255,.16);
+  }
+  .head::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 1px 1px,rgba(255,255,255,.13) 1px,transparent 0) 0 0/22px 22px;pointer-events:none}
+  .head>*{position:relative;z-index:1}
+  .stat{
+    background:#fff;border:1px solid var(--line);border-radius:18px;padding:1rem 1.15rem;
+    display:flex;gap:.95rem;align-items:center;height:100%;box-shadow:var(--shadow-sm);
+    transition:transform .24s var(--ease),box-shadow .26s var(--ease),border-color .2s;
+  }
+  .stat:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:var(--line-strong)}
+  .stat:hover .si{transform:scale(1.08)}
+  .stat .si{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:1.35rem;flex:none;transition:transform .25s var(--ease)}
+  .stat b{font-size:1.65rem;line-height:1}
+  .panel-card{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow-sm)}
+  .avatar{width:42px;height:42px;border-radius:50%;background:#E6F1FC;color:var(--brand);display:grid;place-items:center;font-weight:700;flex:none}
+  .role-badge{font-size:.75rem;font-weight:600;padding:.24rem .65rem;border-radius:99px;display:inline-flex;align-items:center;gap:.3rem}
+  .role-admin{background:#E6F1FC;color:#041E63;border:1px solid #93C5FD}
+  .role-hrd{background:#E0F4FF;color:#0369A1;border:1px solid #7DD3FC}
+  .role-ga{background:#E5EBFA;color:#1E40AF;border:1px solid #A5B4FC}
+  .role-ops{background:#DCFCE7;color:#166534;border:1px solid #86EFAC}
+  .table>:not(caption)>*>*{padding:.95rem 1.05rem;vertical-align:middle}
+  .table thead th{background:#F5F9FF;color:#4B6488;font-size:.76rem;text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid var(--line)}
+  .table tbody tr{transition:background-color .16s ease}
+  .table tbody tr:hover{background-color:#EFF6FF}
+  .uname{font-family:'IBM Plex Mono',monospace;font-size:.85rem;background:#EDF4FC;border:1px solid var(--line);padding:.16rem .55rem;border-radius:7px;display:inline-block}
+  .adm-mcard{
+    background:#fff;border:1px solid var(--line);border-radius:18px;padding:1rem;
+    box-shadow:var(--shadow-sm);transition:transform .22s var(--ease),box-shadow .24s var(--ease);
+  }
+  .adm-mcard:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+  [data-theme="dark"] .table thead th{background:#11264D;color:#9AB3D6}
+  [data-theme="dark"] .table tbody tr{color:#E8F1FC}
+  [data-theme="dark"] .table tbody tr:hover{background-color:rgba(0,157,240,.14)}
+  [data-theme="dark"] .uname{background:#08142C;color:#D4E4FA}
+  [data-theme="dark"] .avatar{background:#132B56;color:#7DD3FC}
+  [data-theme="dark"] .role-admin{background:rgba(0,102,204,.24);color:#7DD3FC;border-color:rgba(56,189,248,.4)}
+  [data-theme="dark"] .role-hrd{background:rgba(0,157,240,.20);color:#BAE6FD;border-color:rgba(125,211,252,.35)}
+  [data-theme="dark"] .role-ga{background:rgba(59,130,246,.22);color:#93C5FD;border-color:rgba(147,197,253,.35)}
+  [data-theme="dark"] .role-ops{background:rgba(34,197,94,.20);color:#86EFAC;border-color:rgba(134,239,172,.35)}
+</style>
+</head>
+<body data-i18n-title="adm.title">
+<nav class="navbar app-nav px-3 px-sm-4">
+  <span class="navbar-brand d-flex align-items-center gap-2 fw-bold m-0" style="font-size:1rem">
+    <img src="/logo.jpeg" alt="PT SHELTER INDONESIA" class="nav-logo-pill">
+    <span>PT SHELTER INDONESIA</span>
+  </span>
+  <div class="d-flex align-items-center gap-2">
+    <div data-hsi-theme-mount></div>
+    <div data-hsi-lang-mount></div>
+  </div>
+</nav>
+
+<main class="container py-4 pb-5 mb-4" style="max-width:1080px">
+  <section class="head mb-3 d-flex flex-column flex-sm-row gap-3 justify-content-between align-items-sm-center">
+    <div>
+      <h1 class="h3 fw-bold mb-1" data-i18n="adm.headTitle">Kelola Admin Login</h1>
+      <p class="mb-0 opacity-75" data-i18n="adm.headSub">Tambahkan, ubah, atau hapus akun yang dapat masuk ke sistem PT SHELTER INDONESIA.</p>
+    </div>
+    <div class="d-flex gap-2">
+      <button class="btn btn-banner-cta fw-semibold d-none" id="btnAdd"><i class="bi bi-person-plus-fill me-1"></i><span data-i18n="adm.addBtn">Tambah Akun</span></button>
+    </div>
+  </section>
+
+  <div id="readOnlyNotice" class="alert alert-info d-none align-items-center gap-2 rounded-4 border-0 shadow-sm mb-3" role="status">
+    <i class="bi bi-lock-fill fs-5"></i>
+    <div>
+      <strong data-i18n="adm.roTitle">Mode Lihat Saja:</strong> <span data-i18n="adm.roBodyPre">Anda masuk sebagai</span> <span id="roRoleLabel" class="fw-semibold">-</span>. <span data-i18n="adm.roBodyPost">Hanya role Administrator yang dapat menambah, mengedit, atau menghapus akun.</span>
+    </div>
+  </div>
+
+  <div class="row g-3 mb-3">
+    <div class="col-6 col-lg-3">
+      <div class="stat">
+        <span class="si" style="background:#E6F1FC;color:var(--brand)"><i class="bi bi-shield-lock"></i></span>
+        <div><b id="sTotal">0</b><div class="small text-secondary" data-i18n="adm.totalLabel">total akun</div></div>
+      </div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="stat">
+        <span class="si" style="background:#E0F4FF;color:#0082CC"><i class="bi bi-person-badge"></i></span>
+        <div><b id="sAdmin">0</b><div class="small text-secondary" data-i18n="adm.adminLabel">administrator</div></div>
+      </div>
+    </div>
+    <div class="col-12 col-lg-6">
+      <div class="d-flex flex-column flex-sm-row gap-2 h-100">
+        <div class="input-group flex-grow-1">
+          <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+          <input id="q" class="form-control" data-i18n-placeholder="adm.searchPh" placeholder="Cari nama atau username  ( / )" aria-label="Cari akun">
+        </div>
+        <select id="roleFilter" class="form-select flex-shrink-0 filter-select" aria-label="Filter role">
+          <option value="" data-i18n="adm.allRoles">Semua role</option>
+          <option value="admin" data-i18n="adm.roleAdmin">Administrator</option>
+          <option value="hrd" data-i18n="adm.roleHrd">Staff HRD</option>
+          <option value="ga" data-i18n="adm.roleGa">General Affair</option>
+          <option value="operasional" data-i18n="adm.roleOps">Operasional</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div id="listWrap">
+    <div class="panel-card p-4 text-center text-secondary" data-i18n="adm.loading">Memuat daftar akun…</div>
+  </div>
+</main>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3" id="toasts" style="bottom:76px!important"></div>
+
+<!-- Modal Tambah Akun -->
+<div class="modal fade" id="mAdd" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <form class="modal-content" id="fAdd" novalidate>
+      <div class="modal-header">
+        <h2 class="modal-title h5"><i class="bi bi-person-plus me-2 text-primary"></i><span data-i18n="adm.addModalTitle">Tambah Akun Login</span></h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-3">
+          <label for="aName" class="form-label fw-semibold" data-i18n="adm.fullName">Nama lengkap</label>
+          <input id="aName" class="form-control" maxlength="100" data-i18n-placeholder="adm.fullNamePh" placeholder="mis. Budi Santoso" required>
+        </div>
+        <div class="row g-3 mb-3">
+          <div class="col-sm-7">
+            <label for="aUser" class="form-label fw-semibold" data-i18n="adm.username">Username</label>
+            <input id="aUser" class="form-control" maxlength="40" data-i18n-placeholder="adm.usernamePh" placeholder="mis. budi.hrd" autocomplete="off" required>
+            <div class="form-text" data-i18n="adm.usernameHint">3–40 karakter: huruf, angka, titik, `_`, atau `-`.</div>
+          </div>
+          <div class="col-sm-5">
+            <label for="aRole" class="form-label fw-semibold" data-i18n="adm.role">Role</label>
+            <select id="aRole" class="form-select" required>
+              <option value="admin" data-i18n="adm.roleAdmin">Administrator</option>
+              <option value="hrd" data-i18n="adm.roleHrd">Staff HRD</option>
+              <option value="ga" data-i18n="adm.roleGa">General Affair</option>
+              <option value="operasional" data-i18n="adm.roleOps">Divisi Operasional</option>
+            </select>
+          </div>
+        </div>
+        <div class="mb-3">
+          <label for="aPass" class="form-label fw-semibold" data-i18n="adm.password">Password</label>
+          <div class="input-group">
+            <input id="aPass" type="password" class="form-control" minlength="4" maxlength="100" data-i18n-placeholder="adm.passwordPh" placeholder="Minimal 4 karakter" autocomplete="new-password" required>
+            <button class="btn btn-outline-secondary" type="button" data-eye="aPass" aria-label="Tampilkan password"><i class="bi bi-eye"></i></button>
+          </div>
+        </div>
+        <div class="mb-2">
+          <label for="aPass2" class="form-label fw-semibold" data-i18n="adm.confirmPassword">Konfirmasi password</label>
+          <div class="input-group">
+            <input id="aPass2" type="password" class="form-control" minlength="4" maxlength="100" data-i18n-placeholder="adm.confirmPasswordPh" placeholder="Ulangi password" autocomplete="new-password" required>
+            <button class="btn btn-outline-secondary" type="button" data-eye="aPass2" aria-label="Tampilkan password"><i class="bi bi-eye"></i></button>
+          </div>
+        </div>
+        <div id="aMsg" class="alert alert-danger py-2 mt-3 mb-0 d-none" role="alert"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal" data-i18n="adm.cancel">Batal</button>
+        <button class="btn btn-primary" id="aSave"><span class="spinner-border spinner-border-sm me-1 d-none" id="aSp"></span><span data-i18n="adm.saveAcc">Simpan Akun</span></button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal Edit Akun -->
+<div class="modal fade" id="mEdit" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <form class="modal-content" id="fEdit" novalidate>
+      <div class="modal-header">
+        <h2 class="modal-title h5"><i class="bi bi-pencil-square me-2 text-warning"></i><span data-i18n="adm.editModalTitle">Edit Akun Login</span></h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-3">
+          <label for="eName" class="form-label fw-semibold" data-i18n="adm.fullName">Nama lengkap</label>
+          <input id="eName" class="form-control" maxlength="100" required>
+        </div>
+        <div class="row g-3 mb-3">
+          <div class="col-sm-7">
+            <label for="eUser" class="form-label fw-semibold" data-i18n="adm.username">Username</label>
+            <input id="eUser" class="form-control" maxlength="40" autocomplete="off" required>
+          </div>
+          <div class="col-sm-5">
+            <label for="eRole" class="form-label fw-semibold" data-i18n="adm.role">Role</label>
+            <select id="eRole" class="form-select" required>
+              <option value="admin" data-i18n="adm.roleAdmin">Administrator</option>
+              <option value="hrd" data-i18n="adm.roleHrd">Staff HRD</option>
+              <option value="ga" data-i18n="adm.roleGa">General Affair</option>
+              <option value="operasional" data-i18n="adm.roleOps">Divisi Operasional</option>
+            </select>
+          </div>
+        </div>
+        <div class="mb-2">
+          <label for="ePass" class="form-label fw-semibold"><span data-i18n="adm.newPassword">Password baru</span> <small class="text-secondary fw-normal" data-i18n="adm.newPasswordHint">(kosongkan jika tidak diganti)</small></label>
+          <div class="input-group">
+            <input id="ePass" type="password" class="form-control" maxlength="100" data-i18n-placeholder="adm.passwordPh" placeholder="Minimal 4 karakter" autocomplete="new-password">
+            <button class="btn btn-outline-secondary" type="button" data-eye="ePass" aria-label="Tampilkan password"><i class="bi bi-eye"></i></button>
+          </div>
+        </div>
+        <div id="eMsg" class="alert alert-danger py-2 mt-3 mb-0 d-none" role="alert"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal" data-i18n="adm.cancel">Batal</button>
+        <button class="btn btn-primary fw-semibold" id="eSave"><span class="spinner-border spinner-border-sm me-1 d-none" id="eSp"></span><span data-i18n="adm.saveChanges">Simpan Perubahan</span></button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal Konfirmasi Hapus -->
+<div class="modal fade" id="mDel" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-sm">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title h5 text-danger"><i class="bi bi-trash me-2"></i><span data-i18n="adm.delModalTitle">Hapus Akun</span></h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+      </div>
+      <div class="modal-body">
+        <p class="mb-2" data-i18n="adm.delPrompt">Yakin ingin menghapus akun berikut?</p>
+        <div class="p-2 rounded-3 bg-light border">
+          <div class="fw-bold" id="delFullName">-</div>
+          <div class="small text-secondary">@<span id="delUsername">-</span></div>
+        </div>
+        <div id="dMsg" class="alert alert-danger py-2 mt-3 mb-0 d-none" role="alert"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal" data-i18n="adm.cancel">Batal</button>
+        <button type="button" class="btn btn-danger btn-sm" id="dConfirm"><span class="spinner-border spinner-border-sm me-1 d-none" id="dSp"></span><span data-i18n="adm.delConfirm">Ya, Hapus</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/i18n.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const modal = (id) => bootstrap.Modal.getOrCreateInstance($(id));
+const fmt = (iso) => iso ? new Date(iso).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }) : 'Akun bawaan';
+
+const ROLE_META = {
+  admin: { label: 'Administrator', cls: 'role-admin', icon: 'bi-shield-check' },
+  hrd: { label: 'Staff HRD', cls: 'role-hrd', icon: 'bi-people' },
+  ga: { label: 'General Affair', cls: 'role-ga', icon: 'bi-box-seam' },
+  operasional: { label: 'Divisi Operasional', cls: 'role-ops', icon: 'bi-person-badge' }
+};
+
+let accounts = [];
+let canManage = false;
+let editingId = null;
+let deletingId = null;
+
+async function api(url, opt) {
+  const r = await fetch(url, opt);
+  if (r.status === 401) { location.href = '/login'; throw new Error('401'); }
+  return r.json();
+}
+
+function toast(msg, type = 'success') {
+  const el = document.createElement('div');
+  el.className = `toast align-items-center text-bg-${type} border-0`;
+  el.innerHTML = '<div class="d-flex"><div class="toast-body"></div><button class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Tutup"></button></div>';
+  el.querySelector('.toast-body').textContent = msg;
+  $('toasts').appendChild(el);
+  el.addEventListener('hidden.bs.toast', () => el.remove());
+  new bootstrap.Toast(el, { delay: 3500 }).show();
+}
+
+function render() {
+  $('sTotal').textContent = accounts.length;
+  $('sAdmin').textContent = accounts.filter(a => a.role === 'admin').length;
+
+  const q = $('q').value.trim().toLowerCase();
+  const rf = $('roleFilter').value;
+  const rows = accounts.filter(a => {
+    const matchText = !q || a.fullName.toLowerCase().includes(q) || a.username.toLowerCase().includes(q);
+    const matchRole = !rf || a.role === rf;
+    return matchText && matchRole;
+  });
+
+  if (!rows.length) {
+    $('listWrap').innerHTML = `<div class="panel-card text-center text-secondary p-5"><i class="bi bi-person-x fs-1 d-block mb-2"></i>${
+      accounts.length ? esc(HSI_I18N.t('adm.noMatch')) : esc(HSI_I18N.t('adm.empty'))}</div>`;
+    return;
+  }
+
+  const onlyOne = accounts.length <= 1;
+  const loggedInText = HSI_I18N.t('adm.loggedIn');
+  const editTxt = HSI_I18N.t('adm.editBtn');
+  const delTxt = HSI_I18N.t('adm.delBtn');
+  const roleLabel = (r) => {
+    const key = { admin: 'adm.roleAdmin', hrd: 'adm.roleHrd', ga: 'adm.roleGa', operasional: 'adm.roleOps' }[r];
+    return key ? HSI_I18N.t(key) : r;
+  };
+
+  $('listWrap').innerHTML = `
+    <div class="panel-card d-none d-md-block">
+      <div class="table-responsive">
+        <table class="table mb-0">
+          <thead>
+            <tr>
+              <th>${esc(HSI_I18N.t('adm.thAccount'))}</th>
+              <th>${esc(HSI_I18N.t('adm.thUsername'))}</th>
+              <th>${esc(HSI_I18N.t('adm.thRole'))}</th>
+              <th>${esc(HSI_I18N.t('adm.thUpdated'))}</th>
+              ${canManage ? `<th class="text-end">${esc(HSI_I18N.t('adm.thAction'))}</th>` : ''}
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map(a => {
+              const rm = ROLE_META[a.role] || { label: a.role, cls: 'role-admin', icon: 'bi-person' };
+              const initial = esc((a.fullName || a.username || '?')[0].toUpperCase());
+              const cantDelete = a.isCurrentUser || onlyOne;
+              return `
+              <tr>
+                <td>
+                  <div class="d-flex align-items-center gap-3">
+                    <div class="avatar">${initial}</div>
+                    <div>
+                      <div class="fw-semibold d-flex align-items-center gap-2 flex-wrap">
+                        <span>${esc(a.fullName)}</span>
+                        ${a.isCurrentUser ? `<span class="badge text-bg-success" style="font-size:.68rem">${esc(loggedInText)}</span>` : ''}
+                      </div>
+                      <small class="text-secondary">${esc(a.id)}</small>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="uname">${esc(a.username)}</span></td>
+                <td><span class="role-badge ${rm.cls}"><i class="bi ${rm.icon}"></i>${esc(roleLabel(a.role))}</span></td>
+                <td class="small text-secondary">${esc(fmt(a.updatedAt || a.createdAt))}</td>
+                ${canManage ? `
+                <td class="text-end">
+                  <div class="d-inline-flex gap-1">
+                    <button type="button" class="btn btn-outline-primary btn-sm" data-edit="${esc(a.id)}">
+                      <i class="bi bi-pencil me-1"></i>${esc(editTxt)}
+                    </button>
+                    <button type="button" class="btn btn-outline-danger btn-sm" data-del="${esc(a.id)}" ${cantDelete ? 'disabled' : ''}>
+                      <i class="bi bi-trash me-1"></i>${esc(delTxt)}
+                    </button>
+                  </div>
+                </td>` : ''}
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="d-md-none d-grid gap-2">
+      ${rows.map(a => {
+        const rm = ROLE_META[a.role] || { label: a.role, cls: 'role-admin', icon: 'bi-person' };
+        const initial = esc((a.fullName || a.username || '?')[0].toUpperCase());
+        const cantDelete = a.isCurrentUser || onlyOne;
+        return `
+        <div class="adm-mcard">
+          <div class="d-flex align-items-center gap-3 mb-2">
+            <div class="avatar">${initial}</div>
+            <div class="flex-grow-1 min-w-0">
+              <div class="fw-semibold d-flex align-items-center gap-2 flex-wrap">
+                <span class="text-truncate">${esc(a.fullName)}</span>
+                ${a.isCurrentUser ? `<span class="badge text-bg-success" style="font-size:.68rem">${esc(loggedInText)}</span>` : ''}
+              </div>
+              <div class="mt-1 d-flex align-items-center gap-2 flex-wrap">
+                <span class="uname">${esc(a.username)}</span>
+                <span class="role-badge ${rm.cls}"><i class="bi ${rm.icon}"></i>${esc(roleLabel(a.role))}</span>
+              </div>
+            </div>
+          </div>
+          <div class="d-flex justify-content-between align-items-center pt-2 border-top gap-2">
+            <small class="text-secondary">${esc(fmt(a.updatedAt || a.createdAt))}</small>
+            ${canManage ? `
+            <div class="d-flex gap-1">
+              <button type="button" class="btn btn-outline-primary btn-sm" data-edit="${esc(a.id)}"><i class="bi bi-pencil me-1"></i>${esc(editTxt)}</button>
+              <button type="button" class="btn btn-outline-danger btn-sm" data-del="${esc(a.id)}" ${cantDelete ? 'disabled' : ''}><i class="bi bi-trash me-1"></i>${esc(delTxt)}</button>
+            </div>` : ''}
+          </div>
+        </div>`;
+      }).join('')}
+    </div>`;
+}
+
+window.addEventListener('hsi:langchange', render);
+
+async function load() {
+  const j = await api('/api/admins');
+  accounts = j.data || [];
+  canManage = !!j.canManage;
+  $('btnAdd').classList.toggle('d-none', !canManage);
+  $('readOnlyNotice').classList.toggle('d-none', canManage);
+  $('readOnlyNotice').classList.toggle('d-flex', !canManage);
+  if (!canManage) {
+    const rm = ROLE_META[j.currentRole];
+    $('roRoleLabel').textContent = rm ? rm.label : (j.currentRole || 'Non-Administrator');
+  }
+  render();
+}
+
+// Eye toggle untuk semua input password
+document.querySelectorAll('[data-eye]').forEach(btn => {
+  btn.onclick = () => {
+    const inp = $(btn.dataset.eye);
+    const show = inp.type === 'password';
+    inp.type = show ? 'text' : 'password';
+    btn.innerHTML = `<i class="bi bi-eye${show ? '-slash' : ''}"></i>`;
+  };
+});
+
+// Pencarian & filter
+$('q').addEventListener('input', render);
+$('roleFilter').addEventListener('change', render);
+document.addEventListener('keydown', e => {
+  if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) {
+    e.preventDefault(); $('q').focus();
+  }
+});
+
+// Tambah akun
+$('btnAdd').onclick = () => {
+  if (!canManage) return;
+  $('fAdd').reset();
+  ['aPass', 'aPass2'].forEach(id => { $(id).type = 'password'; });
+  document.querySelectorAll('#mAdd [data-eye]').forEach(b => b.innerHTML = '<i class="bi bi-eye"></i>');
+  $('aMsg').classList.add('d-none');
+  modal('mAdd').show();
+};
+$('mAdd').addEventListener('shown.bs.modal', () => $('aName').focus());
+
+$('fAdd').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const m = $('aMsg'); m.classList.add('d-none');
+  const err = (t) => { m.textContent = t; m.classList.remove('d-none'); };
+
+  const fullName = $('aName').value.trim();
+  const username = $('aUser').value.trim();
+  const role = $('aRole').value;
+  const password = $('aPass').value;
+  const password2 = $('aPass2').value;
+
+  if (!fullName) return err('Nama lengkap wajib diisi.');
+  if (!/^[a-zA-Z0-9._-]{3,40}$/.test(username)) return err('Username harus 3–40 karakter (huruf, angka, titik, _, atau -).');
+  if (password.length < 4) return err('Password minimal 4 karakter.');
+  if (password !== password2) return err('Konfirmasi password tidak cocok.');
+
+  $('aSave').disabled = true; $('aSp').classList.remove('d-none');
+  try {
+    const j = await api('/api/admins', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ fullName, username, role, password })
+    });
+    if (!j.success) return err(j.message || 'Gagal menambah akun.');
+    modal('mAdd').hide();
+    await load();
+    toast(j.message);
+  } catch (x) {
+    if (x.message !== '401') err('Gagal terhubung ke server.');
+  } finally {
+    $('aSave').disabled = false; $('aSp').classList.add('d-none');
+  }
+});
+
+// Edit & Hapus delegation
+$('listWrap').addEventListener('click', (e) => {
+  if (!canManage) return;
+  const editBtn = e.target.closest('[data-edit]');
+  if (editBtn) {
+    const acc = accounts.find(x => x.id === editBtn.dataset.edit);
+    if (!acc) return;
+    editingId = acc.id;
+    $('eName').value = acc.fullName;
+    $('eUser').value = acc.username;
+    $('eRole').value = acc.role || 'admin';
+    $('ePass').value = '';
+    $('ePass').type = 'password';
+    document.querySelectorAll('#mEdit [data-eye]').forEach(b => b.innerHTML = '<i class="bi bi-eye"></i>');
+    $('eMsg').classList.add('d-none');
+    modal('mEdit').show();
+    return;
+  }
+
+  const delBtn = e.target.closest('[data-del]');
+  if (delBtn && !delBtn.disabled) {
+    const acc = accounts.find(x => x.id === delBtn.dataset.del);
+    if (!acc) return;
+    deletingId = acc.id;
+    $('delFullName').textContent = acc.fullName;
+    $('delUsername').textContent = acc.username;
+    $('dMsg').classList.add('d-none');
+    modal('mDel').show();
+  }
+});
+
+$('mEdit').addEventListener('shown.bs.modal', () => $('eName').focus());
+
+$('fEdit').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (!editingId) return;
+  const m = $('eMsg'); m.classList.add('d-none');
+  const err = (t) => { m.textContent = t; m.classList.remove('d-none'); };
+
+  const fullName = $('eName').value.trim();
+  const username = $('eUser').value.trim();
+  const role = $('eRole').value;
+  const password = $('ePass').value;
+
+  if (!fullName) return err('Nama lengkap wajib diisi.');
+  if (!/^[a-zA-Z0-9._-]{3,40}$/.test(username)) return err('Username harus 3–40 karakter (huruf, angka, titik, _, atau -).');
+  if (password && password.length < 4) return err('Password baru minimal 4 karakter.');
+
+  $('eSave').disabled = true; $('eSp').classList.remove('d-none');
+  try {
+    const payload = { fullName, username, role };
+    if (password) payload.password = password;
+    const j = await api(`/api/admins/${encodeURIComponent(editingId)}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    if (!j.success) return err(j.message || 'Gagal memperbarui akun.');
+    modal('mEdit').hide();
+    await load();
+    toast(j.message);
+  } catch (x) {
+    if (x.message !== '401') err('Gagal terhubung ke server.');
+  } finally {
+    $('eSave').disabled = false; $('eSp').classList.add('d-none');
+  }
+});
+
+$('dConfirm').onclick = async () => {
+  if (!deletingId) return;
+  $('dMsg').classList.add('d-none');
+  $('dConfirm').disabled = true; $('dSp').classList.remove('d-none');
+  try {
+    const j = await api(`/api/admins/${encodeURIComponent(deletingId)}`, { method: 'DELETE' });
+    if (!j.success) {
+      $('dMsg').textContent = j.message || 'Gagal menghapus akun.';
+      $('dMsg').classList.remove('d-none');
+      return;
+    }
+    modal('mDel').hide();
+    await load();
+    toast(j.message);
+  } catch (x) {
+    if (x.message !== '401') {
+      $('dMsg').textContent = 'Gagal terhubung ke server.';
+      $('dMsg').classList.remove('d-none');
+    }
+  } finally {
+    $('dConfirm').disabled = false; $('dSp').classList.add('d-none');
+  }
+};
+
+load().catch(err => {
+  if (err.message !== '401') {
+    $('listWrap').innerHTML = '<div class="p-4 text-center text-danger">Gagal memuat daftar akun.</div>';
+  }
+});
+</script>
+<script src="/team-members.js"></script>
+<script src="/site-footer.js"></script>
+<script src="/nav-dock.js"></script>
+</body>
+</html>

@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karyawan Direct – PT SHELTER INDONESIA</title>
+<link rel="icon" type="image/jpeg" href="/logo.jpeg">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/portal.css">
+<script src="/theme.js"></script>
+<style>
+  .dir-shell{
+    background:#fff;border:1px solid var(--line);border-top:4px solid var(--brand);
+    border-radius:16px;box-shadow:var(--shadow-md);overflow:hidden;
+  }
+  .dir-head{
+    padding:.95rem 1.25rem;border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg,#FAFCFF,#FFFFFF);
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem;
+  }
+  .dir-resume{
+    margin:1rem 1.25rem 0;padding:.85rem 1.1rem;border-radius:10px;
+    background:#FEF3C7;border:1px solid #F59E0B;color:#78350F;
+    display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;font-size:.87rem;
+  }
+  .dir-resume .rlink{
+    background:none;border:0;padding:0;color:inherit;font-weight:700;text-decoration:underline;cursor:pointer;
+  }
+  .dir-resume .rlink:hover{color:#0066CC}
+  .dir-table-wrap{padding:1rem 1.25rem 1.25rem}
+  .dir-table{font-size:.8rem;border-color:var(--line);margin-bottom:0}
+  .dir-table thead th{
+    background:#F4F8FD;color:#1E3A5F;font-weight:700;white-space:nowrap;
+    border-bottom:1px solid var(--line);vertical-align:middle;padding:.6rem .65rem;
+  }
+  .dir-table thead th.sortable{cursor:pointer;user-select:none}
+  .dir-table thead th.sortable:hover{background:#E8F1FC;color:#0066CC}
+  .dir-table thead tr.search-row th{background:#FBFDFF;padding:.45rem .45rem}
+  .dir-table thead tr.search-row input,
+  .dir-table thead tr.search-row select{
+    font-size:.75rem;padding:.28rem .45rem;border-radius:6px;min-width:82px;
+  }
+  .dir-table tbody td{padding:.65rem .65rem;vertical-align:top;border-color:var(--line)}
+  .dir-table tbody tr:hover{background:#F3F8FF}
+  .emp-name-link{
+    color:#0077CC;font-weight:700;text-decoration:none;cursor:pointer;background:none;border:0;padding:0;text-align:left;
+  }
+  .emp-name-link:hover{text-decoration:underline;color:#004C99}
+  .doc-miss{color:#DC2626;font-weight:500;line-height:1.45}
+  .doc-ok{color:#059669;font-weight:500;line-height:1.45}
+  .doc-link{
+    background:none;border:0;padding:0;font:inherit;color:inherit;font-weight:600;
+    cursor:pointer;text-decoration:underline dotted;text-underline-offset:2px;
+  }
+  .doc-link:hover{text-decoration:underline;filter:brightness(.82)}
+  .contract-sel{
+    font-size:.76rem;font-weight:700;border-radius:8px;padding:.24rem 1.8rem .24rem .55rem;
+    min-width:128px;cursor:pointer;
+  }
+  .contract-sel.cs-aktif{background-color:#ECFDF5;color:#047857;border-color:#6EE7B7}
+  .contract-sel.cs-habis{background-color:#FEF2F2;color:#B91C1C;border-color:#FCA5A5}
+  .contract-sel.cs-cutoff{background-color:#FFFBEB;color:#B45309;border-color:#FCD34D}
+  .doc-row{transition:border-color .18s,background-color .18s}
+  .doc-row.doc-row-focus{border:2px solid #0066CC!important;background:#EFF6FF}
+  .doc-preview-box{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#F8FAFC}
+  .doc-preview-body{max-height:360px;overflow:auto;display:flex;align-items:center;justify-content:center;background:#E2E8F0}
+  .doc-preview-body img{max-width:100%;max-height:340px;object-fit:contain;display:block}
+  .doc-preview-body iframe{width:100%;height:340px;border:0;display:block;background:#fff}
+  .st-habis{color:#DC2626;font-weight:600}
+  .st-aktif{color:#059669;font-weight:600}
+  .st-cutoff{color:#D97706;font-weight:600}
+  .act-stack{display:flex;flex-direction:column;gap:4px;min-width:104px}
+  .btn-act{
+    border:0;border-radius:5px;padding:.24rem .5rem;font-size:.72rem;font-weight:600;
+    color:#fff;cursor:pointer;text-align:center;line-height:1.25;transition:filter .15s,transform .15s;
+    display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  }
+  .btn-act:hover{filter:brightness(.92);transform:translateY(-1px)}
+  .btn-act-up{background:#16A34A}
+  .btn-act-view{background:#0891B2}
+  .btn-act-edit{background:#0066CC}
+  .btn-act-hist{background:#F59E0B;color:#1E293B}
+  .btn-act-del{background:#DC2626}
+  .user-pill{
+    display:inline-flex;align-items:center;gap:.4rem;
+    background:#EDF4FC;border:1px solid var(--line);border-radius:999px;
+    padding:.3rem .8rem;font-size:.86rem;font-weight:600;color:#0F1E36;
+  }
+  .hist-item{border-left:3px solid var(--brand);padding:.4rem 0 .4rem .85rem;margin-bottom:.75rem}
+  [data-theme="dark"] .dir-shell{background:#0C1B38;border-color:var(--line)}
+  [data-theme="dark"] .dir-head{background:#0F2245;border-color:var(--line)}
+  [data-theme="dark"] .dir-resume{background:rgba(245,158,11,.16);border-color:rgba(251,191,36,.4);color:#FDE68A}
+  [data-theme="dark"] .dir-table{color:#E8F1FC;--bs-table-bg:transparent;--bs-table-color:#E8F1FC}
+  [data-theme="dark"] .dir-table thead th{background:#11264D;color:#93C5FD;border-color:var(--line)}
+  [data-theme="dark"] .dir-table thead th.sortable:hover{background:#173264;color:#fff}
+  [data-theme="dark"] .dir-table thead tr.search-row th{background:#0D1F40}
+  [data-theme="dark"] .dir-table tbody tr:hover{background:rgba(0,157,240,.12)}
+  [data-theme="dark"] .emp-name-link{color:#60B8FF}
+  [data-theme="dark"] .doc-miss,[data-theme="dark"] .st-habis{color:#FCA5A5}
+  [data-theme="dark"] .doc-ok,[data-theme="dark"] .st-aktif{color:#6EE7B7}
+  [data-theme="dark"] .st-cutoff{color:#FCD34D}
+  [data-theme="dark"] .contract-sel.cs-aktif{background-color:rgba(16,185,129,.2)!important;color:#6EE7B7!important;border-color:rgba(110,231,183,.38)!important}
+  [data-theme="dark"] .contract-sel.cs-habis{background-color:rgba(220,38,38,.2)!important;color:#FCA5A5!important;border-color:rgba(248,113,113,.38)!important}
+  [data-theme="dark"] .contract-sel.cs-cutoff{background-color:rgba(245,158,11,.2)!important;color:#FCD34D!important;border-color:rgba(252,211,77,.38)!important}
+  [data-theme="dark"] .doc-row.doc-row-focus{background:rgba(0,102,204,.18);border-color:#38BDF8!important}
+  [data-theme="dark"] .doc-preview-box{background:#08142C;border-color:var(--line)}
+  [data-theme="dark"] .doc-preview-body{background:#061024}
+  [data-theme="dark"] .user-pill{background:#11264D;color:#E8F1FC}
+</style>
+</head>
+<body data-i18n-title="dir.pageTitle">
+<nav class="navbar app-nav px-3 px-sm-4">
+  <span class="navbar-brand d-flex align-items-center gap-2 fw-bold m-0" style="font-size:1rem">
+    <img src="/logo.jpeg" alt="PT SHELTER INDONESIA" class="nav-logo-pill">
+    <span>PT SHELTER INDONESIA</span>
+  </span>
+  <div class="d-flex align-items-center gap-2">
+    <div data-hsi-theme-mount></div>
+    <div data-hsi-lang-mount></div>
+    <span class="user-pill"><i class="bi bi-person-circle text-primary"></i><span id="who">-</span></span>
+  </div>
+</nav>
+
+<main class="container-fluid py-3 pb-5 mb-5 px-3 px-lg-4" style="max-width:1460px">
+  <nav aria-label="breadcrumb" class="d-flex justify-content-end mb-2">
+    <ol class="breadcrumb mb-0 small">
+      <li class="breadcrumb-item"><a href="/" class="text-decoration-none" data-i18n="dir.bcDash">Dashboard</a></li>
+      <li class="breadcrumb-item active" aria-current="page" data-i18n="dir.bcCurrent">Karyawan Direct</li>
+    </ol>
+  </nav>
+
+  <section class="dir-shell">
+    <!-- Header -->
+    <div class="dir-head">
+      <h1 class="h6 fw-bold mb-0 d-flex align-items-center gap-2">
+        <i class="bi bi-people-fill text-primary fs-5"></i>
+        <span data-i18n="dir.title">Daftar Karyawan Direct</span>
+      </h1>
+      <div class="d-flex flex-wrap align-items-center gap-2">
+        <button type="button" class="btn btn-primary btn-sm" id="btnAddEmp">
+          <i class="bi bi-person-plus-fill me-1"></i><span data-i18n="dir.addBtn">Tambah Karyawan</span>
+        </button>
+        <button type="button" class="btn btn-outline-secondary btn-sm" id="btnDepts">
+          <i class="bi bi-building me-1"></i><span data-i18n="dir.deptBtn">Kelola Departemen</span>
+        </button>
+        <div class="btn-group">
+          <button type="button" class="btn btn-success btn-sm dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="bi bi-download me-1"></i><span data-i18n="dir.exportBtn">Export</span>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><button class="dropdown-item small" type="button" id="btnExpAll"><i class="bi bi-file-earmark-excel me-2 text-success"></i><span data-i18n="dir.expAll">Export Data Sesuai Filter (Excel)</span></button></li>
+            <li><button class="dropdown-item small" type="button" id="btnExpInc"><i class="bi bi-exclamation-circle me-2 text-warning"></i><span data-i18n="dir.expInc">Export Data Belum Lengkap (Excel)</span></button></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Resume Kelengkapan Banner -->
+    <div class="dir-resume" id="resumeBanner">
+      <div>
+        <div class="fw-bold mb-1" data-i18n="dir.resumeTitle">Resume Kelengkapan :</div>
+        <div><button type="button" class="rlink" id="resIncBtn"><span id="resInc">0</span> <span data-i18n="dir.resumeInc">Karyawan Data Belum Lengkap</span></button></div>
+        <div><button type="button" class="rlink" id="resCompBtn"><span id="resComp">0</span> <span data-i18n="dir.resumeComp">Karyawan Sudah Lengkap</span></button></div>
+      </div>
+      <button type="button" class="btn-close btn-sm" id="btnCloseResume" aria-label="Tutup"></button>
+    </div>
+
+    <!-- Table Controls + Table -->
+    <div class="dir-table-wrap">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 small">
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+          <span id="entriesInfo" class="text-secondary">Showing 0 to 0 of 0 entries</span>
+          <button type="button" class="btn btn-outline-danger btn-sm d-none" id="btnBulkDel">
+            <i class="bi bi-trash3 me-1"></i><span id="bulkDelTxt">Hapus terpilih (0)</span>
+          </button>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <span class="text-secondary">Show</span>
+          <select id="pageSize" class="form-select form-select-sm" style="width:auto">
+            <option value="10" selected>10</option>
+            <option value="25">25</option>
+            <option value="50">50</option>
+            <option value="100">100</option>
+          </select>
+          <span class="text-secondary">entries</span>
+        </div>
+        <nav aria-label="Pagination">
+          <ul class="pagination pagination-sm mb-0" id="pager"></ul>
+        </nav>
+      </div>
+
+      <div class="table-responsive border rounded-3">
+        <table class="table table-bordered align-middle dir-table">
+          <thead>
+            <tr>
+              <th class="text-center" style="width:36px"><input type="checkbox" class="form-check-input" id="chkAll" aria-label="Pilih semua"></th>
+              <th class="sortable" data-sort="employeeId">ID Karyawan <i class="bi bi-arrow-down-up small opacity-50 ms-1"></i></th>
+              <th class="sortable" data-sort="nikKtp">NIK KTP <i class="bi bi-arrow-down-up small opacity-50 ms-1"></i></th>
+              <th class="sortable" data-sort="fullName">Nama Lengkap <i class="bi bi-arrow-down-up small opacity-50 ms-1"></i></th>
+              <th class="sortable" data-sort="bisnisUnit">Bisnis Unit <i class="bi bi-arrow-down-up small opacity-50 ms-1"></i></th>
+              <th class="sortable" data-sort="siteBisnis">Site Bisnis <i class="bi bi-arrow-down-up small opacity-50 ms-1"></i></th>
+              <th class="sortable" data-sort="jabatan">Jabatan <i class="bi bi-arrow-down-up small opacity-50 ms-1"></i></th>
+              <th class="sortable" data-sort="departemen">Departemen <i class="bi bi-arrow-down-up small opacity-50 ms-1"></i></th>
+              <th class="sortable" data-sort="completeness">Kelengkapan Dokumen <i class="bi bi-arrow-down-up small opacity-50 ms-1"></i></th>
+              <th class="sortable" data-sort="statusKontrak">Status Kontrak <i class="bi bi-arrow-down-up small opacity-50 ms-1"></i></th>
+              <th class="text-center">#</th>
+            </tr>
+            <tr class="search-row">
+              <th></th>
+              <th><input class="form-control form-control-sm col-search" data-col="employeeId" placeholder="Cari ID Kary..."></th>
+              <th><input class="form-control form-control-sm col-search" data-col="nikKtp" placeholder="Cari NIK KTP"></th>
+              <th><input class="form-control form-control-sm col-search" data-col="fullName" placeholder="Cari Nama..."></th>
+              <th><input class="form-control form-control-sm col-search" data-col="bisnisUnit" placeholder="Cari Bisn..."></th>
+              <th><input class="form-control form-control-sm col-search" data-col="siteBisnis" placeholder="Cari Site..."></th>
+              <th><input class="form-control form-control-sm col-search" data-col="jabatan" placeholder="Cari Jaba..."></th>
+              <th><input class="form-control form-control-sm col-search" data-col="departemen" placeholder="Cari Dept..."></th>
+              <th>
+                <select class="form-select form-select-sm" id="colComp">
+                  <option value="">Semua</option>
+                  <option value="incomplete">Belum Lengkap</option>
+                  <option value="complete">Sudah Lengkap</option>
+                </select>
+              </th>
+              <th>
+                <select class="form-select form-select-sm" id="colContract">
+                  <option value="">Semua</option>
+                  <option value="Aktif">Aktif</option>
+                  <option value="Kontrak Habis">Kontrak Habis</option>
+                  <option value="Cut Off">Cut Off</option>
+                </select>
+              </th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="tbody">
+            <tr><td colspan="11" class="text-center py-5 text-secondary">Memuat data karyawan...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3" id="toasts" style="bottom:76px!important"></div>
+
+<!-- Modal Tambah / Ubah Karyawan -->
+<div class="modal fade" id="mEmp" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <form class="modal-content" id="fEmp" novalidate>
+      <div class="modal-header">
+        <h2 class="modal-title h5" id="mEmpTitle"><i class="bi bi-person-plus me-2 text-primary"></i>Tambah Karyawan Direct</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row g-3">
+          <div class="col-md-4">
+            <label for="eEmpId" class="form-label fw-semibold small">ID Karyawan</label>
+            <input id="eEmpId" class="form-control form-control-sm" placeholder="mis. DIR-2026-0115">
+          </div>
+          <div class="col-md-4">
+            <label for="eNik" class="form-label fw-semibold small">NIK KTP <span class="text-danger">*</span></label>
+            <input id="eNik" class="form-control form-control-sm mono" maxlength="20" placeholder="16 digit angka" required>
+          </div>
+          <div class="col-md-4">
+            <label for="eName" class="form-label fw-semibold small">Nama Lengkap <span class="text-danger">*</span></label>
+            <input id="eName" class="form-control form-control-sm" maxlength="120" required>
+          </div>
+          <div class="col-md-4">
+            <label for="eBranch" class="form-label fw-semibold small">Branch</label>
+            <input id="eBranch" class="form-control form-control-sm" placeholder="mis. West 2">
+          </div>
+          <div class="col-md-4">
+            <label for="eBu" class="form-label fw-semibold small">Bisnis Unit</label>
+            <input id="eBu" class="form-control form-control-sm" value="SIG" placeholder="mis. SIG">
+          </div>
+          <div class="col-md-4">
+            <label for="eSite" class="form-label fw-semibold small">Site Bisnis <span class="text-danger">*</span></label>
+            <input id="eSite" class="form-control form-control-sm" placeholder="mis. TAKA GEODRIL BANDUNG" required>
+          </div>
+          <div class="col-md-6">
+            <label for="eJab" class="form-label fw-semibold small">Jabatan</label>
+            <input id="eJab" class="form-control form-control-sm" placeholder="mis. Labour Supply (Labour Supply)">
+          </div>
+          <div class="col-md-6">
+            <label for="eDept" class="form-label fw-semibold small">Departemen</label>
+            <input id="eDept" list="deptList" class="form-control form-control-sm" placeholder="Pilih atau ketik departemen">
+            <datalist id="deptList"></datalist>
+          </div>
+          <div class="col-md-4">
+            <label for="eKota" class="form-label fw-semibold small">Kota/Kabupaten KTP</label>
+            <input id="eKota" class="form-control form-control-sm" placeholder="mis. Kota Bandung">
+          </div>
+          <div class="col-md-4">
+            <label for="eKec" class="form-label fw-semibold small">Kecamatan KTP</label>
+            <input id="eKec" class="form-control form-control-sm" placeholder="mis. Cicendo">
+          </div>
+          <div class="col-md-4">
+            <label for="eDesa" class="form-label fw-semibold small">Desa/Kelurahan KTP</label>
+            <input id="eDesa" class="form-control form-control-sm" placeholder="mis. Pasir Kaliki">
+          </div>
+          <div class="col-md-4">
+            <label for="eStatus" class="form-label fw-semibold small">Status Kontrak</label>
+            <select id="eStatus" class="form-select form-select-sm">
+              <option value="Aktif">Aktif</option>
+              <option value="Kontrak Habis">Kontrak Habis</option>
+              <option value="Cut Off">Cut Off</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label for="eMulai" class="form-label fw-semibold small">Mulai Kontrak</label>
+            <input id="eMulai" type="date" class="form-control form-control-sm">
+          </div>
+          <div class="col-md-4">
+            <label for="eAkhir" class="form-label fw-semibold small">Akhir Kontrak</label>
+            <input id="eAkhir" type="date" class="form-control form-control-sm">
+          </div>
+          <div class="col-md-4">
+            <label for="eHp" class="form-label fw-semibold small">No. HP / WhatsApp</label>
+            <input id="eHp" class="form-control form-control-sm" placeholder="08xxxxxxxxxx">
+          </div>
+          <div class="col-md-8">
+            <label for="eAlamat" class="form-label fw-semibold small">Alamat KTP</label>
+            <input id="eAlamat" class="form-control form-control-sm" placeholder="Alamat lengkap">
+          </div>
+        </div>
+        <div id="eErr" class="alert alert-danger py-2 mt-3 mb-0 d-none small" role="alert"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Batal</button>
+        <button type="submit" class="btn btn-primary btn-sm px-3" id="eSaveBtn">
+          <span class="spinner-border spinner-border-sm me-1 d-none" id="eSp"></span>Simpan Data
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal Upload / Edit / Lihat Dokumen -->
+<div class="modal fade" id="mDoc" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title h5"><i class="bi bi-file-earmark-text me-2 text-primary"></i>Dokumen Karyawan: <span id="docEmpName">-</span></h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+      </div>
+      <div class="modal-body">
+        <form id="fDoc" class="border rounded-3 p-3 bg-light mb-3">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="small fw-bold text-primary" id="docFormTitle"><i class="bi bi-upload me-1"></i>Upload / Lengkapi Dokumen</span>
+            <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none d-none" id="dCancelEdit">Batal edit</button>
+          </div>
+          <div class="row g-2 align-items-end">
+            <div class="col-sm-3">
+              <label for="dType" class="form-label small fw-semibold mb-1">Jenis Dokumen</label>
+              <select id="dType" class="form-select form-select-sm">
+                <option value="pkwt">PKWT</option>
+                <option value="bpjsKesehatan">BPJS Kesehatan</option>
+                <option value="bpjsKetenagakerjaan">BPJS Ketenagakerjaan</option>
+                <option value="lainnya">Dokumen Lainnya</option>
+              </select>
+            </div>
+            <div class="col-sm-3 d-none" id="dLabelWrap">
+              <label for="dLabel" class="form-label small fw-semibold mb-1">Nama Dokumen</label>
+              <input id="dLabel" class="form-control form-control-sm" placeholder="mis. SKCK / Paklaring">
+            </div>
+            <div class="col-sm">
+              <label for="dFile" class="form-label small fw-semibold mb-1" id="dFileLabel">File (PDF / JPG / PNG, maks. 5MB)</label>
+              <input id="dFile" type="file" class="form-control form-control-sm" accept=".pdf,image/jpeg,image/png,image/webp">
+            </div>
+            <div class="col-sm-auto">
+              <button type="submit" class="btn btn-primary btn-sm" id="dUpBtn">
+                <span class="spinner-border spinner-border-sm me-1 d-none" id="dUpSp"></span><i class="bi bi-upload me-1"></i><span id="dUpTxt">Upload</span>
+              </button>
+            </div>
+          </div>
+          <div id="dErr" class="alert alert-danger py-2 mt-2 mb-0 d-none small"></div>
+        </form>
+
+        <!-- Preview Dokumen Terpilih -->
+        <div id="docPreviewBox" class="doc-preview-box mb-3 d-none">
+          <div class="d-flex justify-content-between align-items-center px-3 py-2 border-bottom">
+            <div class="small fw-bold text-truncate" id="dpTitle">Preview Dokumen</div>
+            <div class="d-flex align-items-center gap-2">
+              <a id="dpOpenTab" href="#" target="_blank" class="btn btn-outline-primary btn-sm py-0 px-2"><i class="bi bi-box-arrow-up-right me-1"></i>Buka / Unduh</a>
+              <button type="button" class="btn-close btn-sm" id="dpClose" aria-label="Tutup preview"></button>
+            </div>
+          </div>
+          <div class="doc-preview-body p-2" id="dpBody"></div>
+        </div>
+
+        <h3 class="h6 fw-bold mb-2">Daftar &amp; Kelengkapan Dokumen</h3>
+        <div id="docList" class="vstack gap-2"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Tutup</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Lihat Detail Karyawan -->
+<div class="modal fade" id="mView" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title h5"><i class="bi bi-person-vcard me-2 text-primary"></i>Detail Karyawan Direct</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+      </div>
+      <div class="modal-body" id="viewBody"></div>
+      <div class="modal-footer justify-content-between">
+        <button type="button" class="btn btn-outline-danger btn-sm" id="vDelBtn"><i class="bi bi-trash3 me-1"></i>Hapus</button>
+        <div class="d-flex gap-2">
+          <button type="button" class="btn btn-outline-primary btn-sm" id="vEditBtn"><i class="bi bi-pencil me-1"></i>Ubah Data</button>
+          <button type="button" class="btn btn-success btn-sm" id="vDocBtn"><i class="bi bi-upload me-1"></i>Kelola Dokumen</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Riwayat -->
+<div class="modal fade" id="mHist" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title h5"><i class="bi bi-clock-history me-2 text-warning"></i>Riwayat: <span id="histName">-</span></h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+      </div>
+      <div class="modal-body" id="histBody" style="max-height:60vh;overflow:auto"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Tutup</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Kelola Departemen -->
+<div class="modal fade" id="mDept" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title h5"><i class="bi bi-building me-2 text-primary"></i>Kelola Departemen</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+      </div>
+      <div class="modal-body">
+        <form id="fDept" class="input-group input-group-sm mb-3">
+          <input id="deptInput" class="form-control" maxlength="60" placeholder="Nama departemen baru..." required>
+          <button class="btn btn-primary" type="submit"><i class="bi bi-plus-lg me-1"></i>Tambah</button>
+        </form>
+        <div id="deptErr" class="alert alert-danger py-2 mb-2 d-none small"></div>
+        <div id="deptWrap" class="list-group list-group-flush border rounded-3"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Konfirmasi Hapus -->
+<div class="modal fade" id="mDel" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-sm">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title h5 text-danger"><i class="bi bi-trash3 me-2"></i>Hapus Data</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+      </div>
+      <div class="modal-body">
+        <p class="fw-semibold mb-1" id="delTarget">-</p>
+        <p class="small text-secondary mb-0">Data karyawan beserta dokumen yang diunggah akan dihapus permanen.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Batal</button>
+        <button type="button" class="btn btn-danger btn-sm" id="delYes"><span class="spinner-border spinner-border-sm me-1 d-none" id="delSp"></span>Ya, Hapus</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/i18n.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtDate = (iso) => iso ? new Date(iso).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }) : '-';
+const modal = (id) => bootstrap.Modal.getOrCreateInstance($(id));
+
+let employees = [];
+let departments = [];
+let selectedIds = new Set();
+let editingId = null;
+let docEmpId = null;
+let pendingDelFn = null;
+let sortCol = '';
+let sortDir = 'asc';
+let page = 1;
+
+async function api(url, opt) {
+  const r = await fetch(url, opt);
+  if (r.status === 401) { location.href = '/login'; throw new Error('401'); }
+  if (r.status === 403) { location.reload(); throw new Error('403'); }
+  return r.json();
+}
+
+function toast(msg, type = 'success') {
+  const el = document.createElement('div');
+  el.className = `toast align-items-center text-bg-${type} border-0`;
+  el.innerHTML = '<div class="d-flex"><div class="toast-body"></div><button class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Tutup"></button></div>';
+  el.querySelector('.toast-body').textContent = msg;
+  $('toasts').appendChild(el);
+  el.addEventListener('hidden.bs.toast', () => el.remove());
+  new bootstrap.Toast(el, { delay: 3200 }).show();
+}
+
+fetch('/api/auth/me').then(r => r.ok ? r.json() : Promise.reject())
+  .then(j => { $('who').textContent = j.user.username; })
+  .catch(() => location.href = '/login');
+
+function populateDeptOptions() {
+  $('deptList').innerHTML = departments.map(d => `<option value="${esc(d)}">`).join('');
+}
+
+function getFilteredRows() {
+  const compFilter = $('colComp').value;
+  const contractFilter = $('colContract').value;
+  const colFilters = {};
+  document.querySelectorAll('.col-search').forEach(inp => {
+    const v = inp.value.trim().toLowerCase();
+    if (v) colFilters[inp.dataset.col] = v;
+  });
+
+  let rows = employees.filter(e => {
+    const comp = getDocSummary(e);
+    if (compFilter === 'incomplete' && comp.isComplete) return false;
+    if (compFilter === 'complete' && !comp.isComplete) return false;
+    if (contractFilter && e.statusKontrak !== contractFilter) return false;
+    for (const [col, term] of Object.entries(colFilters)) {
+      if (!String(e[col] || '').toLowerCase().includes(term)) return false;
+    }
+    return true;
+  });
+
+  if (sortCol) {
+    rows = [...rows].sort((a, b) => {
+      const va = sortCol === 'completeness' ? getDocSummary(a).completeItems.length : String(a[sortCol] || '');
+      const vb = sortCol === 'completeness' ? getDocSummary(b).completeItems.length : String(b[sortCol] || '');
+      const cmp = typeof va === 'number' ? va - vb : va.localeCompare(vb);
+      return sortDir === 'asc' ? cmp : -cmp;
+    });
+  }
+  return rows;
+}
+
+function statusClass(st) {
+  if (st === 'Kontrak Habis') return 'st-habis';
+  if (st === 'Cut Off') return 'st-cutoff';
+  return 'st-aktif';
+}
+function contractSelectCls(st) {
+  if (st === 'Kontrak Habis') return 'cs-habis';
+  if (st === 'Cut Off') return 'cs-cutoff';
+  return 'cs-aktif';
+}
+
+function renderPagination(totalPages) {
+  const pager = $('pager');
+  if (totalPages <= 1) {
+    pager.innerHTML = `
+      <li class="page-item disabled"><span class="page-link">Previous</span></li>
+      <li class="page-item active"><span class="page-link">1</span></li>
+      <li class="page-item disabled"><span class="page-link">Next</span></li>`;
+    return;
+  }
+  const items = [];
+  items.push(`<li class="page-item ${page <= 1 ? 'disabled' : ''}"><button class="page-link" data-page="${page - 1}">Previous</button></li>`);
+  for (let p = 1; p <= totalPages; p++) {
+    if (totalPages <= 7 || p === 1 || p === totalPages || Math.abs(p - page) <= 1) {
+      items.push(`<li class="page-item ${p === page ? 'active' : ''}"><button class="page-link" data-page="${p}">${p}</button></li>`);
+    } else if (items[items.length - 1] !== '<li class="page-item disabled"><span class="page-link">…</span></li>') {
+      items.push('<li class="page-item disabled"><span class="page-link">…</span></li>');
+    }
+  }
+  items.push(`<li class="page-item ${page >= totalPages ? 'disabled' : ''}"><button class="page-link" data-page="${page + 1}">Next</button></li>`);
+  pager.innerHTML = items.join('');
+}
+
+function updateBulkBtn() {
+  const n = selectedIds.size;
+  $('btnBulkDel').classList.toggle('d-none', n === 0);
+  $('bulkDelTxt').textContent = `Hapus terpilih (${n})`;
+}
+
+function render() {
+  const incCount = employees.filter(e => !getDocSummary(e).isComplete).length;
+  const compCount = employees.length - incCount;
+  $('resInc').textContent = incCount;
+  $('resComp').textContent = compCount;
+
+  const filtered = getFilteredRows();
+  const size = parseInt($('pageSize').value, 10) || 10;
+  const totalPages = Math.max(1, Math.ceil(filtered.length / size));
+  if (page > totalPages) page = totalPages;
+
+  const start = (page - 1) * size;
+  const slice = filtered.slice(start, start + size);
+  const from = filtered.length ? start + 1 : 0;
+  const to = start + slice.length;
+  $('entriesInfo').textContent = `Showing ${from} to ${to} of ${filtered.length} entries`;
+  renderPagination(totalPages);
+
+  $('chkAll').checked = slice.length > 0 && slice.every(e => selectedIds.has(e.id));
+  updateBulkBtn();
+
+  if (!slice.length) {
+    $('tbody').innerHTML = '<tr><td colspan="11" class="text-center py-5 text-secondary">Tidak ada data karyawan yang sesuai filter.</td></tr>';
+    return;
+  }
+
+  $('tbody').innerHTML = slice.map(e => {
+    const summary = getDocSummary(e);
+    const missItems = summary.missingItems;
+    const compItems = summary.completeItems;
+    const extraItems = summary.extraItems;
+    const okParts = compItems.map(d =>
+      `<button type="button" class="doc-link" data-opendoc="${esc(e.id)}" data-doctype="${esc(d.key)}" title="${esc(d.originalName ? `${d.label} (${d.originalName})` : d.label)} — Klik untuk lihat/edit/hapus">${esc(d.label)}</button>`
+    ).concat(extraItems.map((x, idx) =>
+      `<button type="button" class="doc-link" data-opendoc="${esc(e.id)}" data-doctype="lainnya" data-docidx="${idx}" title="${esc(x.originalName || x.label)} — Klik untuk lihat/edit/hapus">${esc(x.label || x.originalName || 'Doc Lain')}</button>`
+    ));
+    const okHtml = `<div class="doc-ok">Lengkap : ${okParts.length ? okParts.join(', ') : '-'}</div>`;
+    const missHtml = missItems.length
+      ? `<div class="doc-miss">Belum Lengkap : ${missItems.map(d =>
+          `<button type="button" class="doc-link" data-opendoc="${esc(e.id)}" data-doctype="${esc(d.key)}" title="Klik untuk upload/lengkapi ${esc(d.label)}">${esc(d.label)}</button>`
+        ).join(', ')}</div>`
+      : '';
+    const st = e.statusKontrak || 'Aktif';
+    return `
+    <tr>
+      <td class="text-center"><input type="checkbox" class="form-check-input row-chk" data-id="${esc(e.id)}" ${selectedIds.has(e.id) ? 'checked' : ''}></td>
+      <td class="mono">${esc(e.employeeId || '')}</td>
+      <td class="mono">${esc(e.nikKtp)}</td>
+      <td><button type="button" class="emp-name-link" data-view="${esc(e.id)}">${esc(e.fullName)}</button></td>
+      <td>${esc(e.bisnisUnit)}</td>
+      <td>${esc(e.siteBisnis)}</td>
+      <td>${esc(e.jabatan)}</td>
+      <td>${esc(e.departemen)}</td>
+      <td>${missHtml}${okHtml}</td>
+      <td>
+        <select class="form-select form-select-sm contract-sel ${contractSelectCls(st)}" data-contract-id="${esc(e.id)}" aria-label="Status Kontrak">
+          <option value="Aktif" ${st === 'Aktif' ? 'selected' : ''}>Aktif</option>
+          <option value="Kontrak Habis" ${st === 'Kontrak Habis' ? 'selected' : ''}>Kontrak Habis</option>
+          <option value="Cut Off" ${st === 'Cut Off' ? 'selected' : ''}>Cut Off</option>
+        </select>
+      </td>
+      <td>
+        <div class="act-stack">
+          <button type="button" class="btn-act btn-act-up" data-doc="${esc(e.id)}">Upload Doc Lain</button>
+          <button type="button" class="btn-act btn-act-view" data-view="${esc(e.id)}">Lihat</button>
+          <button type="button" class="btn-act btn-act-edit" data-edit="${esc(e.id)}">Ubah</button>
+          <button type="button" class="btn-act btn-act-hist" data-hist="${esc(e.id)}">Riwayat</button>
+          <button type="button" class="btn-act btn-act-del" data-del="${esc(e.id)}">Hapus</button>
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+async function load() {
+  const j = await api('/api/direct-employees');
+  employees = j.data || [];
+  departments = j.departments || [];
+  populateDeptOptions();
+  render();
+}
+
+// Filters & controls
+$('colComp').addEventListener('change', () => { page = 1; render(); });
+$('colContract').addEventListener('change', () => { page = 1; render(); });
+$('pageSize').addEventListener('change', () => { page = 1; render(); });
+document.querySelectorAll('.col-search').forEach(inp => inp.addEventListener('input', () => { page = 1; render(); }));
+
+$('btnCloseResume').addEventListener('click', () => $('resumeBanner').classList.add('d-none'));
+$('resIncBtn').addEventListener('click', () => { $('colComp').value = 'incomplete'; page = 1; render(); });
+$('resCompBtn').addEventListener('click', () => { $('colComp').value = 'complete'; page = 1; render(); });
+
+document.querySelectorAll('th.sortable').forEach(th => {
+  th.addEventListener('click', () => {
+    const col = th.dataset.sort;
+    if (sortCol === col) sortDir = sortDir === 'asc' ? 'desc' : 'asc';
+    else { sortCol = col; sortDir = 'asc'; }
+    render();
+  });
+});
+
+$('pager').addEventListener('click', e => {
+  const btn = e.target.closest('[data-page]');
+  if (!btn) return;
+  page = parseInt(btn.dataset.page, 10) || 1;
+  render();
+});
+
+$('chkAll').addEventListener('change', () => {
+  const filtered = getFilteredRows();
+  const size = parseInt($('pageSize').value, 10) || 10;
+  const slice = filtered.slice((page - 1) * size, page * size);
+  slice.forEach(e => $('chkAll').checked ? selectedIds.add(e.id) : selectedIds.delete(e.id));
+  render();
+});
+
+$('tbody').addEventListener('change', async e => {
+  if (e.target.classList.contains('row-chk')) {
+    const id = e.target.dataset.id;
+    if (e.target.checked) selectedIds.add(id);
+    else selectedIds.delete(id);
+    updateBulkBtn();
+    return;
+  }
+  if (e.target.classList.contains('contract-sel')) {
+    const sel = e.target;
+    const id = sel.dataset.contractId;
+    const nextStatus = sel.value;
+    const emp = employees.find(x => x.id === id);
+    if (!emp) return;
+    const prevStatus = emp.statusKontrak;
+    sel.disabled = true;
+    try {
+      const j = await api(`/api/direct-employees/${encodeURIComponent(id)}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ statusKontrak: nextStatus })
+      });
+      if (!j.success) {
+        sel.value = prevStatus;
+        toast(j.message || 'Gagal mengubah status kontrak.', 'danger');
+      } else {
+        emp.statusKontrak = nextStatus;
+        if (j.data) {
+          const idx = employees.findIndex(x => x.id === id);
+          if (idx !== -1) employees[idx] = j.data;
+        }
+        sel.className = `form-select form-select-sm contract-sel ${contractSelectCls(nextStatus)}`;
+        toast(`Status kontrak ${emp.fullName} diubah ke ${nextStatus}.`);
+      }
+    } catch (err) {
+      sel.value = prevStatus;
+      if (!['401', '403'].includes(err.message)) toast('Gagal menyimpan status kontrak.', 'danger');
+    } finally {
+      sel.disabled = false;
+    }
+  }
+});
+
+// Add / Edit modal
+function openEmpModal(emp = null) {
+  editingId = emp ? emp.id : null;
+  $('eErr').classList.add('d-none');
+  $('mEmpTitle').innerHTML = emp
+    ? '<i class="bi bi-pencil-square me-2 text-primary"></i>Ubah Data Karyawan Direct'
+    : '<i class="bi bi-person-plus me-2 text-primary"></i>Tambah Karyawan Direct';
+  $('eEmpId').value = emp ? (emp.employeeId || '') : '';
+  $('eNik').value = emp ? (emp.nikKtp || '') : '';
+  $('eName').value = emp ? (emp.fullName || '') : '';
+  $('eBranch').value = emp ? (emp.branch || '') : '';
+  $('eBu').value = emp ? (emp.bisnisUnit || '') : 'SIG';
+  $('eSite').value = emp ? (emp.siteBisnis || '') : '';
+  $('eJab').value = emp ? (emp.jabatan || '') : '';
+  $('eDept').value = emp ? (emp.departemen || '') : '';
+  $('eKota').value = emp ? (emp.kotaKtp || '') : '';
+  $('eKec').value = emp ? (emp.kecamatanKtp || '') : '';
+  $('eDesa').value = emp ? (emp.desaKtp || '') : '';
+  $('eStatus').value = emp ? (emp.statusKontrak || 'Aktif') : 'Aktif';
+  $('eMulai').value = emp ? (emp.kontrakMulai || '') : '';
+  $('eAkhir').value = emp ? (emp.kontrakBerakhir || '') : '';
+  $('eHp').value = emp ? (emp.noHp || '') : '';
+  $('eAlamat').value = emp ? (emp.alamat || '') : '';
+  modal('mEmp').show();
+}
+
+$('btnAddEmp').addEventListener('click', () => openEmpModal(null));
+$('fEmp').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  $('eErr').classList.add('d-none');
+  const payload = {
+    employeeId: $('eEmpId').value.trim(),
+    nikKtp: $('eNik').value.trim(),
+    fullName: $('eName').value.trim(),
+    branch: $('eBranch').value.trim(),
+    bisnisUnit: $('eBu').value.trim(),
+    siteBisnis: $('eSite').value.trim(),
+    jabatan: $('eJab').value.trim(),
+    departemen: $('eDept').value.trim(),
+    kotaKtp: $('eKota').value.trim(),
+    kecamatanKtp: $('eKec').value.trim(),
+    desaKtp: $('eDesa').value.trim(),
+    statusKontrak: $('eStatus').value,
+    kontrakMulai: $('eMulai').value,
+    kontrakBerakhir: $('eAkhir').value,
+    noHp: $('eHp').value.trim(),
+    alamat: $('eAlamat').value.trim()
+  };
+
+  $('eSaveBtn').disabled = true; $('eSp').classList.remove('d-none');
+  try {
+    const j = await api(editingId ? `/api/direct-employees/${encodeURIComponent(editingId)}` : '/api/direct-employees', {
+      method: editingId ? 'PATCH' : 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    if (!j.success) {
+      $('eErr').textContent = j.message || 'Gagal menyimpan data.';
+      $('eErr').classList.remove('d-none');
+      return;
+    }
+    modal('mEmp').hide();
+    await load();
+    toast(j.message);
+  } catch (err) {
+    if (!['401', '403'].includes(err.message)) {
+      $('eErr').textContent = 'Gagal terhubung ke server.';
+      $('eErr').classList.remove('d-none');
+    }
+  } finally {
+    $('eSaveBtn').disabled = false; $('eSp').classList.add('d-none');
+  }
+});
+
+// Upload / Edit / Lihat Doc modal
+const DOC_DEFS = [
+  { key: 'pkwt', label: 'PKWT' },
+  { key: 'bpjsKesehatan', label: 'BPJS Kesehatan' },
+  { key: 'bpjsKetenagakerjaan', label: 'BPJS Ketenagakerjaan' }
+];
+function getDocSummary(emp) {
+  const docs = (emp && emp.docs) || {};
+  const completeItems = [];
+  const missingItems = [];
+  for (const d of DOC_DEFS) {
+    const item = docs[d.key];
+    if (item && (item.path || item.originalName)) {
+      completeItems.push({ key: d.key, label: d.label, originalName: item.originalName || '', path: item.path || '' });
+    } else {
+      missingItems.push({ key: d.key, label: d.label });
+    }
+  }
+  const extraItems = Array.isArray(docs.lainnya) ? docs.lainnya : [];
+  return {
+    completeItems,
+    missingItems,
+    extraItems,
+    isComplete: missingItems.length === 0
+  };
+}
+let docFocusType = 'pkwt';
+let docFocusIdx = 0;
+let docEditState = null; // { docType, replacePath }
+
+function syncDocFormMode() {
+  const isExtra = $('dType').value === 'lainnya';
+  $('dLabelWrap').classList.toggle('d-none', !isExtra);
+  if (docEditState) {
+    $('docFormTitle').innerHTML = `<i class="bi bi-pencil-square me-1"></i>Edit / Ganti Dokumen`;
+    $('dCancelEdit').classList.remove('d-none');
+    $('dUpTxt').textContent = 'Simpan Perubahan';
+    $('dFileLabel').textContent = isExtra ? 'Ganti File (opsional)' : 'Pilih File Baru (PDF/JPG/PNG)';
+  } else {
+    $('docFormTitle').innerHTML = `<i class="bi bi-upload me-1"></i>Upload / Lengkapi Dokumen`;
+    $('dCancelEdit').classList.add('d-none');
+    $('dUpTxt').textContent = 'Upload';
+    $('dFileLabel').textContent = 'File (PDF / JPG / PNG, maks. 5MB)';
+  }
+}
+
+$('dType').addEventListener('change', () => {
+  if (!docEditState) syncDocFormMode();
+  else $('dLabelWrap').classList.toggle('d-none', $('dType').value !== 'lainnya');
+});
+
+$('dCancelEdit').addEventListener('click', () => {
+  docEditState = null;
+  $('fDoc').reset();
+  syncDocFormMode();
+});
+
+function showDocPreview(item, fallbackLabel) {
+  if (!item) return;
+  const box = $('docPreviewBox');
+  const title = item.label || fallbackLabel || 'Preview Dokumen';
+  $('dpTitle').textContent = `${title}${item.originalName ? ` — ${item.originalName}` : ''}`;
+  if (!item.path) {
+    $('dpOpenTab').classList.add('d-none');
+    $('dpBody').innerHTML = '<div class="p-4 text-center text-secondary small">Ini data contoh tanpa file fisik. Silakan klik <strong>Edit / Ganti</strong> untuk mengunggah file dokumen asli.</div>';
+    box.classList.remove('d-none');
+    return;
+  }
+  $('dpOpenTab').href = item.path;
+  $('dpOpenTab').classList.remove('d-none');
+  const isPdf = /\.pdf$/i.test(item.path) || /\.pdf$/i.test(item.originalName || '');
+  $('dpBody').innerHTML = isPdf
+    ? `<iframe src="${esc(item.path)}" title="${esc(title)}"></iframe>`
+    : `<img src="${esc(item.path)}" alt="${esc(title)}">`;
+  box.classList.remove('d-none');
+}
+
+$('dpClose').addEventListener('click', () => {
+  $('docPreviewBox').classList.add('d-none');
+  $('dpBody').innerHTML = '';
+});
+
+function renderDocList(emp) {
+  const docs = emp.docs || {};
+  const reqHtml = DOC_DEFS.map(d => {
+    const item = docs[d.key];
+    const has = !!(item && (item.path || item.originalName));
+    const focused = docFocusType === d.key ? 'doc-row-focus' : '';
+    return `
+      <div class="doc-row d-flex flex-wrap justify-content-between align-items-center gap-2 border rounded-3 p-2 ${focused}">
+        <div class="min-w-0">
+          <span class="fw-semibold small">${esc(d.label)}</span>
+          ${has
+            ? `<span class="badge text-bg-success ms-2">Lengkap</span><div class="small text-secondary text-truncate">${esc(item.originalName || '')}</div>`
+            : `<span class="badge text-bg-danger ms-2">Kurang / Belum Upload</span>`}
+        </div>
+        <div class="d-flex gap-1 flex-wrap">
+          ${has
+            ? `<button type="button" class="btn btn-outline-info btn-sm" data-viewdoc="${esc(d.key)}"><i class="bi bi-eye me-1"></i>Lihat</button>
+               <button type="button" class="btn btn-outline-primary btn-sm" data-editdoc="${esc(d.key)}"><i class="bi bi-pencil me-1"></i>Edit / Ganti</button>
+               <button type="button" class="btn btn-outline-danger btn-sm" data-rmdoc="${esc(d.key)}" title="Hapus"><i class="bi bi-trash3 me-1"></i>Hapus</button>`
+            : `<button type="button" class="btn btn-success btn-sm" data-pickdoc="${esc(d.key)}"><i class="bi bi-upload me-1"></i>Lengkapi</button>`}
+        </div>
+      </div>`;
+  }).join('');
+
+  const extras = Array.isArray(docs.lainnya) ? docs.lainnya : [];
+  const extraHtml = extras.map((x, idx) => `
+    <div class="doc-row d-flex flex-wrap justify-content-between align-items-center gap-2 border rounded-3 p-2 ${docFocusType === 'lainnya' && idx === docFocusIdx ? 'doc-row-focus' : ''}">
+      <div class="min-w-0">
+        <span class="fw-semibold small">${esc(x.label || x.originalName)}</span>
+        <span class="badge text-bg-info ms-2">Doc Lain</span>
+        <div class="small text-secondary text-truncate">${esc(x.originalName || '')}</div>
+      </div>
+      <div class="d-flex gap-1 flex-wrap">
+        <button type="button" class="btn btn-outline-info btn-sm" data-viewdoc="lainnya" data-docidx="${idx}"><i class="bi bi-eye me-1"></i>Lihat</button>
+        <button type="button" class="btn btn-outline-primary btn-sm" data-editdoc="lainnya" data-docidx="${idx}"><i class="bi bi-pencil me-1"></i>Edit</button>
+        <button type="button" class="btn btn-outline-danger btn-sm" data-rmdoc="lainnya" data-rmpath="${esc(x.path || '')}" title="Hapus"><i class="bi bi-trash3 me-1"></i>Hapus</button>
+      </div>
+    </div>`).join('');
+
+  $('docList').innerHTML = reqHtml + extraHtml;
+}
+
+function openDocModal(id, focusDocType = 'pkwt', focusIdx = 0) {
+  const emp = employees.find(x => x.id === id);
+  if (!emp) return;
+  docEmpId = id;
+  docFocusType = focusDocType || 'pkwt';
+  docFocusIdx = parseInt(focusIdx, 10) || 0;
+  docEditState = null;
+  $('docEmpName').textContent = emp.fullName;
+  $('fDoc').reset();
+  $('dType').value = docFocusType;
+  $('dErr').classList.add('d-none');
+  $('docPreviewBox').classList.add('d-none');
+  $('dpBody').innerHTML = '';
+  syncDocFormMode();
+  renderDocList(emp);
+
+  // Jika dokumen yang diklik sudah ada, langsung tampilkan preview-nya; jika kurang, siap untuk upload
+  const docs = emp.docs || {};
+  if (docFocusType === 'lainnya' && Array.isArray(docs.lainnya) && docs.lainnya[docFocusIdx]) {
+    showDocPreview(docs.lainnya[docFocusIdx], docs.lainnya[docFocusIdx].label || 'Dokumen Lain');
+  } else if (docFocusType !== 'lainnya' && docs[docFocusType] && (docs[docFocusType].path || docs[docFocusType].originalName)) {
+    const def = DOC_DEFS.find(d => d.key === docFocusType);
+    showDocPreview(docs[docFocusType], def ? def.label : docFocusType);
+  }
+  modal('mDoc').show();
+}
+
+$('fDoc').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (!docEmpId) return;
+  $('dErr').classList.add('d-none');
+  const file = $('dFile').files[0];
+  const docType = $('dType').value;
+  const label = $('dLabel').value.trim();
+
+  // Mode edit label dokumen lain tanpa mengganti file
+  if (docEditState && docEditState.docType === 'lainnya' && !file) {
+    if (!label) {
+      $('dErr').textContent = 'Isi nama dokumen atau pilih file baru.';
+      $('dErr').classList.remove('d-none');
+      return;
+    }
+    $('dUpBtn').disabled = true; $('dUpSp').classList.remove('d-none');
+    try {
+      const j = await api(`/api/direct-employees/${encodeURIComponent(docEmpId)}/docs/lainnya`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ path: docEditState.replacePath, label })
+      });
+      if (!j.success) { $('dErr').textContent = j.message || 'Gagal mengedit dokumen.'; $('dErr').classList.remove('d-none'); return; }
+      docEditState = null;
+      $('fDoc').reset();
+      syncDocFormMode();
+      await load();
+      const fresh = employees.find(x => x.id === docEmpId);
+      if (fresh) renderDocList(fresh);
+      toast(j.message);
+    } finally {
+      $('dUpBtn').disabled = false; $('dUpSp').classList.add('d-none');
+    }
+    return;
+  }
+
+  if (!file) { $('dErr').textContent = 'Pilih file dokumen terlebih dahulu.'; $('dErr').classList.remove('d-none'); return; }
+  const fd = new FormData();
+  fd.append('docType', docType);
+  fd.append('docLabel', label);
+  if (docEditState && docEditState.replacePath) fd.append('replacePath', docEditState.replacePath);
+  fd.append('file', file);
+
+  $('dUpBtn').disabled = true; $('dUpSp').classList.remove('d-none');
+  try {
+    const j = await api(`/api/direct-employees/${encodeURIComponent(docEmpId)}/docs`, { method: 'POST', body: fd });
+    if (!j.success) { $('dErr').textContent = j.message || 'Upload gagal.'; $('dErr').classList.remove('d-none'); return; }
+    docFocusType = docType;
+    docEditState = null;
+    $('fDoc').reset();
+    $('dType').value = docFocusType;
+    syncDocFormMode();
+    await load();
+    const fresh = employees.find(x => x.id === docEmpId);
+    if (fresh) {
+      renderDocList(fresh);
+      const uploaded = docType === 'lainnya'
+        ? (fresh.docs.lainnya || []).slice(-1)[0]
+        : fresh.docs[docType];
+      if (uploaded) showDocPreview(uploaded, docType);
+    }
+    toast(j.message);
+  } catch (err) {
+    if (!['401', '403'].includes(err.message)) { $('dErr').textContent = 'Upload gagal.'; $('dErr').classList.remove('d-none'); }
+  } finally {
+    $('dUpBtn').disabled = false; $('dUpSp').classList.add('d-none');
+  }
+});
+
+$('docList').addEventListener('click', async e => {
+  const emp = employees.find(x => x.id === docEmpId);
+  if (!emp) return;
+
+  const pickBtn = e.target.closest('[data-pickdoc]');
+  if (pickBtn) {
+    docEditState = null;
+    docFocusType = pickBtn.dataset.pickdoc;
+    $('dType').value = docFocusType;
+    syncDocFormMode();
+    renderDocList(emp);
+    $('dFile').click();
+    return;
+  }
+
+  const viewBtn = e.target.closest('[data-viewdoc]');
+  if (viewBtn) {
+    const dt = viewBtn.dataset.viewdoc;
+    docFocusType = dt;
+    docFocusIdx = parseInt(viewBtn.dataset.docidx, 10) || 0;
+    renderDocList(emp);
+    if (dt === 'lainnya') {
+      const item = (emp.docs.lainnya || [])[docFocusIdx];
+      showDocPreview(item, 'Dokumen Lain');
+    } else {
+      const def = DOC_DEFS.find(d => d.key === dt);
+      showDocPreview(emp.docs[dt], def ? def.label : dt);
+    }
+    return;
+  }
+
+  const editBtn = e.target.closest('[data-editdoc]');
+  if (editBtn) {
+    const dt = editBtn.dataset.editdoc;
+    docFocusType = dt;
+    docFocusIdx = parseInt(editBtn.dataset.docidx, 10) || 0;
+    $('dType').value = dt;
+    $('dFile').value = '';
+    if (dt === 'lainnya') {
+      const item = (emp.docs.lainnya || [])[parseInt(editBtn.dataset.docidx, 10) || 0];
+      docEditState = { docType: 'lainnya', replacePath: item ? item.path : '' };
+      $('dLabel').value = item ? (item.label || '') : '';
+    } else {
+      docEditState = { docType: dt, replacePath: '' };
+    }
+    syncDocFormMode();
+    renderDocList(emp);
+    if (dt === 'lainnya') $('dLabel').focus();
+    else $('dFile').click();
+    return;
+  }
+
+  const rmBtn = e.target.closest('[data-rmdoc]');
+  if (!rmBtn) return;
+  const docType = rmBtn.dataset.rmdoc;
+  const qs = docType === 'lainnya' ? `?path=${encodeURIComponent(rmBtn.dataset.rmpath || '')}` : '';
+  const j = await api(`/api/direct-employees/${encodeURIComponent(docEmpId)}/docs/${encodeURIComponent(docType)}${qs}`, { method: 'DELETE' });
+  if (!j.success) return toast(j.message, 'danger');
+  $('docPreviewBox').classList.add('d-none');
+  await load();
+  const fresh = employees.find(x => x.id === docEmpId);
+  if (fresh) renderDocList(fresh);
+  toast(j.message);
+});
+
+// View Detail modal
+function openViewModal(id) {
+  const emp = employees.find(x => x.id === id);
+  if (!emp) return;
+  $('viewBody').innerHTML = `
+    <div class="row g-3 small">
+      <div class="col-md-6">
+        <dl class="row mb-0">
+          <dt class="col-5 text-secondary">ID Karyawan</dt><dd class="col-7 mono">${esc(emp.employeeId || '-')}</dd>
+          <dt class="col-5 text-secondary">NIK KTP</dt><dd class="col-7 mono">${esc(emp.nikKtp)}</dd>
+          <dt class="col-5 text-secondary">Nama Lengkap</dt><dd class="col-7 fw-bold">${esc(emp.fullName)}</dd>
+          <dt class="col-5 text-secondary">No. HP</dt><dd class="col-7">${esc(emp.noHp || '-')}</dd>
+          <dt class="col-5 text-secondary">Alamat</dt><dd class="col-7">${esc(emp.alamat || '-')}</dd>
+          <dt class="col-5 text-secondary">Wilayah KTP</dt><dd class="col-7">${esc([emp.desaKtp, emp.kecamatanKtp, emp.kotaKtp].filter(Boolean).join(', ') || '-')}</dd>
+        </dl>
+      </div>
+      <div class="col-md-6">
+        <dl class="row mb-0">
+          <dt class="col-5 text-secondary">Branch</dt><dd class="col-7">${esc(emp.branch || '-')}</dd>
+          <dt class="col-5 text-secondary">Bisnis Unit</dt><dd class="col-7">${esc(emp.bisnisUnit || '-')}</dd>
+          <dt class="col-5 text-secondary">Site Bisnis</dt><dd class="col-7 fw-semibold">${esc(emp.siteBisnis || '-')}</dd>
+          <dt class="col-5 text-secondary">Jabatan</dt><dd class="col-7">${esc(emp.jabatan || '-')}</dd>
+          <dt class="col-5 text-secondary">Departemen</dt><dd class="col-7">${esc(emp.departemen || '-')}</dd>
+          <dt class="col-5 text-secondary">Status Kontrak</dt><dd class="col-7 ${statusClass(emp.statusKontrak)}">${esc(emp.statusKontrak)}</dd>
+          <dt class="col-5 text-secondary">Periode Kontrak</dt><dd class="col-7">${esc(emp.kontrakMulai || '-')} s/d ${esc(emp.kontrakBerakhir || '-')}</dd>
+        </dl>
+      </div>
+    </div>`;
+  $('vDelBtn').onclick = () => { modal('mView').hide(); askDeleteOne(emp); };
+  $('vEditBtn').onclick = () => { modal('mView').hide(); openEmpModal(emp); };
+  $('vDocBtn').onclick = () => { modal('mView').hide(); openDocModal(emp.id); };
+  modal('mView').show();
+}
+
+// History modal
+function openHistModal(id) {
+  const emp = employees.find(x => x.id === id);
+  if (!emp) return;
+  $('histName').textContent = emp.fullName;
+  const hist = emp.history || [];
+  $('histBody').innerHTML = hist.length
+    ? hist.map(h => `
+      <div class="hist-item">
+        <div class="fw-semibold small">${esc(h.action)}</div>
+        <div class="small text-secondary">${esc(h.note || '')}</div>
+        <div class="text-secondary" style="font-size:.72rem">${esc(fmtDate(h.date))} · oleh ${esc(h.by || 'system')}</div>
+      </div>`).join('')
+    : '<p class="text-secondary small mb-0">Belum ada catatan riwayat.</p>';
+  modal('mHist').show();
+}
+
+// Delete modal
+function askDeleteOne(emp) {
+  $('delTarget').textContent = `${emp.fullName} (${emp.nikKtp})`;
+  pendingDelFn = async () => {
+    const j = await api(`/api/direct-employees/${encodeURIComponent(emp.id)}`, { method: 'DELETE' });
+    if (!j.success) return toast(j.message, 'danger');
+    selectedIds.delete(emp.id);
+    await load();
+    toast(j.message);
+  };
+  modal('mDel').show();
+}
+
+$('btnBulkDel').addEventListener('click', () => {
+  const ids = [...selectedIds];
+  if (!ids.length) return;
+  $('delTarget').textContent = `${ids.length} data karyawan terpilih`;
+  pendingDelFn = async () => {
+    const j = await api('/api/direct-employees/bulk-delete', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ids })
+    });
+    if (!j.success) return toast(j.message, 'danger');
+    selectedIds.clear();
+    await load();
+    toast(j.message);
+  };
+  modal('mDel').show();
+});
+
+$('delYes').addEventListener('click', async () => {
+  if (!pendingDelFn) return;
+  const fn = pendingDelFn;
+  $('delYes').disabled = true; $('delSp').classList.remove('d-none');
+  try {
+    await fn();
+    modal('mDel').hide();
+    pendingDelFn = null;
+  } finally {
+    $('delYes').disabled = false; $('delSp').classList.add('d-none');
+  }
+});
+
+// Table button delegation
+$('tbody').addEventListener('click', e => {
+  const od = e.target.closest('[data-opendoc]');
+  if (od) return openDocModal(od.dataset.opendoc, od.dataset.doctype, od.dataset.docidx || 0);
+  const v = e.target.closest('[data-view]');
+  if (v) return openViewModal(v.dataset.view);
+  const u = e.target.closest('[data-edit]');
+  if (u) return openEmpModal(employees.find(x => x.id === u.dataset.edit));
+  const d = e.target.closest('[data-doc]');
+  if (d) return openDocModal(d.dataset.doc, 'lainnya');
+  const h = e.target.closest('[data-hist]');
+  if (h) return openHistModal(h.dataset.hist);
+  const del = e.target.closest('[data-del]');
+  if (del) {
+    const emp = employees.find(x => x.id === del.dataset.del);
+    if (emp) askDeleteOne(emp);
+  }
+});
+
+// Kelola Departemen modal
+function renderDeptList() {
+  $('deptWrap').innerHTML = departments.length
+    ? departments.map(d => `
+      <div class="list-group-item d-flex justify-content-between align-items-center py-2">
+        <span class="small fw-semibold">${esc(d)}</span>
+        <button type="button" class="btn btn-outline-danger btn-sm" data-deldept="${esc(d)}"><i class="bi bi-trash3"></i></button>
+      </div>`).join('')
+    : '<div class="p-3 text-center text-secondary small">Belum ada departemen.</div>';
+}
+$('btnDepts').addEventListener('click', () => {
+  $('deptErr').classList.add('d-none');
+  $('deptInput').value = '';
+  renderDeptList();
+  modal('mDept').show();
+});
+$('fDept').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  $('deptErr').classList.add('d-none');
+  const name = $('deptInput').value.trim();
+  if (!name) return;
+  const j = await api('/api/direct-employees/departments', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name })
+  });
+  if (!j.success) { $('deptErr').textContent = j.message; $('deptErr').classList.remove('d-none'); return; }
+  departments = j.data || [];
+  $('deptInput').value = '';
+  renderDeptList();
+  populateDeptOptions();
+  toast(j.message);
+});
+$('deptWrap').addEventListener('click', async e => {
+  const b = e.target.closest('[data-deldept]');
+  if (!b) return;
+  const j = await api(`/api/direct-employees/departments/${encodeURIComponent(b.dataset.deldept)}`, { method: 'DELETE' });
+  if (!j.success) return toast(j.message, 'danger');
+  departments = j.data || [];
+  renderDeptList();
+  populateDeptOptions();
+  toast(j.message);
+});
+
+// Export Excel (.xlsx)
+const CRC_TABLE = (() => {
+  const t = new Uint32Array(256);
+  for (let i = 0; i < 256; i++) {
+    let c = i;
+    for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+    t[i] = c >>> 0;
+  }
+  return t;
+})();
+function crc32(bytes) {
+  let c = 0xFFFFFFFF;
+  for (let i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+function buildZip(entries) {
+  const enc = new TextEncoder();
+  const localParts = [];
+  const centralParts = [];
+  let offset = 0;
+  for (const ent of entries) {
+    const nameBytes = enc.encode(ent.name);
+    const dataBytes = typeof ent.content === 'string' ? enc.encode(ent.content) : ent.content;
+    const crc = crc32(dataBytes);
+
+    const lh = new ArrayBuffer(30 + nameBytes.length);
+    const lv = new DataView(lh);
+    lv.setUint32(0, 0x04034B50, true);
+    lv.setUint16(4, 20, true);
+    lv.setUint16(6, 0x0800, true);
+    lv.setUint16(8, 0, true);
+    lv.setUint16(10, 0, true);
+    lv.setUint16(12, 0x5421, true);
+    lv.setUint32(14, crc, true);
+    lv.setUint32(18, dataBytes.length, true);
+    lv.setUint32(22, dataBytes.length, true);
+    lv.setUint16(26, nameBytes.length, true);
+    lv.setUint16(28, 0, true);
+    new Uint8Array(lh, 30).set(nameBytes);
+    localParts.push(new Uint8Array(lh), dataBytes);
+
+    const ch = new ArrayBuffer(46 + nameBytes.length);
+    const cv = new DataView(ch);
+    cv.setUint32(0, 0x02014B50, true);
+    cv.setUint16(4, 20, true);
+    cv.setUint16(6, 20, true);
+    cv.setUint16(8, 0x0800, true);
+    cv.setUint16(10, 0, true);
+    cv.setUint16(12, 0, true);
+    cv.setUint16(14, 0x5421, true);
+    cv.setUint32(16, crc, true);
+    cv.setUint32(20, dataBytes.length, true);
+    cv.setUint32(24, dataBytes.length, true);
+    cv.setUint16(28, nameBytes.length, true);
+    cv.setUint16(30, 0, true);
+    cv.setUint16(32, 0, true);
+    cv.setUint16(34, 0, true);
+    cv.setUint16(36, 0, true);
+    cv.setUint32(38, 0, true);
+    cv.setUint32(42, offset, true);
+    new Uint8Array(ch, 46).set(nameBytes);
+    centralParts.push(new Uint8Array(ch));
+
+    offset += 30 + nameBytes.length + dataBytes.length;
+  }
+  const cdSize = centralParts.reduce((s, p) => s + p.length, 0);
+  const eocd = new ArrayBuffer(22);
+  const ev = new DataView(eocd);
+  ev.setUint32(0, 0x06054B50, true);
+  ev.setUint16(4, 0, true);
+  ev.setUint16(6, 0, true);
+  ev.setUint16(8, entries.length, true);
+  ev.setUint16(10, entries.length, true);
+  ev.setUint32(12, cdSize, true);
+  ev.setUint32(16, offset, true);
+  ev.setUint16(20, 0, true);
+  return new Blob([...localParts, ...centralParts, new Uint8Array(eocd)], {
+    type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+  });
+}
+function xmlEsc(v) {
+  return String(v ?? '')
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '')
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function colLetter(idx) {
+  let s = '';
+  let n = idx + 1;
+  while (n > 0) {
+    const r = (n - 1) % 26;
+    s = String.fromCharCode(65 + r) + s;
+    n = Math.floor((n - 1) / 26);
+  }
+  return s;
+}
+function buildXlsxBlob(headers, dataRows) {
+  const allRows = [headers, ...dataRows];
+  const colWidths = headers.map((h, ci) => {
+    const maxLen = allRows.reduce((m, row) => Math.max(m, String(row[ci] ?? '').length), String(h).length);
+    return Math.min(Math.max(maxLen + 4, 10), 42);
+  });
+  const colsXml = colWidths.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join('');
+  const rowsXml = allRows.map((row, ri) => {
+    const rNum = ri + 1;
+    const styleId = ri === 0 ? 1 : 0;
+    const cells = row.map((val, ci) => {
+      const ref = `${colLetter(ci)}${rNum}`;
+      if (typeof val === 'number' && Number.isFinite(val)) {
+        return `<c r="${ref}" s="${styleId}"><v>${val}</v></c>`;
+      }
+      return `<c r="${ref}" t="inlineStr" s="${styleId}"><is><t xml:space="preserve">${xmlEsc(val)}</t></is></c>`;
+    }).join('');
+    return `<row r="${rNum}"${ri === 0 ? ' ht="24" customHeight="1"' : ''}>${cells}</row>`;
+  }).join('');
+
+  const contentTypes = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
+  <Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+  <Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>
+</Types>`;
+  const rootRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>
+</Relationships>`;
+  const workbook = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  <sheets><sheet name="Karyawan Direct" sheetId="1" r:id="rId1"/></sheets>
+</workbook>`;
+  const wbRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>
+  <Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+</Relationships>`;
+  const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  <fonts count="2">
+    <font><sz val="11"/><name val="Calibri"/></font>
+    <font><b/><color rgb="FFFFFFFF"/><sz val="11"/><name val="Calibri"/></font>
+  </fonts>
+  <fills count="3">
+    <fill><patternFill patternType="none"/></fill>
+    <fill><patternFill patternType="gray125"/></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FF0066CC"/><bgColor indexed="64"/></patternFill></fill>
+  </fills>
+  <borders count="2">
+    <border><left/><right/><top/><bottom/><diagonal/></border>
+    <border><left style="thin"><color rgb="FFD0D7DE"/></left><right style="thin"><color rgb="FFD0D7DE"/></right><top style="thin"><color rgb="FFD0D7DE"/></top><bottom style="thin"><color rgb="FFD0D7DE"/></bottom><diagonal/></border>
+  </borders>
+  <cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
+  <cellXfs count="2">
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="1" applyBorder="1"><alignment vertical="center"/></xf>
+    <xf numFmtId="0" fontId="1" fillId="2" borderId="1" applyFont="1" applyFill="1" applyBorder="1"><alignment horizontal="center" vertical="center"/></xf>
+  </cellXfs>
+</styleSheet>`;
+  const sheet = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  <cols>${colsXml}</cols>
+  <sheetData>${rowsXml}</sheetData>
+</worksheet>`;
+
+  return buildZip([
+    { name: '[Content_Types].xml', content: contentTypes },
+    { name: '_rels/.rels', content: rootRels },
+    { name: 'xl/workbook.xml', content: workbook },
+    { name: 'xl/_rels/workbook.xml.rels', content: wbRels },
+    { name: 'xl/styles.xml', content: styles },
+    { name: 'xl/worksheets/sheet1.xml', content: sheet }
+  ]);
+}
+function downloadExcel(rows, filename) {
+  const headers = [
+    'No', 'ID Karyawan', 'NIK KTP', 'Nama Lengkap', 'Branch', 'Bisnis Unit', 'Site Bisnis',
+    'Jabatan', 'Departemen', 'Kota/Kabupaten KTP', 'Kecamatan KTP', 'Desa/Kelurahan KTP',
+    'Dokumen Lengkap', 'Dokumen Belum Lengkap', 'Dokumen Lain',
+    'Status Kontrak', 'Mulai Kontrak', 'Akhir Kontrak', 'No. HP', 'Alamat KTP'
+  ];
+  const dataRows = rows.map((r, idx) => {
+    const s = getDocSummary(r);
+    return [
+      idx + 1,
+      r.employeeId || '',
+      r.nikKtp || '',
+      r.fullName || '',
+      r.branch || '',
+      r.bisnisUnit || '',
+      r.siteBisnis || '',
+      r.jabatan || '',
+      r.departemen || '',
+      r.kotaKtp || '',
+      r.kecamatanKtp || '',
+      r.desaKtp || '',
+      s.completeItems.map(d => d.label).join(', '),
+      s.missingItems.map(d => d.label).join(', '),
+      s.extraItems.map(x => x.label || x.originalName).join(', '),
+      r.statusKontrak || 'Aktif',
+      r.kontrakMulai || '',
+      r.kontrakBerakhir || '',
+      r.noHp || '',
+      r.alamat || ''
+    ];
+  });
+  const blob = buildXlsxBlob(headers, dataRows);
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  toast(`Berhasil export ${rows.length} data ke ${filename}`);
+}
+$('btnExpAll').addEventListener('click', () => downloadExcel(getFilteredRows(), 'karyawan-direct.xlsx'));
+$('btnExpInc').addEventListener('click', () => downloadExcel(getFilteredRows().filter(e => !getDocSummary(e).isComplete), 'karyawan-direct-belum-lengkap.xlsx'));
+
+load().catch(err => {
+  if (!['401', '403'].includes(err.message)) {
+    $('tbody').innerHTML = '<tr><td colspan="11" class="text-center py-5 text-danger">Gagal memuat data karyawan direct.</td></tr>';
+  }
+});
+</script>
+<script src="/team-members.js"></script>
+<script src="/site-footer.js"></script>
+<script src="/nav-dock.js"></script>
+</body>
+</html>

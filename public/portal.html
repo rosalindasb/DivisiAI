@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal – PT SHELTER INDONESIA</title>
+<link rel="icon" type="image/jpeg" href="/logo.jpeg">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/portal.css">
+<script src="/theme.js"></script>
+<style>
+  .welcome{
+    position:relative;overflow:hidden;color:#fff;border-radius:24px;
+    padding:clamp(1.5rem,3.5vw,2.4rem) clamp(1.35rem,3.5vw,2.4rem) 6rem;
+    background:linear-gradient(135deg,#041E63 0%,#0058BD 52%,#009DF0 100%);
+    box-shadow:0 22px 44px -16px rgba(4,30,99,.45);
+    border:1px solid rgba(255,255,255,.16);
+  }
+  .welcome .blob{position:absolute;border-radius:50%;filter:blur(60px);animation:drift 14s ease-in-out infinite}
+  .welcome .w1{width:320px;height:320px;background:#38D2FF;right:-60px;top:-100px;opacity:.55}
+  .welcome .w2{width:240px;height:240px;background:#0052CC;left:35%;bottom:-130px;opacity:.45;animation-delay:-7s}
+  .welcome .grid-bg{position:absolute;inset:0;background:radial-gradient(circle at 1px 1px,rgba(255,255,255,.14) 1px,transparent 0) 0 0/22px 22px}
+  .welcome>*:not(.blob):not(.grid-bg){position:relative;z-index:1}
+  .clock-box{
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);
+    backdrop-filter:blur(8px);border-radius:16px;padding:.75rem 1rem;
+  }
+  .clock{font-family:'IBM Plex Mono',monospace;font-size:clamp(1.35rem,2.8vw,1.85rem);font-weight:600;line-height:1}
+  .choices{margin-top:-4.2rem;position:relative;z-index:2}
+  .choice{
+    display:flex;flex-direction:column;height:100%;background:#fff;
+    border:1px solid var(--line);border-radius:20px;padding:1.55rem;color:inherit;text-decoration:none;
+    box-shadow:var(--shadow-sm);
+    transition:transform .28s var(--ease),box-shadow .3s var(--ease),border-color .22s ease;
+  }
+  .choice:hover{transform:translateY(-7px);box-shadow:var(--shadow-lg);border-color:rgba(0,102,204,.38);color:inherit}
+  .choice:hover .ico{transform:scale(1.08) rotate(-3deg)}
+  .choice:hover .go{background:var(--brand);color:#fff;transform:translateX(3px)}
+  .ico{
+    width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:1.55rem;margin-bottom:1rem;
+    transition:transform .3s var(--ease);
+  }
+  .rec .ico{background:#E6F1FC;color:#0066CC} .dir .ico{background:#E0F2FE;color:#0284C7} .ga .ico{background:#E0F4FF;color:#0082CC} .adm .ico{background:#E5EBFA;color:#041E63}
+  .rec{border-top:5px solid #0066CC} .dir{border-top:5px solid #0284C7} .ga{border-top:5px solid #009DF0} .adm{border-top:5px solid #041E63}
+  .choice.locked{opacity:.78}
+  .lock-pill{
+    display:inline-flex;align-items:center;gap:.35rem;font-size:.72rem;font-weight:700;
+    padding:.22rem .6rem;border-radius:999px;background:#FEE2E2;color:#B91C1C;border:1px solid #FCA5A5;
+  }
+  .num{font-size:2.2rem;font-weight:700;line-height:1;letter-spacing:-.02em}
+  .go{
+    width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+    background:#E6F1FC;color:#0066CC;transition:transform .25s var(--ease),background-color .2s,color .2s;
+  }
+  .user-pill{
+    display:inline-flex;align-items:center;gap:.4rem;
+    background:#EDF4FC;border:1px solid var(--line);border-radius:999px;
+    padding:.3rem .8rem;font-size:.86rem;font-weight:600;color:#0F1E36;
+  }
+  [data-theme="dark"] .user-pill{background:#11264D;color:#E8F1FC}
+  [data-theme="dark"] .go{background:#132B56;color:#7DD3FC}
+  [data-theme="dark"] .choice:hover .go{background:#009DF0;color:#fff}
+  [data-theme="dark"] .rec .ico{background:rgba(0,102,204,.24);color:#60B8FF}
+  [data-theme="dark"] .dir .ico{background:rgba(2,132,199,.24);color:#38BDF8}
+  [data-theme="dark"] .ga .ico{background:rgba(0,157,240,.22);color:#7DD3FC}
+  [data-theme="dark"] .adm .ico{background:rgba(56,189,248,.18);color:#93C5FD}
+  [data-theme="dark"] .lock-pill{background:rgba(220,38,38,.2);color:#FCA5A5;border-color:rgba(248,113,113,.38)}
+</style>
+</head>
+<body data-i18n-title="portal.title">
+<nav class="navbar app-nav px-3 px-sm-4">
+  <span class="navbar-brand d-flex align-items-center gap-2 fw-bold m-0" style="font-size:1rem">
+    <img src="/logo.jpeg" alt="PT SHELTER INDONESIA" class="nav-logo-pill">
+    <span>PT SHELTER INDONESIA</span>
+  </span>
+  <div class="d-flex align-items-center gap-2">
+    <div data-hsi-theme-mount></div>
+    <div data-hsi-lang-mount></div>
+    <span class="user-pill"><i class="bi bi-person-circle text-primary"></i><span id="who">-</span></span>
+  </div>
+</nav>
+
+<main class="container py-4 pb-5 mb-4" style="max-width:1080px">
+  <section class="welcome">
+    <div class="blob w1"></div><div class="blob w2"></div><div class="grid-bg"></div>
+    <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+      <div>
+        <p class="mb-1 opacity-75 small" id="date"></p>
+        <h1 class="h2 fw-bold mb-1"><span id="hi">Halo</span>, <span id="who2">tim HRD</span></h1>
+        <p class="mb-2 opacity-75" data-i18n="portal.subtitle">Pilih area kerja yang mau dibuka.</p>
+      </div>
+      <div class="clock-box text-end"><div class="clock" id="clock">--:--:--</div><small class="opacity-75" data-i18n="portal.localTime">waktu setempat</small></div>
+    </div>
+  </section>
+
+  <section class="choices row g-3 px-1 px-sm-3">
+    <div class="col-12 col-md-6 rise" style="--i:1">
+      <a class="choice rec" href="/recruitment">
+        <div class="ico"><i class="bi bi-people"></i></div>
+        <h2 class="h4 fw-bold" data-i18n="portal.recTitle">Rekrutmen</h2>
+        <p class="text-secondary" data-i18n="portal.recDesc">Talent pool: lamaran dari email, filter AI, preview CV, dan tahap seleksi.</p>
+        <div class="d-flex justify-content-between align-items-end mt-auto">
+          <div><div class="num" id="nApp">–</div><small class="text-secondary" data-i18n="portal.recCount">pelamar masuk</small></div>
+          <span class="go"><i class="bi bi-arrow-right"></i></span>
+        </div>
+      </a>
+    </div>
+    <div class="col-12 col-md-6 rise" style="--i:2">
+      <a class="choice dir" id="cardDir" href="/karyawan-direct">
+        <div class="d-flex justify-content-between align-items-start gap-2">
+          <div class="ico"><i class="bi bi-person-badge"></i></div>
+          <span class="lock-pill d-none" id="dirLockBadge"><i class="bi bi-lock-fill"></i><span data-i18n="portal.dirLocked">Khusus Operasional &amp; Admin</span></span>
+        </div>
+        <h2 class="h4 fw-bold" data-i18n="portal.dirTitle">Karyawan Direct</h2>
+        <p class="text-secondary" data-i18n="portal.dirDesc">Daftar karyawan direct per site bisnis, kelengkapan dokumen, dan status kontrak.</p>
+        <div class="d-flex justify-content-between align-items-end mt-auto">
+          <div><div class="num" id="nDir">–</div><small class="text-secondary" id="dirCountLbl" data-i18n="portal.dirCount">karyawan direct</small></div>
+          <span class="go" id="dirGo"><i class="bi bi-arrow-right"></i></span>
+        </div>
+      </a>
+    </div>
+    <div class="col-12 col-md-6 rise" style="--i:3">
+      <a class="choice ga" href="/ga">
+        <div class="ico"><i class="bi bi-box-seam"></i></div>
+        <h2 class="h4 fw-bold" data-i18n="portal.gaTitle">General Affair</h2>
+        <p class="text-secondary" data-i18n="portal.gaDesc">Aset kantor: tambah aset, cetak kode QR, dan scan untuk cek datanya.</p>
+        <div class="d-flex justify-content-between align-items-end mt-auto">
+          <div><div class="num" id="nAst">–</div><small class="text-secondary" data-i18n="portal.gaCount">aset tercatat</small></div>
+          <span class="go"><i class="bi bi-arrow-right"></i></span>
+        </div>
+      </a>
+    </div>
+    <div class="col-12 col-md-6 rise" style="--i:4">
+      <a class="choice adm" href="/admins">
+        <div class="ico"><i class="bi bi-shield-lock"></i></div>
+        <h2 class="h4 fw-bold" data-i18n="portal.admTitle">Kelola Admin</h2>
+        <p class="text-secondary" data-i18n="portal.admDesc">Akun login: tambah akun baru, edit profil/password, dan hapus akun.</p>
+        <div class="d-flex justify-content-between align-items-end mt-auto">
+          <div><div class="num" id="nAdm">–</div><small class="text-secondary" data-i18n="portal.admCount">akun terdaftar</small></div>
+          <span class="go"><i class="bi bi-arrow-right"></i></span>
+        </div>
+      </a>
+    </div>
+  </section>
+</main>
+
+<script src="/i18n.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+
+// sapaan + jam
+function updateClockAndGreeting() {
+  const lang = HSI_I18N.getLang();
+  const locale = lang === 'en' ? 'en-US' : 'id-ID';
+  const h = new Date().getHours();
+  $('hi').textContent = h < 11 ? HSI_I18N.t('portal.hiMorning') : h < 15 ? HSI_I18N.t('portal.hiAfternoon') : h < 18 ? HSI_I18N.t('portal.hiEvening') : HSI_I18N.t('portal.hiNight');
+  $('date').textContent = new Date().toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  $('clock').textContent = new Date().toLocaleTimeString(locale, { hour12: false });
+}
+updateClockAndGreeting();
+setInterval(() => {
+  const locale = HSI_I18N.getLang() === 'en' ? 'en-US' : 'id-ID';
+  $('clock').textContent = new Date().toLocaleTimeString(locale, { hour12: false });
+}, 1000);
+
+function countUp(el, to) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || to < 2) return el.textContent = to;
+  const t0 = performance.now();
+  (function step(t) {
+    const p = Math.min((t - t0) / 700, 1);
+    el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3)));
+    if (p < 1) requestAnimationFrame(step);
+  })(t0);
+}
+
+fetch('/api/auth/me').then(r => r.ok ? r.json() : Promise.reject())
+  .then(j => {
+    $('who').textContent = j.user.username;
+    $('who2').textContent = j.user.fullName || j.user.username;
+    const role = String((j.user && j.user.role) || '').toLowerCase();
+    const canDirect = j.canAccessDirect !== undefined ? !!j.canAccessDirect : (role === 'operasional' || role === 'admin');
+    if (canDirect) {
+      fetch('/api/direct-employees').then(r => r.ok ? r.json() : Promise.reject()).then(d => {
+        countUp($('nDir'), (d.data || []).length);
+      }).catch(() => { $('nDir').textContent = '0'; });
+    } else {
+      $('cardDir').classList.add('locked');
+      $('dirLockBadge').classList.remove('d-none');
+      $('nDir').innerHTML = '<i class="bi bi-lock-fill fs-3 text-danger"></i>';
+      $('dirGo').innerHTML = '<i class="bi bi-lock"></i>';
+    }
+  })
+  .catch(() => location.href = '/login');
+
+fetch('/api/admins').then(r => r.json()).then(j => {
+  countUp($('nAdm'), (j.data || []).length);
+}).catch(() => { $('nAdm').textContent = '0'; });
+
+window.addEventListener('hsi:langchange', updateClockAndGreeting);
+
+fetch('/api/assets').then(r => r.json()).then(j => {
+  countUp($('nAst'), (j.data || []).length);
+}).catch(() => { $('nAst').textContent = '0'; });
+
+fetch('/api/applicants').then(r => r.json()).then(j => {
+  countUp($('nApp'), j.stats.total);
+}).catch(() => { $('nApp').textContent = '0'; });
+
+</script>
+<script src="/team-members.js"></script>
+<script src="/site-footer.js"></script>
+<script src="/nav-dock.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

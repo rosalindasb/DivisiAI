@@ -1,0 +1,186 @@
+/* Tema Modern & Premium PT SHELTER INDONESIA (Biru Shelter) di atas Bootstrap 5 */
+:root{
+  --bs-primary:#0066CC; --bs-primary-rgb:0,102,204;
+  --bs-link-color:#0066CC; --bs-link-hover-color:#044494;
+  --bs-body-font-family:'IBM Plex Sans',system-ui,-apple-system,sans-serif;
+  --bs-body-bg:#F2F6FC; --bs-body-color:#0F1E36;
+  --brand:#0066CC; --brand-dark:#044494; --brand-deep:#041E63; --brand-sky:#009DF0; --brand-cyan:#38BDF8; --brand-soft:#E6F1FC;
+  --tag:#009DF0; --line:rgba(0,102,204,.13); --line-strong:rgba(0,102,204,.24);
+  --surface:#FFFFFF; --ease:cubic-bezier(.22,1,.36,1);
+  --shadow-sm:0 2px 10px -2px rgba(4,30,99,.07),0 1px 3px rgba(4,30,99,.04);
+  --shadow-md:0 12px 28px -8px rgba(4,30,99,.13),0 4px 12px -4px rgba(4,30,99,.06);
+  --shadow-lg:0 22px 44px -12px rgba(4,30,99,.22),0 8px 18px -6px rgba(4,30,99,.09);
+}
+
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(900px 420px at 10% -10%, rgba(0,157,240,.10), transparent 60%),
+    radial-gradient(760px 380px at 95% 0%, rgba(0,102,204,.08), transparent 55%),
+    var(--bs-body-bg);
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar{width:7px;height:7px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(0,102,204,.24);border-radius:999px}
+::-webkit-scrollbar-thumb:hover{background:rgba(0,102,204,.45)}
+
+/* Tombol & form controls dengan transisi halus */
+.btn{
+  border-radius:11px;
+  font-weight:600;
+  transition:transform .2s var(--ease), box-shadow .22s var(--ease), background-color .18s ease, border-color .18s ease, color .18s ease;
+}
+.btn:hover:not(:disabled){transform:translateY(-1.5px)}
+.btn:active:not(:disabled){transform:translateY(0) scale(.98)}
+.btn-primary{
+  --bs-btn-bg:#0066CC;--bs-btn-border-color:#0066CC;--bs-btn-hover-bg:#044494;--bs-btn-hover-border-color:#044494;
+  --bs-btn-active-bg:#041E63;--bs-btn-active-border-color:#041E63;--bs-btn-disabled-bg:#0066CC;--bs-btn-disabled-border-color:#0066CC;--bs-btn-focus-shadow-rgb:0,102,204;
+  box-shadow:0 6px 16px -4px rgba(0,102,204,.38);
+}
+.btn-primary:hover:not(:disabled){box-shadow:0 10px 22px -4px rgba(4,68,148,.46)}
+.btn-outline-primary{
+  --bs-btn-color:#0066CC;--bs-btn-border-color:rgba(0,102,204,.35);--bs-btn-hover-bg:#0066CC;--bs-btn-hover-border-color:#0066CC;
+  --bs-btn-active-bg:#044494;--bs-btn-active-border-color:#044494;--bs-btn-focus-shadow-rgb:0,102,204;
+}
+.btn-accent{
+  --bs-btn-color:#fff;--bs-btn-bg:#009DF0;--bs-btn-border-color:#009DF0;
+  --bs-btn-hover-color:#fff;--bs-btn-hover-bg:#0082CC;--bs-btn-hover-border-color:#0082CC;
+  --bs-btn-active-color:#fff;--bs-btn-active-bg:#0066CC;--bs-btn-active-border-color:#0066CC;
+  --bs-btn-disabled-color:#fff;--bs-btn-disabled-bg:#009DF0;--bs-btn-disabled-border-color:#009DF0;
+  --bs-btn-focus-shadow-rgb:0,157,240;
+  box-shadow:0 6px 16px -4px rgba(0,157,240,.42);
+}
+.btn-accent:hover:not(:disabled){box-shadow:0 10px 22px -4px rgba(0,130,204,.52)}
+.btn-banner-cta{
+  background:#fff;color:#041E63;border:1px solid rgba(255,255,255,.85);
+  box-shadow:0 8px 20px -6px rgba(4,30,99,.45);
+}
+.btn-banner-cta:hover:not(:disabled){background:#EBF5FF;color:#041E63;border-color:#fff;box-shadow:0 12px 24px -6px rgba(4,30,99,.52)}
+.btn-banner-ghost{
+  background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.38);
+  backdrop-filter:blur(8px);
+}
+.btn-banner-ghost:hover:not(:disabled){background:rgba(255,255,255,.25);color:#fff;border-color:rgba(255,255,255,.6)}
+.btn-warning{
+  --bs-btn-color:#fff;--bs-btn-bg:#009DF0;--bs-btn-border-color:#009DF0;
+  --bs-btn-hover-color:#fff;--bs-btn-hover-bg:#0082CC;--bs-btn-hover-border-color:#0082CC;
+  --bs-btn-active-color:#fff;--bs-btn-active-bg:#0066CC;--bs-btn-active-border-color:#0066CC;
+  box-shadow:0 6px 16px -4px rgba(0,157,240,.4);
+}
+.btn-warning:hover:not(:disabled){box-shadow:0 10px 22px -4px rgba(0,130,204,.5)}
+
+.form-control,.form-select,.input-group-text{
+  border-radius:11px;
+  border-color:rgba(0,102,204,.18);
+  transition:border-color .18s ease, box-shadow .2s ease, background-color .18s ease;
+}
+.input-group>.form-control,.input-group>.btn,.input-group>.input-group-text{border-radius:11px}
+.input-group>:not(:last-child){border-top-right-radius:0;border-bottom-right-radius:0}
+.input-group>:not(:first-child){border-top-left-radius:0;border-bottom-left-radius:0}
+.form-control:focus,.form-select:focus{border-color:#0066CC;box-shadow:0 0 0 .24rem rgba(0,102,204,.16)}
+.filter-select{width:100%}
+@media (min-width:576px){.filter-select{width:auto;min-width:168px}}
+
+/* Modal premium */
+.modal-content{
+  border:1px solid var(--line);
+  border-radius:22px;
+  box-shadow:0 28px 60px -15px rgba(4,30,99,.30);
+  overflow:hidden;
+}
+.modal-header{border-bottom-color:var(--line);padding:1.1rem 1.35rem;background:linear-gradient(180deg,#F7FAFF,#FFFFFF)}
+.modal-body{padding:1.25rem 1.35rem}
+.modal-footer{border-top-color:var(--line);padding:.95rem 1.35rem;background:#F7FAFF}
+
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
+.brand-logo{height:36px;width:auto;display:block}
+.hero-logo{height:90px;width:auto;object-fit:contain;filter:drop-shadow(0 4px 12px rgba(0,0,0,.35))}
+.form-logo{height:76px;width:auto;object-fit:contain;margin-left:auto;margin-right:auto;border-radius:14px;background:#fff;padding:6px 14px;box-shadow:var(--shadow-sm)}
+.nav-logo{height:26px;width:auto;display:block}
+.nav-logo-pill{height:32px;width:auto;object-fit:contain;border-radius:8px;background:#fff;padding:3px 8px;border:1px solid var(--line);display:block;flex:none}
+.logo-img{width:40px;height:40px;border-radius:10px;flex:none;display:block}
+
+/* Sticky glass navbar */
+.app-nav{
+  background:rgba(255,255,255,.86);
+  backdrop-filter:blur(14px) saturate(160%);
+  -webkit-backdrop-filter:blur(14px) saturate(160%);
+  border-bottom:1px solid var(--line);
+  position:sticky;top:0;z-index:20;
+  min-height:60px;
+}
+.brand-mark{
+  width:32px;height:32px;border-radius:10px;
+  background:linear-gradient(135deg,#041E63,#009DF0);
+  color:#fff;display:grid;place-items:center;font-weight:700;font-size:.82rem;
+  box-shadow:0 4px 10px -2px rgba(0,102,204,.38);
+  flex:none;
+}
+
+/* kode aset: seperti stiker label biru shelter */
+.code{
+  display:inline-block;font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:.82rem;
+  background:#EBF5FF;border:1px solid #7CC4FA;border-left:5px solid #0066CC;color:#041E63;
+  padding:.14rem .55rem;border-radius:6px;letter-spacing:.01em;
+}
+
+@keyframes float{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-12px) rotate(var(--r,0deg))}}
+@keyframes drift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(50px,-40px) scale(1.18)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes heroRise{from{opacity:0;transform:translateY(40px) skewY(3deg)}to{opacity:1;transform:translateY(0) skewY(0)}}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.4}50%{transform:scale(1.5);opacity:1}}
+.rise{animation:rise .55s var(--ease) both;animation-delay:calc(var(--i,0)*85ms)}
+.shake{animation:shake .4s}
+
+@media (max-width:576px){
+  .modal-body,.modal-header,.modal-footer{padding-left:1rem;padding-right:1rem}
+}
+
+/* =================== DARK THEME (Biru Shelter Midnight) =================== */
+[data-theme="dark"]{
+  --bs-body-bg:#061024; --bs-body-color:#E8F1FC;
+  --bs-secondary-color:#9AB3D6; --bs-border-color:rgba(56,189,248,.18);
+  --surface:#0C1B38; --line:rgba(56,189,248,.18); --line-strong:rgba(56,189,248,.34);
+  --shadow-sm:0 4px 14px -2px rgba(2,8,24,.45);
+  --shadow-md:0 14px 32px -8px rgba(2,8,24,.58);
+  --shadow-lg:0 24px 48px -12px rgba(2,8,24,.68);
+}
+[data-theme="dark"] body{
+  background:
+    radial-gradient(900px 420px at 10% -10%, rgba(0,157,240,.20), transparent 60%),
+    radial-gradient(760px 380px at 95% 0%, rgba(0,102,204,.16), transparent 55%),
+    #061024;
+  color:#E8F1FC;
+}
+[data-theme="dark"] .app-nav{background:rgba(7,19,43,.88);border-bottom-color:var(--line)}
+[data-theme="dark"] .navbar-brand{color:#E8F1FC}
+[data-theme="dark"] .bg-white,[data-theme="dark"] .modal-content,[data-theme="dark"] .panel-card,[data-theme="dark"] .stat,[data-theme="dark"] .choice,[data-theme="dark"] .acard,[data-theme="dark"] .adm-mcard{
+  background:#0C1B38!important;color:#E8F1FC;border-color:var(--line)!important;
+}
+[data-theme="dark"] .bg-light{background:#11264D!important;color:#E8F1FC!important;border-color:var(--line)!important}
+[data-theme="dark"] .modal-header,[data-theme="dark"] .modal-footer{
+  background:#0F2245;border-color:var(--line);
+}
+[data-theme="dark"] .form-control,[data-theme="dark"] .form-select,[data-theme="dark"] .input-group-text{
+  background-color:#08142C;color:#E8F1FC;border-color:rgba(56,189,248,.24);
+}
+[data-theme="dark"] .form-control::placeholder{color:#6E8BB5}
+[data-theme="dark"] .form-control:focus,[data-theme="dark"] .form-select:focus{
+  background-color:#08142C;color:#E8F1FC;border-color:#009DF0;box-shadow:0 0 0 .24rem rgba(0,157,240,.24);
+}
+[data-theme="dark"] .btn-outline-secondary{color:#C3D6F2;border-color:rgba(147,197,253,.28)}
+[data-theme="dark"] .btn-outline-secondary:hover{background:#152E5B;color:#fff;border-color:rgba(147,197,253,.45)}
+[data-theme="dark"] .btn-outline-primary{color:#60B8FF;border-color:rgba(56,189,248,.4)}
+[data-theme="dark"] .btn-outline-primary:hover{background:#0066CC;color:#fff;border-color:#0066CC}
+[data-theme="dark"] .code{
+  background:rgba(0,157,240,.16);border-color:rgba(56,189,248,.45);border-left-color:#38BDF8;color:#7DD3FC;
+}
+[data-theme="dark"] .text-secondary{color:#9AB3D6!important}
+[data-theme="dark"] .border,[data-theme="dark"] .border-top{border-color:var(--line)!important}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
