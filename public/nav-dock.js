@@ -58,6 +58,7 @@
     if (cur === '/admins.html') cur = '/admins';
     if (cur === '/index.html') cur = '/recruitment';
     if (cur === '/karyawan-direct.html') cur = '/karyawan-direct';
+    if (cur === '/daftar-kontrak-habis.html') cur = '/daftar-kontrak-habis';
 
     var d = document.createElement('div');
     d.setAttribute('data-hsi-dock', '1');

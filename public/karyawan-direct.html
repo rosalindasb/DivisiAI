@@ -142,6 +142,9 @@
         <button type="button" class="btn btn-primary btn-sm" id="btnAddEmp">
           <i class="bi bi-person-plus-fill me-1"></i><span data-i18n="dir.addBtn">Tambah Karyawan</span>
         </button>
+        <a href="/daftar-kontrak-habis" class="btn btn-warning btn-sm" id="btnContractList">
+          <i class="bi bi-calendar-x me-1"></i><span data-i18n="dir.expiredListBtn">Daftar Kontrak Habis</span>
+        </a>
         <button type="button" class="btn btn-outline-secondary btn-sm" id="btnDepts">
           <i class="bi bi-building me-1"></i><span data-i18n="dir.deptBtn">Kelola Departemen</span>
         </button>
@@ -317,10 +320,28 @@
             <input id="eAkhir" type="date" class="form-control form-control-sm">
           </div>
           <div class="col-md-4">
+            <label for="ePtkp" class="form-label fw-semibold small">Status PTKP</label>
+            <select id="ePtkp" class="form-select form-select-sm">
+              <option value="">-</option>
+              <option value="TK/0">TK/0</option>
+              <option value="TK/1">TK/1</option>
+              <option value="TK/2">TK/2</option>
+              <option value="TK/3">TK/3</option>
+              <option value="K/0">K/0</option>
+              <option value="K/1">K/1</option>
+              <option value="K/2">K/2</option>
+              <option value="K/3">K/3</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label for="eDoj" class="form-label fw-semibold small">DOJ</label>
+            <input id="eDoj" type="date" class="form-control form-control-sm">
+          </div>
+          <div class="col-md-4">
             <label for="eHp" class="form-label fw-semibold small">No. HP / WhatsApp</label>
             <input id="eHp" class="form-control form-control-sm" placeholder="08xxxxxxxxxx">
           </div>
-          <div class="col-md-8">
+          <div class="col-md-12">
             <label for="eAlamat" class="form-label fw-semibold small">Alamat KTP</label>
             <input id="eAlamat" class="form-control form-control-sm" placeholder="Alamat lengkap">
           </div>
@@ -358,6 +379,7 @@
                 <option value="pkwt">PKWT</option>
                 <option value="bpjsKesehatan">BPJS Kesehatan</option>
                 <option value="bpjsKetenagakerjaan">BPJS Ketenagakerjaan</option>
+                <option value="signature">Tanda Tangan</option>
                 <option value="lainnya">Dokumen Lainnya</option>
               </select>
             </div>
@@ -767,6 +789,8 @@ function openEmpModal(emp = null) {
   $('eKec').value = emp ? (emp.kecamatanKtp || '') : '';
   $('eDesa').value = emp ? (emp.desaKtp || '') : '';
   $('eStatus').value = emp ? (emp.statusKontrak || 'Aktif') : 'Aktif';
+  $('ePtkp').value = emp ? (emp.statusPtkp || '') : '';
+  $('eDoj').value = emp && emp.doj && emp.doj !== '1970-01-01' ? emp.doj : '';
   $('eMulai').value = emp ? (emp.kontrakMulai || '') : '';
   $('eAkhir').value = emp ? (emp.kontrakBerakhir || '') : '';
   $('eHp').value = emp ? (emp.noHp || '') : '';
@@ -791,6 +815,8 @@ $('fEmp').addEventListener('submit', async (e) => {
     kecamatanKtp: $('eKec').value.trim(),
     desaKtp: $('eDesa').value.trim(),
     statusKontrak: $('eStatus').value,
+    statusPtkp: $('ePtkp').value,
+    doj: $('eDoj').value,
     kontrakMulai: $('eMulai').value,
     kontrakBerakhir: $('eAkhir').value,
     noHp: $('eHp').value.trim(),
@@ -1130,6 +1156,8 @@ function openViewModal(id) {
           <dt class="col-5 text-secondary">Site Bisnis</dt><dd class="col-7 fw-semibold">${esc(emp.siteBisnis || '-')}</dd>
           <dt class="col-5 text-secondary">Jabatan</dt><dd class="col-7">${esc(emp.jabatan || '-')}</dd>
           <dt class="col-5 text-secondary">Departemen</dt><dd class="col-7">${esc(emp.departemen || '-')}</dd>
+          <dt class="col-5 text-secondary">Status PTKP</dt><dd class="col-7">${esc(emp.statusPtkp || '-')}</dd>
+          <dt class="col-5 text-secondary">DOJ</dt><dd class="col-7">${esc(emp.doj && emp.doj !== '1970-01-01' ? emp.doj : '-')}</dd>
           <dt class="col-5 text-secondary">Status Kontrak</dt><dd class="col-7 ${statusClass(emp.statusKontrak)}">${esc(emp.statusKontrak)}</dd>
           <dt class="col-5 text-secondary">Periode Kontrak</dt><dd class="col-7">${esc(emp.kontrakMulai || '-')} s/d ${esc(emp.kontrakBerakhir || '-')}</dd>
         </dl>

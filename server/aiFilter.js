@@ -17,6 +17,7 @@ const POSITION_PATTERNS = [
   [/driver\s*direksi/i, 'Driver Direksi'],
   [/driver\s*expedisi|driver\s*ekspedisi/i, 'Driver Expedisi'],
   [/driver\s*logistik/i, 'Driver Logistik'],
+  [/security\s*(wanita|perempuan)|satpam\s*(wanita|perempuan)|\bsecwan\b/i, 'Security Wanita'],
   [/security\s*guard|\bsecurity\b|\bsatpam\b/i, 'Security Guard'],
   [/\bdanru\b|komandan\s*regu/i, 'Danru'],
   [/shift\s*leader/i, 'Shift Leader'],

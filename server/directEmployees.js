@@ -4,6 +4,11 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const { requireDirectAccessApi } = require('./auth');
+const {
+  buildContractSummary,
+  buildSiteContractDetail,
+  parseValidYmd
+} = require('./contractMonitoring');
 
 const router = express.Router();
 
@@ -102,13 +107,19 @@ function normalizeEmployee(emp) {
     pkwt: docs.pkwt || null,
     bpjsKesehatan: docs.bpjsKesehatan || null,
     bpjsKetenagakerjaan: docs.bpjsKetenagakerjaan || null,
+    signature: docs.signature || null,
     lainnya: Array.isArray(docs.lainnya) ? docs.lainnya : []
   };
   const statusKontrak = normalizeContractStatus(emp.statusKontrak);
   const completeness = computeCompleteness({ ...emp, docs: normalizedDocs });
+  const tandaTangan = String(emp.tandaTangan || (normalizedDocs.signature && normalizedDocs.signature.path) || '').trim();
+  const doj = parseValidYmd(emp.doj) || '';
   return {
     ...emp,
     statusKontrak,
+    statusPtkp: String(emp.statusPtkp || '').trim(),
+    doj,
+    tandaTangan,
     docs: normalizedDocs,
     history: Array.isArray(emp.history) ? emp.history : [],
     completeness
@@ -157,6 +168,92 @@ router.get('/', (req, res) => {
   });
 });
 
+// GET /api/direct-employees/contracts/summary (3 kartu + agregasi Level 1 per site)
+router.get('/contracts/summary', (req, res) => {
+  const list = readAll().map(normalizeEmployee);
+  const summary = buildContractSummary(list, {
+    windowDays: req.query.windowDays
+  });
+  res.json({ success: true, ...summary });
+});
+
+// GET /api/direct-employees/contracts/site (Level 2 detail karyawan pada satu site)
+router.get('/contracts/site', (req, res) => {
+  const list = readAll().map(normalizeEmployee);
+  const detail = buildSiteContractDetail(list, {
+    siteBisnis: req.query.siteBisnis,
+    bisnisUnit: req.query.bisnisUnit,
+    branch: req.query.branch,
+    status: req.query.status
+  }, {
+    windowDays: req.query.windowDays
+  });
+  res.json({ success: true, ...detail });
+});
+
+// POST /api/direct-employees/contracts/renew (Perpanjang PKWT satuan / massal)
+router.post('/contracts/renew', (req, res) => {
+  const b = req.body || {};
+  const ids = Array.isArray(b.ids) ? [...new Set(b.ids.map(x => String(x || '').trim()).filter(Boolean))] : [];
+  const kontrakMulai = parseValidYmd(b.kontrakMulai);
+  const kontrakBerakhir = parseValidYmd(b.kontrakBerakhir);
+  const note = String(b.note || '').trim();
+
+  if (!ids.length) {
+    return res.status(400).json({ success: false, message: 'Pilih minimal 1 karyawan untuk diperpanjang PKWT-nya.' });
+  }
+  if (!kontrakMulai || !kontrakBerakhir) {
+    return res.status(400).json({ success: false, message: 'Tanggal mulai dan akhir kontrak baru wajib diisi dengan format valid.' });
+  }
+  if (kontrakBerakhir < kontrakMulai) {
+    return res.status(400).json({ success: false, message: 'Tanggal akhir kontrak baru tidak boleh lebih awal dari tanggal mulai.' });
+  }
+
+  const list = readAll();
+  const idSet = new Set(ids);
+  const now = new Date().toISOString();
+  const updatedRows = [];
+
+  for (let i = 0; i < list.length; i++) {
+    if (!idSet.has(list[i].id)) continue;
+    const prev = list[i];
+    const prevPeriod = `${prev.kontrakMulai || '-'} s/d ${prev.kontrakBerakhir || '-'}`;
+    const newPeriod = `${kontrakMulai} s/d ${kontrakBerakhir}`;
+    const history = Array.isArray(prev.history) ? [...prev.history] : [];
+    history.unshift({
+      date: now,
+      action: 'Perpanjangan PKWT',
+      note: `Periode: ${prevPeriod} → ${newPeriod}${note ? ` | ${note}` : ''}`,
+      by: req.session.user.username
+    });
+    list[i] = {
+      ...prev,
+      statusKontrak: 'Aktif',
+      kontrakMulai,
+      kontrakBerakhir,
+      history: history.slice(0, 50),
+      updatedAt: now,
+      updatedBy: req.session.user.username
+    };
+    updatedRows.push(normalizeEmployee(list[i]));
+  }
+
+  if (!updatedRows.length) {
+    return res.status(404).json({ success: false, message: 'Data karyawan yang dipilih tidak ditemukan.' });
+  }
+
+  writeAll(list);
+  const summary = buildContractSummary(list.map(normalizeEmployee));
+
+  res.json({
+    success: true,
+    message: `Perpanjangan PKWT berhasil untuk ${updatedRows.length} karyawan.`,
+    updatedCount: updatedRows.length,
+    updated: updatedRows,
+    summary
+  });
+});
+
 // POST /api/direct-employees
 router.post('/', (req, res) => {
   const b = req.body || {};
@@ -174,8 +271,11 @@ router.post('/', (req, res) => {
   const statusKontrak = VALID_CONTRACT_STATUS.includes(String(b.statusKontrak || '').trim())
     ? String(b.statusKontrak).trim()
     : 'Aktif';
-  const kontrakMulai = String(b.kontrakMulai || '').trim();
-  const kontrakBerakhir = String(b.kontrakBerakhir || '').trim();
+  const statusPtkp = String(b.statusPtkp || '').trim();
+  const doj = parseValidYmd(b.doj) || '';
+  const tandaTangan = String(b.tandaTangan || '').trim();
+  const kontrakMulai = parseValidYmd(b.kontrakMulai) || '';
+  const kontrakBerakhir = parseValidYmd(b.kontrakBerakhir) || '';
   const noHp = String(b.noHp || '').trim();
   const alamat = String(b.alamat || '').trim();
 
@@ -209,6 +309,9 @@ router.post('/', (req, res) => {
     kecamatanKtp,
     desaKtp,
     statusKontrak,
+    statusPtkp,
+    doj,
+    tandaTangan,
     kontrakMulai,
     kontrakBerakhir,
     noHp,
@@ -217,6 +320,7 @@ router.post('/', (req, res) => {
       pkwt: null,
       bpjsKesehatan: null,
       bpjsKetenagakerjaan: null,
+      signature: null,
       lainnya: []
     },
     history: [
@@ -307,8 +411,11 @@ router.patch('/:id', (req, res) => {
     kecamatanKtp: b.kecamatanKtp !== undefined ? String(b.kecamatanKtp).trim() : (prev.kecamatanKtp || ''),
     desaKtp: b.desaKtp !== undefined ? String(b.desaKtp).trim() : (prev.desaKtp || ''),
     statusKontrak: nextStatus,
-    kontrakMulai: b.kontrakMulai !== undefined ? String(b.kontrakMulai).trim() : (prev.kontrakMulai || ''),
-    kontrakBerakhir: b.kontrakBerakhir !== undefined ? String(b.kontrakBerakhir).trim() : (prev.kontrakBerakhir || ''),
+    statusPtkp: b.statusPtkp !== undefined ? String(b.statusPtkp).trim() : (prev.statusPtkp || ''),
+    doj: b.doj !== undefined ? (parseValidYmd(b.doj) || '') : (parseValidYmd(prev.doj) || ''),
+    tandaTangan: b.tandaTangan !== undefined ? String(b.tandaTangan).trim() : (prev.tandaTangan || ''),
+    kontrakMulai: b.kontrakMulai !== undefined ? (parseValidYmd(b.kontrakMulai) || '') : (prev.kontrakMulai || ''),
+    kontrakBerakhir: b.kontrakBerakhir !== undefined ? (parseValidYmd(b.kontrakBerakhir) || '') : (prev.kontrakBerakhir || ''),
     noHp: b.noHp !== undefined ? String(b.noHp).trim() : (prev.noHp || ''),
     alamat: b.alamat !== undefined ? String(b.alamat).trim() : (prev.alamat || ''),
     history: history.slice(0, 50),
@@ -352,7 +459,7 @@ router.post('/:id/docs', (req, res) => {
 
     const docType = String((req.body && req.body.docType) || '').trim();
     const docLabel = String((req.body && req.body.docLabel) || '').trim();
-    const validKeys = [...REQUIRED_DOCS.map(d => d.key), 'lainnya'];
+    const validKeys = [...REQUIRED_DOCS.map(d => d.key), 'signature', 'lainnya'];
 
     if (!validKeys.includes(docType)) {
       return fail(400, 'Jenis dokumen tidak valid.');
@@ -367,11 +474,14 @@ router.post('/:id/docs', (req, res) => {
     const fileInfo = {
       path: `/uploads/direct-docs/${req.file.filename}`,
       originalName: req.file.originalname,
-      label: docType === 'lainnya' ? (docLabel || req.file.originalname) : (REQUIRED_DOCS.find(d => d.key === docType)?.label || docType),
+      label: docType === 'lainnya'
+        ? (docLabel || req.file.originalname)
+        : (docType === 'signature' ? 'Tanda Tangan' : (REQUIRED_DOCS.find(d => d.key === docType)?.label || docType)),
       uploadedAt: now,
       uploadedBy: req.session.user.username
     };
 
+    let nextTandaTangan = emp.tandaTangan || '';
     if (docType === 'lainnya') {
       const replacePath = String((req.body && req.body.replacePath) || '').trim();
       const arr = Array.isArray(docs.lainnya) ? [...docs.lainnya] : [];
@@ -386,6 +496,7 @@ router.post('/:id/docs', (req, res) => {
     } else {
       if (docs[docType] && docs[docType].path) removeDocFile(docs[docType].path);
       docs[docType] = fileInfo;
+      if (docType === 'signature') nextTandaTangan = fileInfo.path;
     }
 
     const history = Array.isArray(emp.history) ? [...emp.history] : [];
@@ -398,6 +509,7 @@ router.post('/:id/docs', (req, res) => {
 
     list[idx] = {
       ...emp,
+      tandaTangan: nextTandaTangan,
       docs,
       history: history.slice(0, 50),
       updatedAt: now,
@@ -475,6 +587,7 @@ router.delete('/:id/docs/:docType', (req, res) => {
   const docType = req.params.docType;
   const now = new Date().toISOString();
 
+  let nextTandaTangan = emp.tandaTangan || '';
   if (docType === 'lainnya') {
     const targetPath = String(req.query.path || '');
     const arr = Array.isArray(docs.lainnya) ? docs.lainnya : [];
@@ -482,9 +595,10 @@ router.delete('/:id/docs/:docType', (req, res) => {
     if (!found) return res.status(404).json({ success: false, message: 'Dokumen tidak ditemukan.' });
     removeDocFile(found.path);
     docs.lainnya = arr.filter(d => d.path !== targetPath);
-  } else if (REQUIRED_DOCS.some(d => d.key === docType)) {
+  } else if (REQUIRED_DOCS.some(d => d.key === docType) || docType === 'signature') {
     if (docs[docType] && docs[docType].path) removeDocFile(docs[docType].path);
     docs[docType] = null;
+    if (docType === 'signature') nextTandaTangan = '';
   } else {
     return res.status(400).json({ success: false, message: 'Jenis dokumen tidak valid.' });
   }
@@ -497,10 +611,17 @@ router.delete('/:id/docs/:docType', (req, res) => {
     by: req.session.user.username
   });
 
-  list[idx] = { ...emp, docs, history: history.slice(0, 50), updatedAt: now, updatedBy: req.session.user.username };
+  list[idx] = { ...emp, tandaTangan: nextTandaTangan, docs, history: history.slice(0, 50), updatedAt: now, updatedBy: req.session.user.username };
   writeAll(list);
   res.json({ success: true, message: 'Dokumen dihapus.', data: normalizeEmployee(list[idx]) });
 });
+
+function removeAllEmployeeDocs(emp) {
+  const d = (emp && emp.docs) || {};
+  REQUIRED_DOCS.forEach(r => d[r.key] && d[r.key].path && removeDocFile(d[r.key].path));
+  if (d.signature && d.signature.path) removeDocFile(d.signature.path);
+  if (Array.isArray(d.lainnya)) d.lainnya.forEach(x => x.path && removeDocFile(x.path));
+}
 
 // POST /api/direct-employees/bulk-delete
 router.post('/bulk-delete', (req, res) => {
@@ -513,9 +634,7 @@ router.post('/bulk-delete', (req, res) => {
   for (const emp of list) {
     if (idSet.has(emp.id)) {
       removedCount += 1;
-      const d = emp.docs || {};
-      REQUIRED_DOCS.forEach(r => d[r.key] && d[r.key].path && removeDocFile(d[r.key].path));
-      if (Array.isArray(d.lainnya)) d.lainnya.forEach(x => x.path && removeDocFile(x.path));
+      removeAllEmployeeDocs(emp);
     } else {
       kept.push(emp);
     }
@@ -532,10 +651,7 @@ router.delete('/:id', (req, res) => {
 
   const [removed] = list.splice(idx, 1);
   writeAll(list);
-
-  const d = removed.docs || {};
-  REQUIRED_DOCS.forEach(r => d[r.key] && d[r.key].path && removeDocFile(d[r.key].path));
-  if (Array.isArray(d.lainnya)) d.lainnya.forEach(x => x.path && removeDocFile(x.path));
+  removeAllEmployeeDocs(removed);
 
   res.json({ success: true, message: `Karyawan "${removed.fullName}" berhasil dihapus.` });
 });

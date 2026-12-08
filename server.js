@@ -42,7 +42,9 @@ app.use('/api/auth', authRouter);
 // Halaman HTML yang wajib login (blokir akses langsung ke file-nya)
 const PROTECTED_PAGES = ['/index.html', '/portal.html', '/ga.html', '/admins.html'];
 app.use((req, res, next) => {
-  if (req.path === '/karyawan-direct.html') return requireDirectAccessPage(req, res, next);
+  if (req.path === '/karyawan-direct.html' || req.path === '/daftar-kontrak-habis.html') {
+    return requireDirectAccessPage(req, res, next);
+  }
   return PROTECTED_PAGES.includes(req.path) ? requireAuthPage(req, res, next) : next();
 });
 
@@ -70,6 +72,7 @@ app.get('/recruitment', requireAuthPage, (req, res) => {
 app.get('/ga', requireAuthPage, page('ga.html'));
 app.get('/admins', requireAuthPage, page('admins.html'));
 app.get('/karyawan-direct', requireDirectAccessPage, page('karyawan-direct.html'));
+app.get('/daftar-kontrak-habis', requireDirectAccessPage, page('daftar-kontrak-habis.html'));
 
 // API aset kantor (GA), kelola admin, & karyawan direct
 app.use('/api/assets', assetsRouter);

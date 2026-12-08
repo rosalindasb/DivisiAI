@@ -38,6 +38,7 @@ const RECRUITMENT_POSITIONS = [
   'Sales Merchandiser',
   'Sanitasi',
   'Security Guard',
+  'Security Wanita',
   'Shift Leader',
   'Staff Admin',
   'TKBM',
