@@ -82,6 +82,22 @@ function incrementCvViewCount(id) {
   return null;
 }
 
+function updateApplicantAnalysis(id, aiResult) {
+  const applicants = getApplicants();
+  const target = applicants.find(a => a.id === id);
+  if (!target || !aiResult) return null;
+
+  target.position = aiResult.position;
+  target.aiScore = aiResult.aiScore;
+  target.aiReason = aiResult.aiReason;
+  target.detectedSkills = aiResult.detectedSkills;
+  target.qualificationMatch = aiResult.qualificationMatch || null;
+  target.processedAt = aiResult.processedAt || new Date().toISOString();
+
+  saveApplicants(applicants);
+  return target;
+}
+
 function resetToSampleData() {
   ensureDataFile();
   saveApplicants(sampleApplicants);
@@ -95,5 +111,6 @@ module.exports = {
   deleteApplicant,
   updateApplicantStage,
   incrementCvViewCount,
+  updateApplicantAnalysis,
   resetToSampleData
 };

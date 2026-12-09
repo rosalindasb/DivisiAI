@@ -13,16 +13,59 @@
     "isDuplicate": false,
     "stage": "Interview",
     "cvViewCount": 4,
-    "position": "Frontend Developer",
-    "aiScore": 92,
-    "aiReason": "Lamaran pertama terverifikasi unik. Memiliki keahlian Frontend yang relevan.",
+    "position": "HRD",
+    "aiScore": 70,
+    "aiReason": "Cocok 4 kriteria HRD (Pendidikan memenuhi syarat (S1 ≥ D3), Kemampuan komunikasi & interpersonal yang baik). Perlu cek: Usia (maksimal 30 tahun) belum tercantum, Memahami administrasi & pengelolaan data karyawan.",
     "detectedSkills": [
-      "JAVASCRIPT",
-      "REACT",
-      "HTML",
-      "CSS",
-      "TAILWIND"
-    ]
+      "S1",
+      "TIM"
+    ],
+    "qualificationMatch": {
+      "isOfficialPosition": true,
+      "targetPosition": "HRD",
+      "matchScore": 70,
+      "matchedCount": 4,
+      "unverifiedCount": 3,
+      "mismatchCount": 0,
+      "matchedCriteria": [
+        "Pendidikan memenuhi syarat (S1 ≥ D3)",
+        "Kemampuan komunikasi & interpersonal yang baik",
+        "Teliti, disiplin, terorganisir & bertanggung jawab",
+        "Diutamakan memiliki pengalaman di bidang HR / Human Resources"
+      ],
+      "unverifiedCriteria": [
+        "Usia (maksimal 30 tahun) belum tercantum",
+        "Memahami administrasi & pengelolaan data karyawan",
+        "Mengoperasikan Microsoft Office (terutama Excel & Word) (wajib)"
+      ],
+      "mismatchedCriteria": [],
+      "recommendedPositions": [
+        {
+          "position": "QC Line",
+          "score": 72,
+          "matchedCount": 3
+        },
+        {
+          "position": "Helper",
+          "score": 71,
+          "matchedCount": 3
+        },
+        {
+          "position": "Business Development",
+          "score": 71,
+          "matchedCount": 3
+        }
+      ],
+      "cvTextExtracted": true,
+      "applicantProfile": {
+        "educationLevel": "S1",
+        "age": null,
+        "gender": null,
+        "experienceYears": 2,
+        "isFreshGraduate": false
+      }
+    },
+    "processedAt": "2026-12-08T04:24:09.120Z"
   },
   {
     "id": "app-102",
@@ -38,13 +81,59 @@
     "isDuplicate": true,
     "stage": "Ditolak",
     "cvViewCount": 1,
-    "position": "Frontend Developer",
+    "position": "HRD",
     "aiScore": 35,
     "aiReason": "⚠️ DUPLIKAT TERDETEKSI OLEH AI: Pengirim (budi.santoso@gmail.com) sudah pernah mengirim lamaran untuk subject 'Lamaran Pekerjaan - Frontend Developer - Budi Santoso' pada 24 Nov 2026, 09:15 WIB.",
     "detectedSkills": [
-      "JAVASCRIPT",
-      "FRONTEND"
-    ]
+      "S1",
+      "TIM"
+    ],
+    "qualificationMatch": {
+      "isOfficialPosition": true,
+      "targetPosition": "HRD",
+      "matchScore": 70,
+      "matchedCount": 4,
+      "unverifiedCount": 3,
+      "mismatchCount": 0,
+      "matchedCriteria": [
+        "Pendidikan memenuhi syarat (S1 ≥ D3)",
+        "Kemampuan komunikasi & interpersonal yang baik",
+        "Teliti, disiplin, terorganisir & bertanggung jawab",
+        "Diutamakan memiliki pengalaman di bidang HR / Human Resources"
+      ],
+      "unverifiedCriteria": [
+        "Usia (maksimal 30 tahun) belum tercantum",
+        "Memahami administrasi & pengelolaan data karyawan",
+        "Mengoperasikan Microsoft Office (terutama Excel & Word) (wajib)"
+      ],
+      "mismatchedCriteria": [],
+      "recommendedPositions": [
+        {
+          "position": "Warehouse Helper",
+          "score": 67,
+          "matchedCount": 3
+        },
+        {
+          "position": "Sales Merchandiser",
+          "score": 67,
+          "matchedCount": 3
+        },
+        {
+          "position": "Customer service",
+          "score": 66,
+          "matchedCount": 4
+        }
+      ],
+      "cvTextExtracted": true,
+      "applicantProfile": {
+        "educationLevel": "S1",
+        "age": null,
+        "gender": null,
+        "experienceYears": 0,
+        "isFreshGraduate": false
+      }
+    },
+    "processedAt": "2026-12-08T04:24:09.123Z"
   },
   {
     "id": "app-103",
@@ -60,14 +149,55 @@
     "isDuplicate": false,
     "stage": "Psikotes",
     "cvViewCount": 1,
-    "position": "UI/UX Designer",
-    "aiScore": 88,
-    "aiReason": "✅ VALID (MULTI-POSISI): Pengirim yang sama (budi.santoso@gmail.com) diterima masuk karena melamar dengan Subject/Posisi baru yang berbeda (UI/UX Designer).",
+    "position": "UI/UX Designer - Budi Santoso",
+    "aiScore": 70,
+    "aiReason": "Lamaran multi-posisi valid (subject baru dari budi.santoso@gmail.com). Posisi \"UI/UX Designer - Budi Santoso\" di luar 42 daftar standar HRD. Rekomendasi posisi HRD terdekat: HRD (74%), Warehouse Helper (67%), Sales Merchandiser (67%).",
     "detectedSkills": [
       "UI/UX",
-      "FIGMA",
-      "PROTOTYPING"
-    ]
+      "FIGMA"
+    ],
+    "qualificationMatch": {
+      "isOfficialPosition": false,
+      "targetPosition": "UI/UX Designer - Budi Santoso",
+      "matchScore": 70,
+      "matchedCount": 2,
+      "unverifiedCount": 0,
+      "mismatchCount": 0,
+      "matchedCriteria": [
+        "Keahlian terdeteksi: UI/UX",
+        "Keahlian terdeteksi: FIGMA"
+      ],
+      "unverifiedCriteria": [
+        "Posisi tidak ada dalam 42 standar posisi resmi HRD"
+      ],
+      "mismatchedCriteria": [],
+      "recommendedPositions": [
+        {
+          "position": "HRD",
+          "score": 74,
+          "matchedCount": 4
+        },
+        {
+          "position": "Warehouse Helper",
+          "score": 67,
+          "matchedCount": 3
+        },
+        {
+          "position": "Sales Merchandiser",
+          "score": 67,
+          "matchedCount": 3
+        }
+      ],
+      "cvTextExtracted": true,
+      "applicantProfile": {
+        "educationLevel": "S1",
+        "age": null,
+        "gender": null,
+        "experienceYears": 0,
+        "isFreshGraduate": false
+      }
+    },
+    "processedAt": "2026-12-08T04:24:09.128Z"
   },
   {
     "id": "app-104",
@@ -83,15 +213,62 @@
     "isDuplicate": false,
     "stage": "Screening",
     "cvViewCount": 0,
-    "position": "Staff Administrasi",
-    "aiScore": 85,
-    "aiReason": "Lamaran unik terverifikasi. Kualifikasi administrasi lengkap.",
+    "position": "Staff Admin",
+    "aiScore": 92,
+    "aiReason": "Cocok 6 kriteria Staff Admin (Pendidikan memenuhi syarat (S1 ≥ SMA), Menguasai Microsoft Office (terutama Excel & Word)). Perlu cek: Mampu bekerja sesuai target & tepat waktu.",
     "detectedSkills": [
-      "ADMINISTRATION",
-      "HR",
-      "EXCEL",
-      "PENGARSIPAN"
-    ]
+      "S1",
+      "MENGUASAI MICROSOFT OFFICE",
+      "PENGARSIPAN",
+      "TIM",
+      "ADMINISTRASI"
+    ],
+    "qualificationMatch": {
+      "isOfficialPosition": true,
+      "targetPosition": "Staff Admin",
+      "matchScore": 92,
+      "matchedCount": 6,
+      "unverifiedCount": 1,
+      "mismatchCount": 0,
+      "matchedCriteria": [
+        "Pendidikan memenuhi syarat (S1 ≥ SMA)",
+        "Menguasai Microsoft Office (terutama Excel & Word)",
+        "Kemampuan pengarsipan & pengelolaan data",
+        "Komunikasi, koordinasi baik & kerja individu/tim",
+        "Teliti, rapi, disiplin & bertanggung jawab",
+        "Diutamakan pengalaman di bidang administrasi"
+      ],
+      "unverifiedCriteria": [
+        "Mampu bekerja sesuai target & tepat waktu"
+      ],
+      "mismatchedCriteria": [],
+      "recommendedPositions": [
+        {
+          "position": "Admin Operasional",
+          "score": 92,
+          "matchedCount": 6
+        },
+        {
+          "position": "HRD",
+          "score": 92,
+          "matchedCount": 6
+        },
+        {
+          "position": "HRGA",
+          "score": 82,
+          "matchedCount": 5
+        }
+      ],
+      "cvTextExtracted": true,
+      "applicantProfile": {
+        "educationLevel": "S1",
+        "age": null,
+        "gender": null,
+        "experienceYears": 0,
+        "isFreshGraduate": false
+      }
+    },
+    "processedAt": "2026-12-08T04:24:09.137Z"
   },
   {
     "id": "app-105",
@@ -107,16 +284,55 @@
     "isDuplicate": false,
     "stage": "Diterima",
     "cvViewCount": 4,
-    "position": "Backend Developer",
-    "aiScore": 95,
-    "aiReason": "Kualifikasi teknis Backend sangat relevan dengan kebutuhan sistem.",
+    "position": "Backend Developer  Ahmad Fauzi (Node.js/SQL)",
+    "aiScore": 70,
+    "aiReason": "Lamaran baru terverifikasi unik oleh AI. Posisi \"Backend Developer  Ahmad Fauzi (Node.js/SQL)\" di luar 42 daftar standar HRD. Rekomendasi posisi HRD terdekat: Warehouse Helper (67%), Sales Merchandiser (67%), Customer service (66%).",
     "detectedSkills": [
-      "NODEJS",
       "SQL",
-      "MYSQL",
-      "REST API",
-      "BACKEND"
-    ]
+      "MYSQL"
+    ],
+    "qualificationMatch": {
+      "isOfficialPosition": false,
+      "targetPosition": "Backend Developer  Ahmad Fauzi (Node.js/SQL)",
+      "matchScore": 70,
+      "matchedCount": 2,
+      "unverifiedCount": 0,
+      "mismatchCount": 0,
+      "matchedCriteria": [
+        "Keahlian terdeteksi: SQL",
+        "Keahlian terdeteksi: MYSQL"
+      ],
+      "unverifiedCriteria": [
+        "Posisi tidak ada dalam 42 standar posisi resmi HRD"
+      ],
+      "mismatchedCriteria": [],
+      "recommendedPositions": [
+        {
+          "position": "Warehouse Helper",
+          "score": 67,
+          "matchedCount": 3
+        },
+        {
+          "position": "Sales Merchandiser",
+          "score": 67,
+          "matchedCount": 3
+        },
+        {
+          "position": "Customer service",
+          "score": 66,
+          "matchedCount": 4
+        }
+      ],
+      "cvTextExtracted": true,
+      "applicantProfile": {
+        "educationLevel": "S1",
+        "age": null,
+        "gender": null,
+        "experienceYears": 0,
+        "isFreshGraduate": false
+      }
+    },
+    "processedAt": "2026-12-08T04:24:09.141Z"
   },
   {
     "id": "app-106",
@@ -132,12 +348,54 @@
     "isDuplicate": true,
     "stage": "Ditolak",
     "cvViewCount": 0,
-    "position": "Backend Developer",
+    "position": "Backend Developer  Ahmad Fauzi (Node.js/SQL)",
     "aiScore": 35,
     "aiReason": "⚠️ DUPLIKAT TERDETEKSI OLEH AI: Pengirim dan Subject identik dengan kiriman pada 26 Nov 2026, 08:10 WIB.",
     "detectedSkills": [
-      "NODEJS",
-      "BACKEND"
-    ]
+      "SQL",
+      "MYSQL"
+    ],
+    "qualificationMatch": {
+      "isOfficialPosition": false,
+      "targetPosition": "Backend Developer  Ahmad Fauzi (Node.js/SQL)",
+      "matchScore": 35,
+      "matchedCount": 2,
+      "unverifiedCount": 0,
+      "mismatchCount": 0,
+      "matchedCriteria": [
+        "Keahlian terdeteksi: SQL",
+        "Keahlian terdeteksi: MYSQL"
+      ],
+      "unverifiedCriteria": [
+        "Posisi tidak ada dalam 42 standar posisi resmi HRD"
+      ],
+      "mismatchedCriteria": [],
+      "recommendedPositions": [
+        {
+          "position": "Warehouse Helper",
+          "score": 67,
+          "matchedCount": 3
+        },
+        {
+          "position": "Sales Merchandiser",
+          "score": 67,
+          "matchedCount": 3
+        },
+        {
+          "position": "Customer service",
+          "score": 66,
+          "matchedCount": 4
+        }
+      ],
+      "cvTextExtracted": true,
+      "applicantProfile": {
+        "educationLevel": "S1",
+        "age": null,
+        "gender": null,
+        "experienceYears": 0,
+        "isFreshGraduate": false
+      }
+    },
+    "processedAt": "2026-12-08T04:24:09.144Z"
   }
 ]

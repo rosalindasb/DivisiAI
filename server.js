@@ -5,6 +5,8 @@ const path = require('path');
 const storage = require('./server/storage');
 const { processApplicantWithAI } = require('./server/aiFilter');
 const { RECRUITMENT_POSITIONS } = require('./server/positions');
+const { HRD_QUALIFICATIONS } = require('./server/qualifications');
+const { extractTextFromFilePath } = require('./server/pdfExtractor');
 const { syncEmailsFromGmail, formatDateIndo } = require('./server/emailService');
 const session = require('express-session');
 const crypto = require('crypto');
@@ -315,7 +317,8 @@ app.post('/api/sync-demo', (req, res) => {
       position: aiResult.position,
       aiScore: aiResult.aiScore,
       aiReason: aiResult.aiReason,
-      detectedSkills: aiResult.detectedSkills
+      detectedSkills: aiResult.detectedSkills,
+      qualificationMatch: aiResult.qualificationMatch
     };
 
     storage.addApplicant(newApp);
@@ -337,7 +340,7 @@ app.post('/api/sync-demo', (req, res) => {
  */
 app.post('/api/simulate-applicant', (req, res) => {
   try {
-    const { senderName, senderEmail, subject, bodyText } = req.body;
+    const { senderName, senderEmail, subject, bodyText, cvText } = req.body;
 
     if (!senderName || !senderEmail || !subject) {
       return res.status(400).json({
@@ -348,11 +351,12 @@ app.post('/api/simulate-applicant', (req, res) => {
 
     const currentApplicants = storage.getApplicants();
 
-    // Proses melalui AI Filter
+    // Proses melalui AI Filter + pencocokan kualifikasi HRD
     const aiResult = processApplicantWithAI({
       from: senderEmail,
       subject: subject,
-      bodyText: bodyText || ''
+      bodyText: bodyText || '',
+      cvText: cvText || ''
     }, currentApplicants);
 
     const now = new Date();
@@ -375,7 +379,8 @@ app.post('/api/simulate-applicant', (req, res) => {
       position: aiResult.position,
       aiScore: aiResult.aiScore,
       aiReason: aiResult.aiReason,
-      detectedSkills: aiResult.detectedSkills
+      detectedSkills: aiResult.detectedSkills,
+      qualificationMatch: aiResult.qualificationMatch
     };
 
     storage.addApplicant(newApplicant);
@@ -384,8 +389,120 @@ app.post('/api/simulate-applicant', (req, res) => {
       success: true,
       message: aiResult.isDuplicate 
         ? 'Lamaran berhasil diproses! AI mendeteksi duplikasi karena Subject sama.'
-        : 'Lamaran baru berhasil diterima dan dianalisis oleh AI.',
+        : 'Lamaran baru berhasil diterima dan dicocokkan dengan kualifikasi HRD oleh AI.',
       data: newApplicant
+    });
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+});
+
+/**
+ * Helper aman membaca teks CV lokal dari cvFilePath (mis. /uploads/cvs/CV_xxx.pdf)
+ */
+function readLocalCvTextForApplicant(applicant) {
+  const rawPath = String(applicant?.cvFilePath || '').split('?')[0];
+  if (!rawPath.startsWith('/uploads/cvs/')) return '';
+  const baseName = path.basename(rawPath);
+  if (!baseName || baseName.endsWith('.html')) return '';
+  const uploadsRoot = path.resolve(__dirname, 'uploads', 'cvs');
+  const fullPath = path.resolve(uploadsRoot, baseName);
+  if (!fullPath.startsWith(uploadsRoot + path.sep)) return '';
+  return extractTextFromFilePath(fullPath);
+}
+
+/**
+ * GET /api/qualifications
+ * Daftar standar kualifikasi HRD untuk seluruh 42 posisi
+ */
+app.get('/api/qualifications', (req, res) => {
+  const list = HRD_QUALIFICATIONS.map(q => ({
+    position: q.position,
+    aliases: q.aliases,
+    education: q.education ? q.education.label : 'Tidak dibatasi',
+    gender: q.gender === 'L' ? 'Laki-laki' : q.gender === 'P' ? 'Perempuan' : 'Laki-laki atau perempuan',
+    age: q.age
+      ? (q.age.min ? `${q.age.min}–${q.age.max} tahun` : `Maksimal ${q.age.max} tahun`)
+      : 'Tidak dibatasi',
+    experience: q.experience?.required
+      ? `Wajib${q.experience.minYears ? ` minimal ${q.experience.minYears} tahun` : ''}`
+      : (q.experience?.freshGraduateAllowed ? 'Diutamakan / Fresh graduate dipersilakan' : 'Diutamakan berpengalaman'),
+    requirements: q.rawRequirements
+  }));
+  res.json({ success: true, total: list.length, data: list });
+});
+
+/**
+ * POST /api/applicants/:id/reanalyze
+ * Cocokkan ulang 1 pelamar terhadap 42 standar kualifikasi HRD (termasuk membaca file CV lokal jika ada)
+ */
+app.post('/api/applicants/:id/reanalyze', (req, res) => {
+  try {
+    const applicants = storage.getApplicants();
+    const target = applicants.find(a => a.id === req.params.id);
+    if (!target) {
+      return res.status(404).json({ success: false, message: 'Pelamar tidak ditemukan' });
+    }
+
+    const others = applicants.filter(a => a.id !== target.id && (!target.receivedDate || a.receivedDate <= target.receivedDate));
+    const cvText = readLocalCvTextForApplicant(target);
+
+    const aiResult = processApplicantWithAI({
+      from: target.senderEmail,
+      subject: target.subject,
+      bodyText: target.bodyText,
+      cvText
+    }, others);
+
+    if (target.isDuplicate) {
+      aiResult.aiScore = Math.min(35, aiResult.aiScore);
+      aiResult.aiReason = target.aiReason;
+    }
+
+    const updated = storage.updateApplicantAnalysis(target.id, aiResult);
+    res.json({
+      success: true,
+      message: `Kualifikasi "${target.senderName}" berhasil dicocokkan ulang (${updated.aiScore}%).`,
+      data: updated
+    });
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+});
+
+/**
+ * POST /api/reanalyze-all
+ * Cocokkan ulang semua pelamar di Talent Pool terhadap 42 standar kualifikasi HRD
+ */
+app.post('/api/reanalyze-all', (req, res) => {
+  try {
+    const applicants = storage.getApplicants();
+    const updatedList = applicants.map((app) => {
+      const earlier = applicants.filter(a => a.id !== app.id && (!app.receivedDate || a.receivedDate <= app.receivedDate));
+      const cvText = readLocalCvTextForApplicant(app);
+      const aiResult = processApplicantWithAI({
+        from: app.senderEmail,
+        subject: app.subject,
+        bodyText: app.bodyText,
+        cvText
+      }, earlier);
+
+      return {
+        ...app,
+        position: aiResult.position,
+        aiScore: app.isDuplicate ? Math.min(35, aiResult.aiScore) : aiResult.aiScore,
+        aiReason: app.isDuplicate ? app.aiReason : aiResult.aiReason,
+        detectedSkills: aiResult.detectedSkills,
+        qualificationMatch: aiResult.qualificationMatch,
+        processedAt: aiResult.processedAt
+      };
+    });
+
+    storage.saveApplicants(updatedList);
+    res.json({
+      success: true,
+      message: `Berhasil mencocokkan ulang ${updatedList.length} pelamar dengan standar kualifikasi HRD.`,
+      data: updatedList
     });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });

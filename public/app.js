@@ -319,20 +319,27 @@ function renderTable() {
           ? { bar: 'bg-[#009DF0]', text: 'text-sky-800', bg: 'bg-sky-50/60', border: 'border-sky-200' }
           : { bar: 'bg-[#0066CC]', text: 'text-[#041E63]', bg: 'bg-blue-50/70', border: 'border-blue-200' };
 
+    const qm = app.qualificationMatch || null;
+    const mismatchCount = qm ? (qm.mismatchCount || 0) : 0;
+    const matchedCount = qm ? (qm.matchedCount || 0) : 0;
+
     const aiPercentageCard = `
-      <div class="mt-2 p-2.5 rounded-xl ${scoreTheme.bg} border ${scoreTheme.border}">
-        <div class="flex items-center justify-between gap-3 text-[11px] mb-1.5">
+      <button type="button" onclick="openAiDetailModal('${app.id}')" title="Klik untuk melihat detail pencocokan kualifikasi HRD" class="w-full text-left mt-2 p-2.5 rounded-xl ${scoreTheme.bg} border ${scoreTheme.border} hover:ring-2 hover:ring-sky-300/60 transition-all cursor-pointer">
+        <div class="flex items-center justify-between gap-2 text-[11px] mb-1.5">
           <span class="font-bold text-slate-700 flex items-center gap-1.5 whitespace-nowrap">
             <i class="fa-solid fa-brain text-[#0066CC]"></i> Kecocokan AI
           </span>
-          <span class="font-extrabold ${scoreTheme.text} text-xs whitespace-nowrap">
-            ${score}%
+          <span class="inline-flex items-center gap-1.5 whitespace-nowrap">
+            ${mismatchCount > 0
+              ? `<span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 text-[9px] font-bold">${mismatchCount} tidak sesuai</span>`
+              : (matchedCount > 0 ? `<span class="px-1.5 py-0.5 rounded bg-white/80 text-slate-600 text-[9px] font-semibold">${matchedCount} cocok</span>` : '')}
+            <span class="font-extrabold ${scoreTheme.text} text-xs">${score}%</span>
           </span>
         </div>
         <div class="w-full bg-slate-200/80 rounded-full h-1.5 overflow-hidden">
           <div class="h-1.5 rounded-full ${scoreTheme.bar} transition-all duration-300" style="width: ${score}%"></div>
         </div>
-      </div>
+      </button>
     `;
 
     // Skills tags
@@ -1293,4 +1300,225 @@ function escapeHtml(str) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#039;');
+}
+
+// ======================== HRD QUALIFICATION MATCH & STANDARDS ========================
+let activeAiDetailId = null;
+let cachedQualifications = [];
+
+function renderAiDetailContent(app) {
+  const qm = app.qualificationMatch || null;
+  const score = app.aiScore || (app.isDuplicate ? 35 : 75);
+  const profile = qm?.applicantProfile || {};
+
+  const genderLabel = profile.gender === 'L' ? 'Laki-laki' : profile.gender === 'P' ? 'Perempuan' : 'Belum terdeteksi';
+  const eduLabel = profile.educationLevel || 'Belum terdeteksi';
+  const ageLabel = profile.age ? `${profile.age} tahun` : 'Belum terdeteksi';
+  const expLabel = profile.experienceYears > 0
+    ? `${profile.experienceYears} tahun`
+    : (profile.isFreshGraduate ? 'Fresh graduate' : 'Belum tercantum');
+
+  const mismatched = qm?.mismatchedCriteria || [];
+  const matched = qm?.matchedCriteria || [];
+  const unverified = qm?.unverifiedCriteria || [];
+  const recs = qm?.recommendedPositions || [];
+
+  return `
+    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <div class="text-[11px] text-slate-500">Posisi Target</div>
+          <div class="font-bold text-slate-900 text-sm">${escapeHtml(app.position || 'Umum')}</div>
+        </div>
+        <div class="text-right">
+          <div class="text-[11px] text-slate-500">Skor Kecocokan HRD</div>
+          <div class="text-lg font-extrabold text-[#0066CC]">${score}%</div>
+        </div>
+      </div>
+      <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+        <div class="h-2 rounded-full ${app.isDuplicate || score < 50 ? 'bg-rose-500' : score < 80 ? 'bg-amber-500' : 'bg-[#0066CC]'}" style="width: ${score}%"></div>
+      </div>
+      <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(app.aiReason || '-')}</p>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
+        <div class="bg-white border border-slate-200 rounded-lg p-2">
+          <div class="text-[10px] text-slate-400">Pendidikan</div>
+          <div class="font-semibold text-slate-800">${escapeHtml(eduLabel)}</div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-lg p-2">
+          <div class="text-[10px] text-slate-400">Usia</div>
+          <div class="font-semibold text-slate-800">${escapeHtml(ageLabel)}</div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-lg p-2">
+          <div class="text-[10px] text-slate-400">Gender</div>
+          <div class="font-semibold text-slate-800">${escapeHtml(genderLabel)}</div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-lg p-2">
+          <div class="text-[10px] text-slate-400">Pengalaman</div>
+          <div class="font-semibold text-slate-800">${escapeHtml(expLabel)}</div>
+        </div>
+      </div>
+      ${qm ? `<div class="text-[11px] text-slate-400 flex items-center gap-1.5">
+        <i class="fa-solid ${qm.cvTextExtracted ? 'fa-file-circle-check text-emerald-600' : 'fa-envelope text-slate-400'}"></i>
+        <span>${qm.cvTextExtracted ? 'Analisis mencakup isi Subject, Body Email, dan teks lampiran CV.' : 'Analisis berdasarkan Subject & Body Email (klik "Analisis Ulang" untuk membaca CV PDF lokal jika tersedia).'}</span>
+      </div>` : ''}
+    </div>
+
+    ${mismatched.length > 0 ? `
+      <div class="bg-rose-50 border border-rose-200 rounded-xl p-3.5 space-y-1.5">
+        <div class="font-bold text-rose-800 flex items-center gap-1.5">
+          <i class="fa-solid fa-triangle-exclamation"></i> Ketidaksesuaian Syarat HRD (${mismatched.length})
+        </div>
+        <ul class="list-disc list-inside space-y-1 text-rose-700">
+          ${mismatched.map(item => `<li>${escapeHtml(item)}</li>`).join('')}
+        </ul>
+      </div>
+    ` : ''}
+
+    <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-3.5 space-y-1.5">
+      <div class="font-bold text-emerald-800 flex items-center gap-1.5">
+        <i class="fa-solid fa-circle-check"></i> Kriteria Terpenuhi (${matched.length})
+      </div>
+      ${matched.length > 0
+        ? `<ul class="list-disc list-inside space-y-1 text-emerald-800">${matched.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul>`
+        : `<p class="text-emerald-700/80">Belum ada kriteria spesifik yang terdeteksi dari teks email/CV. Klik "Analisis Ulang" atau buka CV secara manual.</p>`}
+    </div>
+
+    ${unverified.length > 0 ? `
+      <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-3.5 space-y-1.5">
+        <div class="font-bold text-amber-900 flex items-center gap-1.5">
+          <i class="fa-solid fa-clipboard-question"></i> Perlu Verifikasi di CV / Interview (${unverified.length})
+        </div>
+        <ul class="list-disc list-inside space-y-1 text-amber-800">
+          ${unverified.map(item => `<li>${escapeHtml(item)}</li>`).join('')}
+        </ul>
+      </div>
+    ` : ''}
+
+    ${recs.length > 0 ? `
+      <div class="bg-sky-50/70 border border-sky-200 rounded-xl p-3.5 space-y-2">
+        <div class="font-bold text-[#041E63] flex items-center gap-1.5">
+          <i class="fa-solid fa-lightbulb text-[#0066CC]"></i> Rekomendasi Posisi HRD Lain yang Cocok
+        </div>
+        <div class="flex flex-wrap gap-2">
+          ${recs.map(r => `<span class="px-2.5 py-1 rounded-lg bg-white border border-sky-200 text-[#0066CC] font-semibold">${escapeHtml(r.position)} (${r.score}%)</span>`).join('')}
+        </div>
+      </div>
+    ` : ''}
+  `;
+}
+
+function openAiDetailModal(applicantId) {
+  const app = allApplicants.find(a => a.id === applicantId);
+  if (!app) return;
+  activeAiDetailId = applicantId;
+  document.getElementById('aiDetailTitle').textContent = `Kecocokan Kualifikasi: ${app.senderName || 'Pelamar'}`;
+  document.getElementById('aiDetailSubtitle').textContent = `${app.senderEmail || ''} • ${app.subject || ''}`;
+  document.getElementById('aiDetailBody').innerHTML = renderAiDetailContent(app);
+  openModal('aiDetailModal');
+}
+
+async function reanalyzeCurrentApplicant() {
+  if (!activeAiDetailId) return;
+  const btn = document.getElementById('btnReanalyzeSingle');
+  btn.disabled = true;
+  try {
+    const res = await fetch(`/api/applicants/${activeAiDetailId}/reanalyze`, { method: 'POST' });
+    const result = await res.json();
+    if (result.success && result.data) {
+      const idx = allApplicants.findIndex(a => a.id === activeAiDetailId);
+      if (idx !== -1) allApplicants[idx] = result.data;
+      document.getElementById('aiDetailBody').innerHTML = renderAiDetailContent(result.data);
+      renderTable();
+      showToast(result.message, true);
+    } else {
+      showToast(result.message || 'Gagal menganalisis ulang pelamar.', false);
+    }
+  } catch {
+    showToast('Terjadi kesalahan jaringan saat menganalisis ulang.', false);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function reanalyzeAllApplicants() {
+  const btn = document.getElementById('btnReanalyzeAll');
+  if (btn) btn.disabled = true;
+  try {
+    const res = await fetch('/api/reanalyze-all', { method: 'POST' });
+    const result = await res.json();
+    if (result.success) {
+      showToast(result.message, true);
+      await fetchApplicants();
+    } else {
+      showToast(result.message || 'Gagal mencocokkan ulang pelamar.', false);
+    }
+  } catch {
+    showToast('Terjadi kesalahan koneksi server.', false);
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+async function openQualificationsModal() {
+  openModal('qualificationsModal');
+  const searchEl = document.getElementById('qualSearchInput');
+  if (searchEl) searchEl.value = '';
+
+  if (cachedQualifications.length === 0) {
+    try {
+      const res = await fetch('/api/qualifications');
+      const result = await res.json();
+      if (result.success && Array.isArray(result.data)) {
+        cachedQualifications = result.data;
+      }
+    } catch {
+      document.getElementById('qualificationsListBody').innerHTML =
+        '<div class="py-10 text-center text-rose-500">Gagal memuat data kualifikasi HRD dari server.</div>';
+      return;
+    }
+  }
+  renderQualificationsList('');
+}
+
+function renderQualificationsList(query = '') {
+  const body = document.getElementById('qualificationsListBody');
+  const countEl = document.getElementById('qualCountText');
+  const q = String(query || '').trim().toLowerCase();
+
+  const list = cachedQualifications.filter(item => {
+    if (!q) return true;
+    return (
+      item.position.toLowerCase().includes(q) ||
+      item.education.toLowerCase().includes(q) ||
+      item.gender.toLowerCase().includes(q) ||
+      item.age.toLowerCase().includes(q) ||
+      item.requirements.some(r => r.toLowerCase().includes(q))
+    );
+  });
+
+  if (countEl) {
+    countEl.textContent = `Menampilkan ${list.length} dari ${cachedQualifications.length} posisi HRD`;
+  }
+
+  if (list.length === 0) {
+    body.innerHTML = '<div class="py-10 text-center text-slate-400">Tidak ada posisi/kualifikasi yang cocok dengan pencarian.</div>';
+    return;
+  }
+
+  body.innerHTML = list.map((item, idx) => `
+    <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-2.5 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="font-bold text-slate-900 text-sm">${idx + 1}. ${escapeHtml(item.position)}</div>
+        <div class="flex flex-wrap gap-1.5 text-[10px]">
+          <span class="px-2 py-0.5 rounded-md bg-sky-50 text-[#0066CC] border border-sky-200 font-semibold">${escapeHtml(item.education)}</span>
+          <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200 font-semibold">${escapeHtml(item.gender)}</span>
+          <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200 font-semibold">Usia: ${escapeHtml(item.age)}</span>
+        </div>
+      </div>
+      <div class="text-[11px] text-slate-500"><strong>Pengalaman:</strong> ${escapeHtml(item.experience)}</div>
+      <ol class="list-decimal list-inside space-y-1 text-slate-700 leading-relaxed">
+        ${item.requirements.map(req => `<li>${escapeHtml(req)}</li>`).join('')}
+      </ol>
+    </div>
+  `).join('');
 }

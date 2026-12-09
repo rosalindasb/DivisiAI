@@ -4,6 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const storage = require('./storage');
 const { processApplicantWithAI } = require('./aiFilter');
+const { extractTextFromBuffer } = require('./pdfExtractor');
 
 const UPLOADS_DIR = path.join(__dirname, '..', 'uploads', 'cvs');
 
@@ -102,6 +103,7 @@ async function syncEmailsFromGmail(customConfig = null) {
           // Cek lampiran CV (PDF, DOCX, DOC, JPEG, PNG)
           let cvFileName = null;
           let cvFilePath = null;
+          let cvText = '';
 
           if (parsed.attachments && parsed.attachments.length > 0) {
             // Prioritaskan file PDF atau dokumen
@@ -118,6 +120,7 @@ async function syncEmailsFromGmail(customConfig = null) {
               fs.writeFileSync(diskPath, cvAttachment.content);
               cvFileName = cvAttachment.filename;
               cvFilePath = `/uploads/cvs/${safeName}`;
+              cvText = extractTextFromBuffer(cvAttachment.content, cvAttachment.filename);
             }
           }
 
@@ -127,11 +130,12 @@ async function syncEmailsFromGmail(customConfig = null) {
             cvFilePath = `/uploads/cvs/sample_cv.html?name=${encodeURIComponent(senderName)}&email=${encodeURIComponent(senderEmail)}&subject=${encodeURIComponent(subject)}`;
           }
 
-          // Proses dengan AI Filter
+          // Proses dengan AI Filter + pencocokan kualifikasi HRD
           const aiResult = processApplicantWithAI({
             from: senderEmail,
             subject: subject,
-            bodyText: bodyText
+            bodyText: bodyText,
+            cvText: cvText
           }, existingApplicants);
 
           const applicantRecord = {
@@ -151,7 +155,8 @@ async function syncEmailsFromGmail(customConfig = null) {
             position: aiResult.position,
             aiScore: aiResult.aiScore,
             aiReason: aiResult.aiReason,
-            detectedSkills: aiResult.detectedSkills
+            detectedSkills: aiResult.detectedSkills,
+            qualificationMatch: aiResult.qualificationMatch
           };
 
           // Simpan ke memory dan database
